@@ -1,9 +1,8 @@
 # Model SDLC dan Proses Pengembangan
 
-Dokumen ini menjelaskan cara BanguninAja benar-benar dibangun. Semua tanggal dan
-angka diambil dari riwayat git dua repositori: repositori data `BanguninAja`
-(skrip pengumpulan data dan catatan arsitektur) dan repositori aplikasi
-`BanguninAjaApp`. Jadwalnya ada di [jadwal dan pembagian kerja](jadwal.md).
+Dokumen ini menjelaskan cara BanguninAja dibangun. Tanggal diambil dari riwayat
+git repositori ini dan dari catatan pengumpulan data di Google Drive tim. Jadwal
+dan pembagian kerjanya ada di [jadwal dan pembagian kerja](jadwal.md).
 
 ## 1. Model yang dipakai: Scrum dengan prototipe
 
@@ -90,8 +89,8 @@ Bagian ini sengaja dicatat supaya bisa diperbaiki, bukan disembunyikan.
 
 | Kelemahan | Dampak | Perbaikan yang disarankan |
 |---|---|---|
-| Sebagian besar PR sejak 2 Oktober dibuat dan digabung oleh satu orang | Tinjauan kode oleh orang kedua hampir tidak ada | Setiap anggota memegang tugas lewat branch dan PR sendiri, dan setiap PR ditinjau minimal satu anggota lain |
-| Branch `main` belum dilindungi | Push langsung ke `main` masih mungkin | Pemilik repositori (`nathanaelmosesES`) mengaktifkan branch protection: wajib PR, wajib CI hijau, wajib satu persetujuan |
+| Sebagian pekerjaan dikerjakan di laptop masing-masing sebelum masuk repositori bersama | Tinjauan kode oleh anggota lain untuk pekerjaan itu tidak tercatat | Setiap anggota memegang tugas lewat branch dan PR sendiri, dan setiap PR ditinjau minimal satu anggota lain |
+| Branch `main` belum dilindungi | Push langsung ke `main` masih mungkin | Pemilik repositori (`jojondrw`) mengaktifkan branch protection: wajib PR, wajib CI hijau, wajib satu persetujuan |
 | Daily scrum dan retrospektif tidak tercatat | Kendala antar-anggota sulit ditelusuri, dan perbaikan proses tidak terdokumentasi | Catat ringkasan singkat di issue atau PR setiap akhir sprint |
 | Target 27 September terlewat | MVP terintegrasi baru tercapai 3 Oktober, enam hari dari target | Lihat analisis rencana dan realisasi di [jadwal](jadwal.md) |
 | Dokumen UML ditulis setelah sebagian besar kode jadi | Desain lebih banyak mendokumentasikan daripada memandu | Fitur P1 (sprint 3) sudah memakai urutan analisis, desain, implementasi |

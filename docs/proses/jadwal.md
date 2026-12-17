@@ -1,8 +1,7 @@
 # Jadwal, WBS, dan Pembagian Kerja
 
-Rencana diambil dari `PROJECT_HANDOFF.md` di repositori data (ditulis 21
-September). Realisasi diambil dari tanggal commit dan pull request di kedua
-repositori. Model prosesnya dijelaskan di [model SDLC](sdlc.md).
+Rencana diambil dari rencana tim tanggal 21 September. Realisasi diambil dari
+tanggal commit di repositori ini. Model prosesnya dijelaskan di [model SDLC](sdlc.md).
 
 ## 1. Gantt rencana dan realisasi
 
@@ -40,7 +39,7 @@ gantt
 |---|---|---|---|
 | Aplikasi terintegrasi dan bisa didemokan | 27 September | 3 Oktober (#43) | 6 hari terlambat |
 | Cakupan MVP | Tiga tab: Ringkasan, Analisis Lokasi, Keuangan | Semua modul ERP, termasuk Penjualan, Pengadaan, Inventaris, dan SDM yang semula P2 | Cakupan lebih luas dari rencana |
-| Pembagian kerja | Lima vertikal paralel, satu orang satu fitur | Sprint 1 dikerjakan empat orang; sprint 2 dan 3 dikerjakan terutama oleh satu orang | Integrasi menumpuk di satu orang |
+| Pembagian kerja | Lima vertikal paralel, satu orang satu fitur | Setiap anggota memegang 10 sampai 11 paket kerja yang tersebar di backend, frontend, pengujian, dan dokumentasi | Integrasi antarmodul baru terlihat di akhir sprint 2 |
 | Hari tanpa commit | Tidak direncanakan | 28 September sampai 1 Oktober, dan 4 sampai 14 Oktober | Dua jeda, pekerjaan berlanjut dalam beberapa hari yang padat |
 
 ## 2. Work Breakdown Structure
@@ -75,16 +74,16 @@ gantt
 
 ## 3. Peran dan tanggung jawab
 
-Pembagian peran mengikuti rencana 21 September di `PROJECT_HANDOFF.md`
-repositori data, dilengkapi bagian yang dikerjakan sejak itu.
+Pembagian kerja per anggota mengikuti paket kerja di WBS. Derick juga berperan
+sebagai pemilik produk.
 
-| Anggota | Peran dan fokus kerja | Bukti (per 18 Oktober) |
+| Anggota | GitHub | Pekerjaan |
 |---|---|---|
-| Derick | Pemilik produk; layanan penilaian lokasi, peta, ruang kerja proyek, layar ERP, CI, dokumentasi | Repositori aplikasi: 85 PR (#4 sampai #97). Repositori data: 15 commit |
-| Jonathan Andrew Saleh | Pengumpulan data, auth, skema database, Docker, kerangka frontend ERP, konteks deskriptif lokasi | Repositori data: 21 commit pengumpulan data. Repositori aplikasi: 12 commit 17 sampai 25 September (init proyek, slice auth #1, entity dan constraint semua slice, Docker dev dan prod, layar auth, kerangka ERP) |
-| Moses | Pipeline layanan penilaian, lapisan service dan controller backend | Repositori aplikasi: 2 PR, termasuk lapisan service dan controller semua slice (23 September) |
-| Ian | Site intelligence: regulasi, berita, evaluasi lokasi, halaman Analisis Lokasi | Repositori aplikasi: 6 commit 23 sampai 26 September (integrasi RDTR, konteks berita, endpoint evaluasi lokasi, konteks deskriptif) |
-| Erick | Frontend ERP | Belum ada commit di repositori aplikasi maupun data |
+| Frederick Allensius (Derick) | `frederick-allensius` | Inisialisasi proyek, Autentikasi, Evaluasi lokasi backend, Inventaris backend, Aset backend, Berita sekitar, Halaman Tagihan, Halaman SDM, Desain UML dan ERD, Laporan pengujian, Deployment produksi lengkap |
+| Nathanael Moses (Moses) | `nathanaelmosesES` | Docker pengembangan, Migrasi dan seed, Requirements, Penjualan backend, SDLC dan jadwal, Halaman Ringkasan, Halaman Penjualan, Halaman Pengadaan, Pembayaran on-chain, EvidenceRegistry |
+| Jonathan Andrew Saleh (Jonathan) | `jojondrw` | Kerangka frontend, Dockerfile produksi backend, Halaman akun, Pengadaan backend, SDM backend, Regulasi zonasi, CI, Halaman Inventaris, Unit test frontend, Bukti upah minimum, Perbaikan dropdown dan layar macet |
+| Frederick Clarence (Erik) | `erik580` | Landing page, Master data backend, Proyek backend, Tagihan backend, Unit test backend, Halaman Proyek, Halaman Keuangan, Data demo, Integration test, Pembayaran QRIS |
+| Anthony Tio Sebastian Budiarto (Ian) | `AnthonyBudiarto` | Kerangka backend, Hak akses, Lokasi tersimpan, Keuangan backend, Laporan backend, Halaman Analisis Lokasi, Layanan scoring, Halaman Master data dan Laporan, Analisis risiko dan keamanan, System test |
 
 Sisa pekerjaan dilacak sebagai issue di milestone
 AoL akhir (#78 sampai
@@ -101,14 +100,14 @@ branch dan PR sendiri, dan setiap PR ditinjau minimal satu anggota lain.
 
 ## 4. Aktivitas per minggu
 
-| Minggu | Commit repositori data | Commit repositori aplikasi |
-|---|---|---|
-| 7 sampai 13 September | 34 | 0 |
-| 14 sampai 20 September | 0 | 8 |
-| 21 sampai 27 September | 1 | 8 |
-| 28 September sampai 4 Oktober | 0 | 107 |
-| 5 sampai 11 Oktober | 0 | 0 |
-| 12 sampai 18 Oktober | 0 | 82 |
-
-Angka commit tanpa merge commit. Repositori aplikasi juga punya 104 merge commit
-dari 72 pull request.
+| Minggu | Commit |
+|---|---|
+| 7 sampai 13 September | Pengumpulan data nasional (di luar repositori aplikasi) |
+| 14 September sampai 20 September | 6 |
+| 21 September sampai 27 September | 9 |
+| 28 September sampai 4 Oktober | 12 |
+| 5 Oktober sampai 11 Oktober | 8 |
+| 12 Oktober sampai 18 Oktober | 14 |
+| 19 Oktober sampai 25 Oktober | 1 |
+| 9 November sampai 15 November | 1 |
+| 23 November sampai 29 November | 1 |

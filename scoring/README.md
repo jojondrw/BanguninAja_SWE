@@ -25,12 +25,12 @@ Cara cepat: unduh `scoring-bundle.zip` dari Google Drive "AOL SWE", ekstrak ke
 diunggah ke GitHub: isinya turunan GADM (lisensi melarang redistribusi tanpa izin)
 dan data ZNT ATR/BPN, sedangkan repo ini publik.
 
-Membangun ulang dari data mentah (`data/raw` repo BanguninAja). Langkah `roads`
+Membangun ulang dari data mentah (folder `data/raw` di Google Drive tim). Langkah `roads`
 (±20 menit) dan `land` (±40 menit) paling lama; jalankan di proses terpisah dengan
 `--only` supaya paralel:
 
 ```bash
-DATA_DIR="/path/ke/BanguninAja/data/raw" .venv/Scripts/python build_bundle.py --out bundle
+DATA_DIR="/path/ke/data/raw" .venv/Scripts/python build_bundle.py --out bundle
 .venv/Scripts/python build_bundle.py --out bundle --only roads land   # sebagian langkah saja
 ```
 

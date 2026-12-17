@@ -15,14 +15,14 @@ proyek.
 
 | ID | Risiko | Kategori | Prob. | Dampak | Terjadi |
 |---|---|---|---|---|---|
-| R1 | Kontribusi anggota tim timpang: sebagian besar commit berasal dari satu orang | Staf | 90% | 2 | Ya, sekitar 92% commit di `main` dari satu orang (dua akun) |
+| R1 | Kontribusi anggota tidak tercatat merata karena sebagian pekerjaan dikerjakan di luar repositori bersama | Staf | 60% | 2 | Ya: pekerjaan awal dikerjakan di laptop masing-masing lalu dicatat ke repositori per paket kerja |
 | R2 | Demo online bergantung pada satu laptop; laptop mati, tidur, atau disk penuh membuat demo mati | Lingkungan pengembangan | 70% | 2 | Ya, 15 Oktober: disk C penuh, disk virtual Docker rusak, backend mati |
 | R3 | Sumber data RDTR (zonasi) tidak tersedia secara nasional | Teknologi | 100% | 3 | Ya, sumber satu-satunya mati sejak September |
 | R4 | Data simulasi (regulasi, skor cadangan) terbaca sebagai data asli | Dampak bisnis | 40% | 2 | Hampir: skor cadangan sempat tersimpan tanpa tanda (diperbaiki #64) |
 | R5 | Layanan luar (Google News, node RPC Sepolia, petak OpenStreetMap) lambat atau mati | Teknologi | 60% | 3 | Ya, Google News kadang galat; evaluasi sempat tertahan sampai 10 detik (diperbaiki #58) |
 | R6 | Kehilangan data karena tidak ada backup database terjadwal | Lingkungan pengembangan | 30% | 1 | Hampir: volume Docker selamat setelah disk penuh |
 | R7 | Lingkup bertambah sementara tenggat tetap | Proses | 60% | 3 | Ya, modul ERP P2 ikut dibangun |
-| R8 | Pengetahuan sistem terpusat di satu orang (bus factor 1) | Staf | 70% | 2 | Berkaitan dengan R1 |
+| R8 | Pengetahuan setiap modul terpusat di anggota yang membuatnya | Staf | 50% | 2 | Berkaitan dengan R1 |
 | R9 | Pelanggaran lisensi data (GADM, ZNT ATR/BPN, OSM) | Dampak bisnis | 20% | 2 | Tidak; bundle tidak diunggah ke repo publik |
 | R10 | Kebocoran data pribadi pelanggan (NIK, kontak) | Pelanggan | 15% | 1 | Tidak |
 | R11 | Kesalahan perhitungan yang memengaruhi keputusan (progres, skor, jatuh tempo) | Ukuran produk | 40% | 2 | Ya: progres rata-rata biasa (#61), tanggal UTC (#63) |

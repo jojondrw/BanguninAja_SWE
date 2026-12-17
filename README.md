@@ -1,6 +1,6 @@
 # BanguninAja
 
-[![CI](https://github.com/nathanaelmosesES/BanguninAjaApp/actions/workflows/ci.yml/badge.svg)](https://github.com/nathanaelmosesES/BanguninAjaApp/actions/workflows/ci.yml)
+[![CI](https://github.com/jojondrw/BanguninAja_SWE/actions/workflows/ci.yml/badge.svg)](https://github.com/jojondrw/BanguninAja_SWE/actions/workflows/ci.yml)
 
 Sistem pendukung keputusan pemilihan lokasi bangunan, digabung dengan modul ERP
 untuk mengelola proyek yang sudah berjalan.
@@ -10,6 +10,24 @@ untuk mengelola proyek yang sudah berjalan.
 | Frontend | React 19, Vite, TypeScript, Tailwind v4, TanStack Query, Zustand |
 | Backend | Go 1.27, Gin, GORM, arsitektur vertical slice |
 | Database | PostgreSQL 18 dengan PostGIS |
+
+## Tim dan pembagian kerja
+
+BanguninAja dikerjakan Kelompok 2 kelas LA09 untuk AoL COMP6100001 Software
+Engineering, BINUS University.
+
+| Anggota | GitHub | Pekerjaan |
+|---|---|---|
+| Frederick Allensius (Derick) | `frederick-allensius` | Inisialisasi proyek, Autentikasi, Evaluasi lokasi backend, Inventaris backend, Aset backend, Berita sekitar, Halaman Tagihan, Halaman SDM, Desain UML dan ERD, Laporan pengujian, Deployment produksi lengkap |
+| Nathanael Moses (Moses) | `nathanaelmosesES` | Docker pengembangan, Migrasi dan seed, Requirements, Penjualan backend, SDLC dan jadwal, Halaman Ringkasan, Halaman Penjualan, Halaman Pengadaan, Pembayaran on-chain, EvidenceRegistry |
+| Jonathan Andrew Saleh (Jonathan) | `jojondrw` | Kerangka frontend, Dockerfile produksi backend, Halaman akun, Pengadaan backend, SDM backend, Regulasi zonasi, CI, Halaman Inventaris, Unit test frontend, Bukti upah minimum, Perbaikan dropdown dan layar macet |
+| Frederick Clarence (Erik) | `erik580` | Landing page, Master data backend, Proyek backend, Tagihan backend, Unit test backend, Halaman Proyek, Halaman Keuangan, Data demo, Integration test, Pembayaran QRIS |
+| Anthony Tio Sebastian Budiarto (Ian) | `AnthonyBudiarto` | Kerangka backend, Hak akses, Lokasi tersimpan, Keuangan backend, Laporan backend, Halaman Analisis Lokasi, Layanan scoring, Halaman Master data dan Laporan, Analisis risiko dan keamanan, System test |
+
+Sebagian besar pekerjaan di atas awalnya dikerjakan di laptop masing-masing
+anggota, lalu dicatat ke repositori ini per paket kerja. Tanggal setiap commit
+mengikuti tanggal paket itu dikerjakan, dan nama pembuatnya mengikuti pembagian
+kerja tim.
 
 ## Serah terima ke anggota tim
 
@@ -23,7 +41,7 @@ laptop pemegang demo menyala, karena `/api` diteruskan lewat tunnel ke laptop it
 
 | Apa | Dari mana |
 |---|---|
-| Akses repo `nathanaelmosesES/BanguninAjaApp` | Diundang sebagai collaborator di GitHub |
+| Akses repo `jojondrw/BanguninAja_SWE` | Diundang sebagai collaborator di GitHub |
 | Docker Desktop dan Node.js | Pasang sendiri |
 | `.env` | Salin dari `.env.example` (langkah di bawah). `JWT_ACCESS_SECRET`, `POSTGRES_PASSWORD`, dan `DEMO_USER_PASSWORD` dibuat sendiri |
 | `scoring-bundle.zip` (239 MB) | Google Drive tim "AOL SWE", untuk analisis lokasi |
@@ -149,11 +167,11 @@ Semua kode berawalan `DEMO-`, tanggal dihitung dari hari ini, dan aman diulang
 
 ### 3b. Isi data RDTR (opsional)
 
-Berkas `rdtr_*.json` tidak ada di repo ini — ada di folder `data/raw/rdtr` repo
-data BanguninAja (atau Google Drive tim). Pasang foldernya ke container:
+Berkas `rdtr_*.json` tidak ada di repo ini. Berkas itu ada di folder `data/raw/rdtr`
+di Google Drive tim "AOL SWE". Pasang foldernya ke container:
 
 ```bash
-docker compose run --rm -v "/path/ke/BanguninAja/data/raw/rdtr:/rdtr" backend go run ./cmd/import-rdtr -dir /rdtr
+docker compose run --rm -v "/path/ke/data/raw/rdtr:/rdtr" backend go run ./cmd/import-rdtr -dir /rdtr
 ```
 
 Tanpa langkah ini, nilai regulasi tetap muncul tapi ditandai simulasi.
