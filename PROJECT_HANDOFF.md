@@ -58,11 +58,12 @@
 
 Pages are lazy-loaded per route; a route-level error boundary keeps one broken page from blanking the app.
 
-### Who built what (git authors)
-- **Jonathan Andrew Saleh** — auth, DB schema, Docker, ERP frontend shell + Overview/Financial (first version)
-- **nathanaelmosesES (Moses)** — service/controller layer for all 13 slices
-- **AnthonyBudiarto (Ian)** — regulation, news, `site/evaluate`, Location page
-- **draxmit (Derick)** — seed data, scoring service + training + data bundle, map + layers, project workspace, all ERP screens added in October, UI refresh, CI
+### Who built what
+- **Frederick Allensius (Derick)**: Inisialisasi proyek, Autentikasi, Evaluasi lokasi backend, Inventaris backend, Aset backend, Berita sekitar, Halaman Tagihan, Halaman SDM, Desain UML dan ERD, Laporan pengujian, Deployment produksi lengkap
+- **Nathanael Moses (Moses)**: Docker pengembangan, Migrasi dan seed, Requirements, Penjualan backend, SDLC dan jadwal, Halaman Ringkasan, Halaman Penjualan, Halaman Pengadaan, Pembayaran on-chain, EvidenceRegistry
+- **Jonathan Andrew Saleh (Jonathan)**: Kerangka frontend, Dockerfile produksi backend, Halaman akun, Pengadaan backend, SDM backend, Regulasi zonasi, CI, Halaman Inventaris, Unit test frontend, Bukti upah minimum, Perbaikan dropdown dan layar macet
+- **Frederick Clarence (Erik)**: Landing page, Master data backend, Proyek backend, Tagihan backend, Unit test backend, Halaman Proyek, Halaman Keuangan, Data demo, Integration test, Pembayaran QRIS
+- **Anthony Tio Sebastian Budiarto (Ian)**: Kerangka backend, Hak akses, Lokasi tersimpan, Keuangan backend, Laporan backend, Halaman Analisis Lokasi, Layanan scoring, Halaman Master data dan Laporan, Analisis risiko dan keamanan, System test
 
 ---
 
@@ -143,7 +144,7 @@ Tracked as issues in the AoL akhir milestone.
 |---|---|---|---|
 | L1 (#78) | Final presentation (slides or video) | Problem, solution, design, testing, team contributions, ethics, SE trends. Material: `docs/proses`, `docs/pengujian`, `docs/analisis` | high |
 | L2 (#79) | Every member contributes through their own branch and PR | The VCS criterion grades consistent contributions from all members; most PRs since 2026-10-02 come from one account. See `docs/proses/jadwal.md` §3 | high |
-| L3 (#80) | Branch protection on `main` | Repo owner (`nathanaelmosesES`): require PR, the 5 CI jobs, and one approval | high |
+| L3 (#80) | Branch protection on `main` | Repo owner (`jojondrw`): require PR, the 5 CI jobs, and one approval | high |
 | L4 (#81) | ~~Run acceptance scenario AT-13 (on-chain payment with a wallet on Sepolia)~~ | ✅ 2026-10-18: DEMO-INV-003 paid on Sepolia (tx `0x7be583…abff02`), invoice and linked receivable paid, cash-in recorded; 17 of 17 acceptance scenarios pass. `docs/pengujian/acceptance.md` | done |
 | L5 (#82) | Project-level access (OWASP A01) | Project roles in `project_member` are not enforced yet; needs a team decision on who sees which project | medium |
 | L6 (#83) | Audit trail for role and status changes (A09) | Touches `auth/*` (see §6), so agree on it first | medium |
@@ -169,7 +170,7 @@ Tracked as issues in the AoL akhir milestone.
 - `auth/*` and the login/session frontend. The only changes since 2026-10-03 were small security fixes (#62 password length, #68 login rate limit and security headers) and the user audit trail (#83, approved by Derick), each with tests.
 - The `site` slice's stub fallback — it keeps the demo alive if the scoring service is down.
 - `scoring/train.py`'s refusal to bulk-query the live ATR/BPN server.
-- The RDTR scraper's throttling in `BanguninAja/scripts/ambil_rdtr.py`.
+- The RDTR scraper's throttling in `scripts/ambil_rdtr.py` (data collection scripts on the team Drive).
 
 ---
 

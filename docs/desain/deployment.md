@@ -81,7 +81,7 @@ flowchart LR
         compose["docker compose<br>database + backend<br>(+ scoring, profil opsional)"]
     end
 
-    subgraph gh["GitHub: nathanaelmosesES/BanguninAjaApp"]
+    subgraph gh["GitHub: jojondrw/BanguninAja_SWE"]
         pr["Pull request ke main"]
         subgraph ci["GitHub Actions: CI"]
             go["Backend (Go)<br>go vet, go test"]
