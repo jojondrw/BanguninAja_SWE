@@ -52,7 +52,10 @@ export function LoginPage() {
           onChange={(event) => setPassword(event.target.value)}
         />
 
-        <Button type="submit" isPending={login.isPending} pendingLabel="Sedang masuk">
+        {/* Tetap tampil memuat setelah login berhasil: perpindahan ke Ringkasan
+            berjalan sebagai transisi, jadi halaman ini masih terlihat selama
+            halaman tujuan dimuat. */}
+        <Button type="submit" isPending={login.isPending || login.isSuccess} pendingLabel="Sedang masuk">
           Masuk
         </Button>
       </form>
