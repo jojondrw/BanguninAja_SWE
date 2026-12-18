@@ -277,7 +277,9 @@ Sudah jalan:
 - Progres berbobot RAB, kurva S, laporan harian lapangan, termin kontraktor
   dengan retensi yang menjadi hutang di Tagihan, dan adendum (pekerjaan
   tambah-kurang) yang disetujui Admin
-- Hak akses per modul untuk 7 peran
+- Hak akses per modul untuk 7 peran, ditambah hak akses per proyek lewat
+  anggota tim proyek
+- Penagihan termin ke pemberi kerja yang menjadi piutang
 - Pembayaran tagihan on-chain di jaringan uji Sepolia dan lewat QRIS, bukti
   anti-tamper di kontrak EvidenceRegistry, dan bukti upah tidak di bawah UMK
   tanpa membuka gaji
@@ -286,7 +288,7 @@ Sudah jalan:
 
 Belum dikerjakan:
 
-- Hak akses per proyek (sekarang per modul)
-- Penagihan termin ke pemberi kerja
+- Pemindaian blok untuk pembayaran on-chain, sehingga pembayaran dari dompet di
+  ponsel masih perlu menempel hash transaksi di halaman bayar
 
 Rincian dan sisa pekerjaan lain ada di `PROJECT_HANDOFF.md`.
