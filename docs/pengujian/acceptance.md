@@ -20,10 +20,10 @@ disetujui.
 
 | ID | Peran | Skenario | Status | Bukti | Disetujui |
 |---|---|---|---|---|---|
-| AT-01 | Semua | Masuk dan keluar | Lulus (UI) | Masuk dengan akun demo, sesi pulih setelah muat ulang || Ian, 18 Des 2026 |
-| AT-02 | Manajer Proyek | Melihat progres proyek berbobot dan kurva S | Lulus (UI) | RSIA: 46% berbobot RAB, 26 poin di belakang rencana, tooltip kurva || Ian, 18 Des 2026 |
-| AT-03 | Manajer Proyek | Memperbarui progres satu tahap | Lulus (UI) | Form terbuka hanya untuk satu tahap, tertutup setelah disimpan || Ian, 18 Des 2026 |
-| AT-04 | Manajer Proyek | Mengaitkan item RAB ke tahap | Lulus (API) | System test ST-02; pilihan Tahap di form terlihat di UI || Ian, 18 Des 2026 |
+| AT-01 | Semua | Masuk dan keluar | Lulus (UI) | Masuk dengan akun demo, sesi pulih setelah muat ulang | Ian, 18 Des 2026 |
+| AT-02 | Manajer Proyek | Melihat progres proyek berbobot dan kurva S | Lulus (UI) | RSIA: 46% berbobot RAB, 26 poin di belakang rencana, tooltip kurva | Ian, 18 Des 2026 |
+| AT-03 | Manajer Proyek | Memperbarui progres satu tahap | Lulus (UI) | Form terbuka hanya untuk satu tahap, tertutup setelah disimpan | Ian, 18 Des 2026 |
+| AT-04 | Manajer Proyek | Mengaitkan item RAB ke tahap | Lulus (API) | System test ST-02; pilihan Tahap di form terlihat di UI | Ian, 18 Des 2026 |
 | AT-05 | Manajer Proyek | Menulis laporan harian | Lulus (UI) | Tanggal bawaan hari ini, laporan muncul di atas, ringkasan berubah | |
 | AT-06 | Manajer Proyek | Ditolak saat menulis laporan kedua di hari yang sama atau untuk besok | Lulus (API) | System test ST-03 (409 dan 422) | |
 | AT-07 | Manajer Proyek | Mengevaluasi titik lokasi dan mengunduh laporan PDF | Lulus (API) | System test ST-04: skor 77, PDF 9 kB | |
