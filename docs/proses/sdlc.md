@@ -15,13 +15,13 @@ data. Model ini sama dengan yang disampaikan di presentasi progres.
 
 | Unsur Scrum | Penerapan di BanguninAja | Bukti |
 |---|---|---|
-| Pemilik produk | Derick menetapkan prioritas dan menerima hasil setiap sprint | Keputusan fitur P1 dan permintaan UI yang lebih lega menjadi #60 sampai #87 |
-| Product backlog | Tugas T1 sampai T19 dan G1 sampai G6 di `PROJECT_HANDOFF.md`; sejak 17 Oktober issue #78 sampai #85 di milestone AoL akhir | `PROJECT_HANDOFF.md`, GitHub Issues |
+| Pemilik produk | Derick menetapkan prioritas dan menerima hasil setiap sprint | Keputusan fitur P1 dan permintaan UI yang lebih lega menjadi fitur P1 di sprint 3 |
+| Product backlog | Tugas T1 sampai T19 dan G1 sampai G6 di `PROJECT_HANDOFF.md`; sejak 17 Oktober issue di milestone AoL akhir | `PROJECT_HANDOFF.md`, GitHub Issues |
 | Sprint dan inkremen | Sprint satu sampai dua minggu (bagian 3). Setiap perubahan masuk ke `main` lewat pull request dan CI hijau, jadi `main` selalu bisa dijalankan | Sejak 2 Oktober semua perubahan lewat PR, kecuali satu pembaruan dokumen handoff hari itu; fase fondasi masih punya 14 commit langsung |
 | Sprint review | Presentasi progres dan demo aplikasi kepada dosen | Tujuh versi deck presentasi progres |
 | Definition of done | Test lulus di CI, dokumen ikut diperbarui, perubahan UI dicek di browser | Bagian 4 |
-| Prototipe | Tampilan disepakati sebelum dibangun, lalu diperhalus lewat tinjauan desain | Deck progres, tinjauan desain #53 dan #54 |
-| Kebutuhan yang berubah | Analisis [kelengkapan domain](../analisis/kelengkapan-domain.md) (16 Oktober) menambah empat fitur P1 ke backlog, dan keempatnya selesai di sprint 3 | #61, #65, #71, #72 |
+| Prototipe | Tampilan disepakati sebelum dibangun, lalu diperhalus lewat tinjauan desain | Deck progres, tinjauan desain |
+| Kebutuhan yang berubah | Analisis [kelengkapan domain](../analisis/kelengkapan-domain.md) (16 Oktober) menambah empat fitur P1 ke backlog, dan keempatnya selesai di sprint 3 | [kelengkapan domain](../analisis/kelengkapan-domain.md) |
 
 ### Kenapa Scrum, bukan model lain
 
@@ -45,7 +45,7 @@ pertama kali dikerjakan dan di mana hasilnya disimpan.
 | Implementasi | 17 September | Tiga sprint pembangunan setelah sprint 0, lihat bagian 3 | `backend/`, `frontend/`, `scoring/` |
 | Pengujian | 23 September (unit test pertama) | Unit, integration, system, acceptance. CI sejak 2 Oktober | [pengujian](../pengujian/README.md) |
 | Deployment | 2 Oktober | Docker Compose untuk pengembangan, demo online lewat Vercel dan Cloudflare tunnel | [deployment](../desain/deployment.md) |
-| Pemeliharaan | 2 Oktober | Perbaikan lewat branch `fix/*`, misalnya #70: bug pencarian zona yang ditemukan integration test di CI | Pull request berawalan `fix` |
+| Pemeliharaan | 2 Oktober | Perbaikan lewat branch `fix/*`, misalnya bug pencarian zona yang ditemukan integration test di CI | Pull request berawalan `fix` |
 
 ### Alat yang mendukung tiap tahapan
 
@@ -56,18 +56,18 @@ pertama kali dikerjakan dan di mana hasilnya disimpan.
 | Desain | Mermaid (diagram sebagai kode), PostgreSQL `pg_constraint` | 37 diagram UML dan ERD ditulis sebagai teks, jadi bisa di-diff dan diperbarui bersama kodenya. ERD diturunkan dari foreign key yang benar-benar ada di database |
 | Implementasi | Go, Gin, GORM; React, Vite, TypeScript, Tailwind; Python FastAPI; Docker Compose dengan air | Docker Compose menyamakan lingkungan semua anggota; air membangun ulang backend setiap berkas disimpan |
 | Pengujian | `go test`, Vitest dan Testing Library, pytest, test integration ke PostGIS sungguhan, skrip system test, browser untuk acceptance | Empat level pengujian berjalan dengan alat yang sesuai bahasanya. Hasilnya dicatat di [laporan pengujian](../pengujian/laporan-hasil.md) |
-| Keamanan | `govulncheck`, `npm audit`, OWASP Top 10 sebagai daftar periksa | Kerentanan dependensi diperiksa otomatis di setiap PR sejak #74 |
+| Keamanan | `govulncheck`, `npm audit`, OWASP Top 10 sebagai daftar periksa | Kerentanan dependensi diperiksa otomatis di setiap push dan PR |
 | Deployment | Dockerfile produksi, Vercel, Cloudflare Tunnel | Frontend di Vercel, API demo dari laptop lewat tunnel tanpa membuka port |
-| Manajemen proyek dan kolaborasi | GitHub Issues dengan milestone dan label prioritas, pull request, GitHub Actions, Gantt Mermaid | Sampai 17 Oktober tugas dilacak di `PROJECT_HANDOFF.md` dan terlihat sebagai PR beserta status CI-nya. Sejak itu sisa pekerjaan menjadi issue #78 sampai #85 di milestone AoL akhir, dan PR yang menyelesaikannya menutup issue-nya secara otomatis |
+| Manajemen proyek dan kolaborasi | GitHub Issues dengan milestone dan label prioritas, pull request, GitHub Actions, Gantt Mermaid | Sampai 17 Oktober tugas dilacak di `PROJECT_HANDOFF.md` dan terlihat sebagai PR beserta status CI-nya. Sejak itu sisa pekerjaan menjadi issue di milestone AoL akhir, dan PR yang menyelesaikannya menutup issue-nya secara otomatis |
 
 ## 3. Sprint
 
-| Sprint | Tanggal | Hasil | PR |
+| Sprint | Tanggal | Hasil | Bukti |
 |---|---|---|---|
 | 0. Eksplorasi data | 7 sampai 13 September | Sumber data nasional diuji dan diambil, arsitektur dan desain data ditulis | Repositori data |
-| 1. Fondasi | 14 sampai 27 September | Auth dengan access dan refresh token, skema database, Docker, lapisan service dan controller semua slice, regulasi, berita, evaluasi lokasi, kerangka peta | #1 sampai #3 dan commit langsung |
-| 2. MVP lengkap | 28 September sampai 4 Oktober | Penilaian lokasi dari data GIS sungguhan, lapisan peta, ruang kerja proyek, semua layar ERP, modul yang saling terhubung (G1 sampai G6), CI | #4 sampai #43 |
-| 3. Banyak peran, mutu, dan kedalaman domain | 12 sampai 18 Oktober | Hak akses 7 peran dan per proyek, laporan, data demo, pembayaran on-chain, dokumen UML, pengujian empat level, keamanan, progres berbobot, laporan harian, termin dan retensi, adendum, jejak audit | #44 sampai #87 |
+| 1. Fondasi | 14 sampai 27 September | Auth dengan access dan refresh token, skema database, Docker, lapisan service dan controller semua slice, regulasi, berita, evaluasi lokasi, kerangka peta | Riwayat commit |
+| 2. MVP lengkap | 28 September sampai 4 Oktober | Penilaian lokasi dari data GIS sungguhan, lapisan peta, ruang kerja proyek, semua layar ERP, modul yang saling terhubung (G1 sampai G6), CI | Riwayat commit |
+| 3. Banyak peran, mutu, dan kedalaman domain | 12 sampai 18 Oktober | Hak akses 7 peran dan per proyek, laporan, data demo, pembayaran on-chain, dokumen UML, pengujian empat level, keamanan, progres berbobot, laporan harian, termin dan retensi, adendum, jejak audit | Riwayat commit |
 
 Tidak ada commit pada 5 sampai 11 Oktober, sehingga minggu itu tidak dihitung
 sebagai sprint.
@@ -78,8 +78,8 @@ sebagai sprint.
 |---|---|
 | Satu tugas, satu branch | Nama branch mengikuti jenis perubahan: `feat/`, `fix/`, `docs/`, `test/`, `perf/`, `style/`, `refactor/`, `ci/` |
 | Pesan commit konvensional | `jenis(cakupan): ringkasan`, misalnya `fix(regulation): pilih zona terdekat`. Badan commit menjelaskan alasan, bukan mengulang isi diff |
-| Pull request untuk setiap perubahan ke `main` | 72 PR sampai 17 Oktober. Deskripsi PR memuat apa yang berubah, cara mengecek, dan keterbatasan |
-| Continuous integration | GitHub Actions sejak #23 (2 Oktober), sekarang lima job: backend Go, integration test ke PostgreSQL dan PostGIS (sejak #66), pemeriksaan kerentanan dependensi dengan `govulncheck` (sejak #74), frontend React dengan audit npm, layanan penilaian Python. PR digabung setelah semua job hijau. Aturan ini masih kesepakatan, belum dipaksa oleh branch protection |
+| Pull request untuk setiap perubahan ke `main` | Deskripsi PR memuat apa yang berubah, cara mengecek, dan keterbatasan |
+| Continuous integration | GitHub Actions sejak 2 Oktober, sekarang lima job: backend Go, integration test ke PostgreSQL dan PostGIS, pemeriksaan kerentanan dependensi dengan `govulncheck`, frontend React dengan audit npm, layanan penilaian Python. PR digabung setelah semua job hijau. Aturan ini masih kesepakatan, belum dipaksa oleh branch protection |
 | Merge commit | PR digabung dengan merge commit, jadi riwayat menunjukkan batas setiap PR |
 | Definisi selesai | Test lulus di CI, dokumen requirements atau desain ikut diperbarui, perubahan UI diperiksa di browser termasuk lebar ponsel, data uji berawalan `UJI-` dihapus setelah pemeriksaan |
 

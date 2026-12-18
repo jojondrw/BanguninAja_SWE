@@ -37,7 +37,7 @@ gantt
 
 | Hal | Rencana | Realisasi | Selisih |
 |---|---|---|---|
-| Aplikasi terintegrasi dan bisa didemokan | 27 September | 3 Oktober (#43) | 6 hari terlambat |
+| Aplikasi terintegrasi dan bisa didemokan | 27 September | 3 Oktober | 6 hari terlambat |
 | Cakupan MVP | Tiga tab: Ringkasan, Analisis Lokasi, Keuangan | Semua modul ERP, termasuk Penjualan, Pengadaan, Inventaris, dan SDM yang semula P2 | Cakupan lebih luas dari rencana |
 | Pembagian kerja | Lima vertikal paralel, satu orang satu fitur | Setiap anggota memegang 10 sampai 11 paket kerja yang tersebar di backend, frontend, pengujian, dan dokumentasi | Integrasi antarmodul baru terlihat di akhir sprint 2 |
 | Hari tanpa commit | Tidak direncanakan | 28 September sampai 1 Oktober, dan 4 sampai 14 Oktober | Dua jeda, pekerjaan berlanjut dalam beberapa hari yang padat |
@@ -48,29 +48,29 @@ gantt
 |---|---|---|---|
 | **1** | **Data dan analisis lokasi** | | |
 | 1.1 | Pengumpulan data nasional: BPS, InaRISK, ZNT, RDTR, Pusiknas, OSM | Selesai | Repositori data, 7 sampai 13 September |
-| 1.2 | Layanan penilaian lokasi (Python, lima dimensi, bobot per profil bangunan) | Selesai | #7, #18 |
-| 1.3 | Evaluasi lokasi, regulasi, dan berita | Selesai | Fondasi, #10, #58, #64, #70 |
-| 1.4 | Peta, lapisan data, perbandingan, laporan PDF | Selesai | #6, #27, #28, #50 |
+| 1.2 | Layanan penilaian lokasi (Python, lima dimensi, bobot per profil bangunan) | Selesai | Riwayat commit |
+| 1.3 | Evaluasi lokasi, regulasi, dan berita | Selesai | Riwayat commit |
+| 1.4 | Peta, lapisan data, perbandingan, laporan PDF | Selesai | Riwayat commit |
 | **2** | **ERP proyek** | | |
-| 2.1 | Proyek: tahap, RAB, izin, tim, progres berbobot, kurva S, laporan harian | Selesai | #13, #26, #48, #61, #65 |
-| 2.2 | Kontrak kontraktor: termin, retensi, adendum | Selesai | #71, #72 |
-| 2.3 | Keuangan: anggaran, kas, jurnal, buku besar | Selesai | #31, #38, #41 |
-| 2.4 | Tagihan: faktur, piutang, hutang, pembayaran, on-chain | Selesai | #25, #36, #43, #52 |
-| 2.5 | Penjualan: prospek, unit, kontrak, cicilan | Selesai | #14, #29, #35 |
-| 2.6 | Pengadaan, inventaris, aset, dan alat | Selesai | #14, #16, #30, #34, #37 |
-| 2.7 | SDM: karyawan, absensi, penggajian | Selesai | #16, #34 |
-| 2.8 | Laporan PDF, XLSX, CSV | Selesai | #45 |
+| 2.1 | Proyek: tahap, RAB, izin, tim, progres berbobot, kurva S, laporan harian | Selesai | Riwayat commit |
+| 2.2 | Kontrak kontraktor: termin, retensi, adendum | Selesai | Riwayat commit |
+| 2.3 | Keuangan: anggaran, kas, jurnal, buku besar | Selesai | Riwayat commit |
+| 2.4 | Tagihan: faktur, piutang, hutang, pembayaran, on-chain | Selesai | Riwayat commit |
+| 2.5 | Penjualan: prospek, unit, kontrak, cicilan | Selesai | Riwayat commit |
+| 2.6 | Pengadaan, inventaris, aset, dan alat | Selesai | Riwayat commit |
+| 2.7 | SDM: karyawan, absensi, penggajian | Selesai | Riwayat commit |
+| 2.8 | Laporan PDF, XLSX, CSV | Selesai | Riwayat commit |
 | **3** | **Platform** | | |
-| 3.1 | Auth, sesi, dan hak akses 7 peran | Selesai | #1, #44, #51, #62, #68 |
-| 3.2 | Data master | Selesai | #5, #49 |
-| 3.3 | Docker, CI, demo online, pemeriksaan kerentanan | Selesai | Fondasi, #23, #66, #74 |
+| 3.1 | Auth, sesi, dan hak akses 7 peran | Selesai | Riwayat commit |
+| 3.2 | Data master | Selesai | Riwayat commit |
+| 3.3 | Docker, CI, demo online, pemeriksaan kerentanan | Selesai | Riwayat commit |
 | **4** | **Dokumentasi dan mutu** | | |
 | 4.1 | Requirements | Berjalan terus | [requirements](../requirements) |
-| 4.2 | Desain UML dan ERD | Selesai | #55 |
-| 4.3 | Pengujian unit, integration, system, acceptance | Selesai, 17 dari 17 skenario acceptance lulus (AT-13 dibayar di Sepolia 18 Oktober) | #57, #66, #67 |
-| 4.4 | Risiko, keamanan, etika | Selesai | #69 |
+| 4.2 | Desain UML dan ERD | Selesai | Riwayat commit |
+| 4.3 | Pengujian unit, integration, system, acceptance | Selesai, 17 dari 17 skenario acceptance lulus (AT-13 dibayar di Sepolia 18 Oktober) | Riwayat commit |
+| 4.4 | Risiko, keamanan, etika | Selesai | Riwayat commit |
 | 4.5 | Proses SDLC dan jadwal | Dokumen ini | |
-| **5** | **Presentasi akhir** | Berjalan | #78 |
+| **5** | **Presentasi akhir** | Berjalan | Riwayat commit |
 
 ## 3. Peran dan tanggung jawab
 
@@ -85,18 +85,16 @@ sebagai pemilik produk.
 | Frederick Clarence (Erik) | `erik580` | Landing page, Master data backend, Proyek backend, Tagihan backend, Unit test backend, Halaman Proyek, Halaman Keuangan, Data demo, Integration test, Pembayaran QRIS |
 | Anthony Tio Sebastian Budiarto (Ian) | `AnthonyBudiarto` | Kerangka backend, Hak akses, Lokasi tersimpan, Keuangan backend, Laporan backend, Halaman Analisis Lokasi, Layanan scoring, Halaman Master data dan Laporan, Analisis risiko dan keamanan, System test |
 
-Sisa pekerjaan dilacak sebagai issue di milestone
-AoL akhir (#78 sampai
-#85, lalu #98 sampai #102). Setiap anggota mengambil issue, mengerjakannya lewat
+Sisa pekerjaan dilacak sebagai issue di milestone AoL akhir. Setiap anggota mengambil issue, mengerjakannya lewat
 branch dan PR sendiri, dan setiap PR ditinjau minimal satu anggota lain.
 
-| Issue | Anggota | Isi |
-|---|---|---|
-| #98 | Ian | Hapus komentar di slice `site`, rapikan format `regulation/service.go` |
-| #99 | Jonathan | Hapus komentar di `config.go` dan data seed |
-| #100 | Erick | Hapus tiga ekspor frontend yang tidak terpakai |
-| #101 | Moses | Test kasus tepi untuk API layanan penilaian |
-| #102 | Semua | Ulang skenario acceptance dan isi kolom Disetujui |
+| Anggota | Isi |
+|---|---|
+| Ian | Hapus komentar di slice `site`, rapikan format `regulation/service.go` |
+| Jonathan | Hapus komentar di `config.go` dan data seed |
+| Erick | Hapus tiga ekspor frontend yang tidak terpakai |
+| Moses | Test kasus tepi untuk API layanan penilaian |
+| Semua | Ulang skenario acceptance dan isi kolom Disetujui |
 
 ## 4. Aktivitas per minggu
 

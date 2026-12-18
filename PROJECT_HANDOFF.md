@@ -10,10 +10,10 @@
 
 - **Site intelligence is real end to end.** `POST /api/site/evaluate` scores a point from actual GIS data through the Python service in `scoring/`. The data is a 267 MB bundle, 239 MB zipped (not the 18 GB raw data), so the service can be hosted.
 - **Every ERP module has a screen and the modules are linked** (G1–G6 in §5): projects, finance, billing, sales, procurement, inventory, HR, reports.
-- **Since 2026-10-15:** role-based access for 7 roles on every module (#44, #51), report export to PDF/XLSX/CSV (#45), realistic demo data via `cmd/seed-demo` (#47), project teams (#48), master data page (#49), location PDF report (#50), on-chain payment simulation on Sepolia (#52).
-- **Construction depth** (P1 list in `docs/analisis/kelengkapan-domain.md`, all done): progress weighted by RAB value plus an S-curve (#61), daily field reports (#65), a contractor contract per project with progress-based payment terms and retention that become payables in billing (#71), and change orders approved by Admin with cumulative term amounts (#72).
-- **Quality gates:** 5 CI jobs on every PR — Go unit tests, integration tests against real PostgreSQL + PostGIS (#66), `govulncheck` (#74), frontend lint/build/tests plus `npm audit` of production dependencies, and the Python scoring tests.
-- **Docs for the AoL criteria:** UML and ERD (`docs/desain`), test plan and results at four levels (`docs/pengujian`), risks, OWASP and ethics (`docs/analisis/risiko-keamanan.md`), SDLC model, Gantt plan vs actual and WBS (`docs/proses`, PR #73), SE trends and professional ethics (`docs/analisis/tren-rpl.md`, PR #75).
+- **Since 2026-10-15:** role-based access for 7 roles on every module, report export to PDF/XLSX/CSV, realistic demo data via `cmd/seed-demo`, project teams, master data page, location PDF report, on-chain payment simulation on Sepolia.
+- **Construction depth** (P1 list in `docs/analisis/kelengkapan-domain.md`, all done): progress weighted by RAB value plus an S-curve, daily field reports, a contractor contract per project with progress-based payment terms and retention that become payables in billing, and change orders approved by Admin with cumulative term amounts.
+- **Quality gates:** 5 CI jobs on every PR: Go unit tests, integration tests against real PostgreSQL + PostGIS, `govulncheck`, frontend lint/build/tests plus `npm audit` of production dependencies, and the Python scoring tests.
+- **Docs for the AoL criteria:** UML and ERD (`docs/desain`), test plan and results at four levels (`docs/pengujian`), risks, OWASP and ethics (`docs/analisis/risiko-keamanan.md`), SDLC model, Gantt plan vs actual and WBS (`docs/proses`), SE trends and professional ethics (`docs/analisis/tren-rpl.md`).
 - **Left:** the final presentation, contributions from every member through their own PRs, and the items in §5.
 
 ---
@@ -23,13 +23,13 @@
 ### Backend (Go / Gin / GORM / PostGIS)
 | Area | Status |
 |---|---|
-| Auth, 7-role access matrix checked on every request, last-admin guard | ✅ #44, #51; password length and login rate limit #62, #68 |
+| Auth, 7-role access matrix checked on every request, last-admin guard | ✅ password length and login rate limit |
 | 16 slices (`asset`, `auth`, `billing`, `finance`, `hr`, `inventory`, `location`, `master`, `news`, `procurement`, `project`, `regulation`, `reporting`, `sales`, `scoring`, `site`) | ✅ vertical slices, see `docs/requirements/backend/arsitektur.md` |
-| `site` → `POST /api/site/evaluate` | ✅ predictive + descriptive; news fetched in parallel with a 2 s budget and a 15-minute cache (#58); fallback scores flagged `is_simulated` (#64) |
+| `site` → `POST /api/site/evaluate` | ✅ predictive + descriptive; news fetched in parallel with a 2 s budget and a 15-minute cache; fallback scores flagged `is_simulated` |
 | `site` → `GET /api/site/tiles/:layer/:z/:x/:y` | ✅ auth-protected proxy to the scoring service's map tiles |
-| `project` → weighted progress, progress history, S-curve, daily reports | ✅ #61, #65 |
-| `project` → contractor contract, payment terms, retention, change orders | ✅ #71, #72. Rules and error codes: `docs/requirements/backend/slice-bisnis.md` |
-| `billing` → on-chain payment requests on Sepolia | ✅ #52 |
+| `project` → weighted progress, progress history, S-curve, daily reports | ✅ |
+| `project` → contractor contract, payment terms, retention, change orders | ✅ Rules and error codes: `docs/requirements/backend/slice-bisnis.md` |
+| `billing` → on-chain payment requests on Sepolia | ✅ |
 | `cmd/migrate`, `cmd/seed`, `cmd/seed-demo` (`--reset-demo`), `cmd/import-rdtr` | ✅ |
 | Integration tests (`-tags integration`, DB name must end in `_test`) | ✅ 9 tests, also in CI |
 
@@ -115,7 +115,7 @@ After every pull of `main`:
 ```bash
 docker compose exec backend go run ./cmd/migrate
 docker compose exec -e DEMO_USER_PASSWORD=<demo password> backend go run ./cmd/seed-demo
-docker compose build backend    # once, since #74 pins Go 1.27.2 in the images
+docker compose build backend    # once, the images pin Go 1.27.5
 ```
 
 Integration tests need a database whose name ends in `_test`:
@@ -142,32 +142,32 @@ Tracked as issues in the AoL akhir milestone.
 
 | # | Task | Notes | Priority |
 |---|---|---|---|
-| L1 (#78) | Final presentation (slides or video) | Problem, solution, design, testing, team contributions, ethics, SE trends. Material: `docs/proses`, `docs/pengujian`, `docs/analisis` | high |
-| L2 (#79) | Every member contributes through their own branch and PR | The VCS criterion grades consistent contributions from all members; most PRs since 2026-10-02 come from one account. See `docs/proses/jadwal.md` §3 | high |
-| L3 (#80) | Branch protection on `main` | Repo owner (`jojondrw`): require PR, the 5 CI jobs, and one approval | high |
-| L4 (#81) | ~~Run acceptance scenario AT-13 (on-chain payment with a wallet on Sepolia)~~ | ✅ 2026-10-18: DEMO-INV-003 paid on Sepolia (tx `0x7be583…abff02`), invoice and linked receivable paid, cash-in recorded; 17 of 17 acceptance scenarios pass. `docs/pengujian/acceptance.md` | done |
-| L5 (#82) | Project-level access (OWASP A01) | Project roles in `project_member` are not enforced yet; needs a team decision on who sees which project | medium |
-| L6 (#83) | Audit trail for role and status changes (A09) | Touches `auth/*` (see §6), so agree on it first | medium |
-| L7 (#84) | `COOKIE_SECURE=true` for the HTTPS demo, CSP headers on Vercel, NIK encryption | `docs/analisis/risiko-keamanan.md` follow-up table | low |
-| L8 (#85) | Billing toward the employer (receivable terms) and posting billing payments to cash | Current terms pay the contractor; billing payments do not create cash entries yet | low |
+| L1 | Final presentation (slides or video) | Problem, solution, design, testing, team contributions, ethics, SE trends. Material: `docs/proses`, `docs/pengujian`, `docs/analisis` | high |
+| L2 | Every member contributes through their own branch and PR | The VCS criterion grades consistent contributions from all members; most PRs since 2026-10-02 come from one account. See `docs/proses/jadwal.md` §3 | high |
+| L3 | Branch protection on `main` | Repo owner (`jojondrw`): require PR, the 5 CI jobs, and one approval | high |
+| L4 | ~~Run acceptance scenario AT-13 (on-chain payment with a wallet on Sepolia)~~ | ✅ 2026-10-18: DEMO-INV-003 paid on Sepolia (tx `0x7be583…abff02`), invoice and linked receivable paid, cash-in recorded; 17 of 17 acceptance scenarios pass. `docs/pengujian/acceptance.md` | done |
+| L5 | Project-level access (OWASP A01) | Project roles in `project_member` are not enforced yet; needs a team decision on who sees which project | medium |
+| L6 | Audit trail for role and status changes (A09) | Touches `auth/*` (see §6), so agree on it first | medium |
+| L7 | `COOKIE_SECURE=true` for the HTTPS demo, CSP headers on Vercel, NIK encryption | `docs/analisis/risiko-keamanan.md` follow-up table | low |
+| L8 | Billing toward the employer (receivable terms) and posting billing payments to cash | Current terms pay the contractor; billing payments do not create cash entries yet | low |
 
 ### Done
 
 | # | Task | Notes | Priority |
 |---|---|---|---|
 | N3 | ~~On-chain payment simulation~~ | ✅ branch `feat/onchain-payment` — Sepolia testnet. Staff create a payment request for a customer invoice or receivable in `/tagihan` (QR with an EIP-681 URI, public link `/bayar/<token>`, amount in IDR and SepoliaETH at a *simulation* rate); the buyer pays from MetaMask or a phone wallet; `POST /api/pay/:token/confirm` verifies the tx on Sepolia itself over JSON-RPC (chain, receiver, value, receipt status, confirmations, block time inside the request window, hash never reused) and records one `billing_payment` row (method `onchain`, reference = tx hash) through the G6 path in the same DB transaction, idempotently. No private keys anywhere: the company only receives. Env `ONCHAIN_*` in `.env.example` (empty `ONCHAIN_RECEIVER_ADDRESS` = feature off); `cmd/migrate` adds `onchain_payment_request` and widens `billing_payment.reference` to 80. Details: `docs/requirements/backend/slice-bisnis.md` → Billing → Pembayaran on-chain. Left: no block scanning, so a QR payment from a phone still needs its tx hash pasted on the pay page | done |
-| G1 | ~~Receiving goods doesn't move stock~~ | ✅ #37 — a goods receipt posts `in` stock movements in the same transaction; lines whose order unit ≠ stock unit are skipped and reported (no conversion data) | done |
-| G2 | ~~Cash transactions don't post journal entries~~ | ✅ #38 — every cash transaction keeps one `KAS-<year>-<n>` journal in sync; `cmd/migrate` backfills old ones | done |
-| G3 | ~~Receivables/payables unlinked; invoice + receivable double-count~~ | ✅ #36 — receivables link to project/contract/invoice (one receivable per invoice), payables to project/PO | done |
-| G4 | ~~Leads not linked to their customer~~ | ✅ #35 — `POST /api/sales/leads/:id/convert` | done |
-| G5 | ~~Dropdowns capped at 100 records~~ | ✅ #39 — `SearchSelect` (server-side search) in 45 places, backend names in procurement lists. #41 — account selects via `postable=true` leaf-account search, unit-of-measure via `SearchSelect`/`LookupName`, backend account/project names in cash, budget and journal responses. #42 — KPI summary endpoints (projects, POs, contracts, budgets) instead of summing the first 100 rows. Polish round — billing contract/PO/invoice choices via `SearchSelect`, contract installment totals (`/sales/contracts/:id/installments/summary`), project site KPIs (`/locations/saved/summary`), backend unit codes on stock lists. Left: nothing material | done |
+| G1 | ~~Receiving goods doesn't move stock~~ | ✅ A goods receipt posts `in` stock movements in the same transaction; lines whose order unit ≠ stock unit are skipped and reported (no conversion data) | done |
+| G2 | ~~Cash transactions don't post journal entries~~ | ✅ Every cash transaction keeps one `KAS-<year>-<n>` journal in sync; `cmd/migrate` backfills old ones | done |
+| G3 | ~~Receivables/payables unlinked; invoice + receivable double-count~~ | ✅ Receivables link to project/contract/invoice (one receivable per invoice), payables to project/PO | done |
+| G4 | ~~Leads not linked to their customer~~ | ✅ `POST /api/sales/leads/:id/convert` | done |
+| G5 | ~~Dropdowns capped at 100 records~~ | ✅ `SearchSelect` (server-side search) in 45 places, backend names in procurement lists. Account selects via `postable=true` leaf-account search, unit-of-measure via `SearchSelect`/`LookupName`, backend account/project names in cash, budget and journal responses. KPI summary endpoints (projects, POs, contracts, budgets) instead of summing the first 100 rows. Polish round: billing contract/PO/invoice choices via `SearchSelect`, contract installment totals (`/sales/contracts/:id/installments/summary`), project site KPIs (`/locations/saved/summary`), backend unit codes on stock lists. Left: nothing material | done |
 | G6 | ~~Invoice payments and the linked receivable's payments aren't synced~~ | ✅ `billing_payment` history (date, amount, method, reference, note, who), `GET .../payments`, `lastPaidAt`; a linked invoice + receivable share one payment row and both balances move together (invoice locked first); linking rule + idempotent backfill in `cmd/migrate`. Billing tables now use backend names and `SearchSelect` filters. Pairs whose totals already differed before G6 keep separate rows and need a manual fix; `GET /api/billing/reconciliation` lists them and `/tagihan` shows a warning banner with the list | done |
 
 ---
 
 ## 6. Don't Touch
 
-- `auth/*` and the login/session frontend. The only changes since 2026-10-03 were small security fixes (#62 password length, #68 login rate limit and security headers) and the user audit trail (#83, approved by Derick), each with tests.
+- `auth/*` and the login/session frontend. The only changes since 2026-10-03 were small security fixes (password length, login rate limit and security headers) and the user audit trail (approved by Derick), each with tests.
 - The `site` slice's stub fallback — it keeps the demo alive if the scoring service is down.
 - `scoring/train.py`'s refusal to bulk-query the live ATR/BPN server.
 - The RDTR scraper's throttling in `scripts/ambil_rdtr.py` (data collection scripts on the team Drive).
