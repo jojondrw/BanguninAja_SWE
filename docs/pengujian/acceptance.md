@@ -24,10 +24,10 @@ disetujui.
 | AT-02 | Manajer Proyek | Melihat progres proyek berbobot dan kurva S | Lulus (UI) | RSIA: 46% berbobot RAB, 26 poin di belakang rencana, tooltip kurva | Ian, 18 Des 2026 |
 | AT-03 | Manajer Proyek | Memperbarui progres satu tahap | Lulus (UI) | Form terbuka hanya untuk satu tahap, tertutup setelah disimpan | Ian, 18 Des 2026 |
 | AT-04 | Manajer Proyek | Mengaitkan item RAB ke tahap | Lulus (API) | System test ST-02; pilihan Tahap di form terlihat di UI | Ian, 18 Des 2026 |
-| AT-05 | Manajer Proyek | Menulis laporan harian | Lulus (UI) | Tanggal bawaan hari ini, laporan muncul di atas, ringkasan berubah | |
-| AT-06 | Manajer Proyek | Ditolak saat menulis laporan kedua di hari yang sama atau untuk besok | Lulus (API) | System test ST-03 (409 dan 422) | |
+| AT-05 | Manajer Proyek | Menulis laporan harian | Lulus (UI) | Tanggal bawaan hari ini, laporan muncul di atas, ringkasan berubah | Erik, 18 Des 2026 |
+| AT-06 | Manajer Proyek | Ditolak saat menulis laporan kedua di hari yang sama atau untuk besok | Lulus (API) | System test ST-03 (409 dan 422) | Erik, 18 Des 2026 |
 | AT-07 | Manajer Proyek | Mengevaluasi titik lokasi dan mengunduh laporan PDF | Lulus (API) | System test ST-04: skor 77, PDF 9 kB | |
-| AT-08 | Manajer Proyek | Diberi peringatan saat skor berasal dari cadangan | Lulus (API) | Layanan penilaian dimatikan: `is_simulated` dan `scoreSimulated` bernilai true; test render label | |
+| AT-08 | Manajer Proyek | Diberi peringatan saat skor berasal dari cadangan | Lulus (API) | Layanan penilaian dimatikan: `is_simulated` dan `scoreSimulated` bernilai true; test render label | Erik, 18 Des 2026 |
 | AT-09 | Penjualan | Tidak bisa menghapus unit yang terikat kontrak | Lulus (UI) | Unit Terjual dan Dipesan tanpa tombol Hapus | |
 | AT-10 | Pengadaan | Membuat dan mengirim pesanan pembelian | Lulus (UI) | Akun uji berperan Pengadaan: pesanan 20 sak semen x Rp 72.000 = Rp 1.440.000, harga dan satuan terisi dari material, status Dikirim ke vendor dan isi terkunci; menu hanya modul yang boleh dibuka peran ini. Data uji dihapus | |
 | AT-11 | Keuangan | Membaca transaksi terbaru dan arus kas | Lulus (UI) | Jumlah bertanda dan berwarna, tanggal satu baris | |
