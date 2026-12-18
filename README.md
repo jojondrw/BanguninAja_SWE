@@ -44,7 +44,7 @@ laptop pemegang demo menyala, karena `/api` diteruskan lewat tunnel ke laptop it
 | Akses repo `jojondrw/BanguninAja_SWE` | Diundang sebagai collaborator di GitHub |
 | Docker Desktop dan Node.js | Pasang sendiri |
 | `.env` | Salin dari `.env.example` (langkah di bawah). `JWT_ACCESS_SECRET`, `POSTGRES_PASSWORD`, dan `DEMO_USER_PASSWORD` dibuat sendiri |
-| `scoring-bundle.zip` (239 MB) | Google Drive tim "AOL SWE", untuk analisis lokasi |
+| `scoring-bundle.zip` (239 MB) | Dibagikan terpisah lewat Google Drive tim "AOL SWE", untuk analisis lokasi. Lihat langkah 3c kalau belum ada |
 
 Fitur opsional dan nilainya:
 
@@ -178,8 +178,13 @@ Tanpa langkah ini, nilai regulasi tetap muncul tapi ditandai simulasi.
 
 ### 3c. Nyalakan layanan penilaian lokasi (disarankan)
 
-Unduh `scoring-bundle.zip` (239 MB) dari Google Drive tim "AOL SWE", ekstrak ke
-`scoring/bundle`, lalu:
+Layanan ini butuh `scoring-bundle.zip` (239 MB). Bundle tidak ada di repo dan
+tidak ikut terunggah otomatis: anggota yang membangunnya mengunggahnya sendiri ke
+Google Drive tim "AOL SWE". Kalau belum ada di Drive, minta ke anggota yang
+mengelola layanan penilaian, atau bangun ulang dari data mentah (lihat
+`scoring/README.md`).
+
+Ekstrak bundle ke `scoring/bundle`, lalu:
 
 ```bash
 docker compose --profile scoring up -d scoring
@@ -188,7 +193,9 @@ docker compose --profile scoring up -d scoring
 dan isi `SCORE_SERVICE_URL=http://scoring:8090` serta `SCORE_SERVICE_TIMEOUT=15s`
 di `.env`. Tanpa layanan ini skor tetap muncul tapi dari data simulasi
 (penjelasannya diakhiri "(data simulasi)"), dan lapisan peta tidak tersedia.
-Cara lain dan cara membangun bundle ada di `scoring/README.md`.
+Untuk memastikan layanan menyala, buka `http://localhost:8090/health`, lalu
+evaluasi satu titik di halaman Analisis Lokasi: hasilnya tidak boleh bertanda
+Skor simulasi. Cara lain dan cara membangun bundle ada di `scoring/README.md`.
 
 ### 4. Nyalakan tampilannya
 

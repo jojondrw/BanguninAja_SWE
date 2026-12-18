@@ -19,13 +19,16 @@ kalau data RDTR tidak punya kecamatan. Nilainya tidak pernah ikut dihitung dalam
 
 Layanan membaca **bundle data ringkas** (267 MB, zip 239 MB), bukan 18 GB data mentah.
 
-Cara cepat: unduh `scoring-bundle.zip` dari Google Drive "AOL SWE", ekstrak ke
+Cara cepat: unduh `scoring-bundle.zip` dari Google Drive "AOL SWE" kalau sudah
+diunggah di sana. Bundle diunggah manual oleh anggota yang membangunnya, jadi
+kalau belum ada, minta ke anggota itu atau bangun ulang dengan langkah di bawah.
+Ekstrak ke
 `scoring/` sehingga isinya ada di `scoring/bundle/` (folder hasil ekstrak bernama
 `scoring-bundle`, ganti namanya jadi `bundle`). Bundle tidak di-commit dan tidak
 diunggah ke GitHub: isinya turunan GADM (lisensi melarang redistribusi tanpa izin)
 dan data ZNT ATR/BPN, sedangkan repo ini publik.
 
-Membangun ulang dari data mentah (folder `data/raw` di Google Drive tim). Langkah `roads`
+Membangun ulang dari data mentah (sekitar 18 GB di Google Drive tim "AOL SWE"; unduh ke satu folder lalu arahkan `DATA_DIR` ke sana). Langkah `roads`
 (±20 menit) dan `land` (±40 menit) paling lama; jalankan di proses terpisah dengan
 `--only` supaya paralel:
 
