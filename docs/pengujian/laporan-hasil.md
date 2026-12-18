@@ -14,6 +14,21 @@ di [rencana pengujian](README.md).
 | System | 5 skenario, 27 langkah | 27 | 0 | 3,2 detik |
 | Acceptance | 14 skenario | 12 | 0 | 8 lewat UI, 4 lewat API; 2 belum dijalankan (pesanan pembelian, pembayaran on-chain). Persetujuan pengguna di [acceptance.md](acceptance.md) |
 
+### Pembaruan 17 Desember: setelah pembaruan dependensi
+
+Dihitung ulang pada `main` setelah toolchain Go naik ke 1.27.5 dan
+react-router diperbarui. Jumlah test Go dan integration dihitung dari fungsi
+`Test` di kode sumber; semuanya lulus di kelima job CI. Test frontend
+dijalankan ulang dengan Vitest. Coverage tidak diukur ulang.
+
+| Level | Jumlah | Lulus | Gagal | Catatan |
+|---|---|---|---|---|
+| Unit, backend Go | 596 test | 596 | 0 | `go test ./...` |
+| Unit, frontend | 227 test di 49 berkas | 227 | 0 | Vitest |
+| Unit, layanan penilaian Python | 15 | 15 | 0 | pytest |
+| Integration (PostgreSQL + PostGIS) | 14 | 14 | 0 | Job Integration di CI |
+| Kerentanan dependensi | 0 temuan | | | `govulncheck` (Go) dan `npm audit` dependensi produksi |
+
 ### Pembaruan 18 Oktober: pembayaran on-chain dan alur uang
 
 Dihitung ulang pada `main` setelah penambahan grafik, pembayaran
