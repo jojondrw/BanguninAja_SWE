@@ -35,8 +35,8 @@ disetujui.
 | AT-13 | Pembeli | Membayar tagihan lewat tautan on-chain | Lulus (UI) | DEMO-INV-003 (Rp 48,5 jt) dibayar 0,0000485 SepoliaETH lewat MetaMask, transaksi [0x7be583…abff02](https://sepolia.etherscan.io/tx/0x7be5838c8694e5c890aded49b5ba3cfad53c617748c2e58a487a04ccf4abff02) sukses; faktur dan piutang tertaut lunas dengan satu pembayaran metode onchain, kas masuk tercatat. Rincian di bawah | |
 | AT-14 | Semua | Memakai aplikasi di ponsel | Lulus (UI) | 390 px: sepuluh halaman dan tab Lapangan tanpa geser ke samping | |
 | AT-15 | Manajer Proyek | Mengajukan termin kontraktor yang progresnya tercapai | Lulus (UI) | Proyek uji: konfirmasi dua langkah, hutang Rp 190 jt (20% dari Rp 1 M dikurangi retensi 5%) tercatat, jatuh tempo 30 hari, kontrak terkunci; 375 px tanpa geser halaman | |
-| AT-16 | Keuangan | Melihat termin tanpa bisa mengajukannya | Lulus (API) | Test render: tanpa tombol Ajukan dan Tambah termin, ada tautan ke Tagihan; endpoint pengajuan butuh hak tulis Proyek | |
-| AT-17 | Admin | Menyetujui adendum pekerjaan kurang | Lulus (UI) | RSIA Adendum 2 (−Rp 350 jt): nilai berjalan turun ke Rp 24,4 M, termin 5 dihitung ulang, jejak disetujui tercatat; dikembalikan ke usulan setelah uji | |
+| AT-16 | Keuangan | Melihat termin tanpa bisa mengajukannya | Lulus (API) | Test render: tanpa tombol Ajukan dan Tambah termin, ada tautan ke Tagihan; endpoint pengajuan butuh hak tulis Proyek | Jonathan, 18 Des 2026 |
+| AT-17 | Admin | Menyetujui adendum pekerjaan kurang | Lulus (UI) | RSIA Adendum 2 (−Rp 350 jt): nilai berjalan turun ke Rp 24,4 M, termin 5 dihitung ulang, jejak disetujui tercatat; dikembalikan ke usulan setelah uji | Jonathan, 18 Des 2026 |
 
 ## Masukan dari pengujian penerimaan
 
