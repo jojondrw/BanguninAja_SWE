@@ -278,8 +278,11 @@ Sudah jalan:
   dengan retensi yang menjadi hutang di Tagihan, dan adendum (pekerjaan
   tambah-kurang) yang disetujui Admin
 - Hak akses per modul untuk 7 peran
-- CI di GitHub Actions untuk backend, frontend, layanan scoring, dan integration
-  test ke PostgreSQL + PostGIS
+- Pembayaran tagihan on-chain di jaringan uji Sepolia dan lewat QRIS, bukti
+  anti-tamper di kontrak EvidenceRegistry, dan bukti upah tidak di bawah UMK
+  tanpa membuka gaji
+- CI di GitHub Actions untuk backend, frontend, layanan scoring, integration
+  test ke PostgreSQL + PostGIS, serta pemeriksaan kerentanan dependensi Go dan npm
 
 Belum dikerjakan:
 
