@@ -23,11 +23,11 @@ Empat celah paling penting, semuanya bisa ditambahkan tanpa menu baru:
 
 | Celah | Keadaan |
 |---|---|
-| Ruang lega di seluruh halaman | Selesai (#60) |
-| Progres berbobot RAB dan kurva S | Selesai (#61) |
-| Laporan harian lapangan | Selesai (#65), tab Lapangan |
-| Termin dan retensi | Selesai (#71), kartu Termin kontraktor di tab Keuangan proyek |
-| Pekerjaan tambah-kurang | Selesai (#72), kartu di bawah Termin kontraktor. Pindah dari rencana awal di tab Ringkasan karena adendum mengubah kontrak kontraktor yang ada di tab Keuangan |
+| Ruang lega di seluruh halaman | Selesai |
+| Progres berbobot RAB dan kurva S | Selesai |
+| Laporan harian lapangan | Selesai, tab Lapangan |
+| Termin dan retensi | Selesai, kartu Termin kontraktor di tab Keuangan proyek |
+| Pekerjaan tambah-kurang | Selesai, kartu di bawah Termin kontraktor. Pindah dari rencana awal di tab Ringkasan karena adendum mengubah kontrak kontraktor yang ada di tab Keuangan |
 
 ## 1. Peta fitur
 
