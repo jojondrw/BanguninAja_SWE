@@ -20,10 +20,10 @@ disetujui.
 
 | ID | Peran | Skenario | Status | Bukti | Disetujui |
 |---|---|---|---|---|---|
-| AT-01 | Semua | Masuk dan keluar | Lulus (UI) | Masuk dengan akun demo, sesi pulih setelah muat ulang | |
-| AT-02 | Manajer Proyek | Melihat progres proyek berbobot dan kurva S | Lulus (UI) | RSIA: 46% berbobot RAB, 26 poin di belakang rencana, tooltip kurva | |
-| AT-03 | Manajer Proyek | Memperbarui progres satu tahap | Lulus (UI) | Form terbuka hanya untuk satu tahap, tertutup setelah disimpan | |
-| AT-04 | Manajer Proyek | Mengaitkan item RAB ke tahap | Lulus (API) | System test ST-02; pilihan Tahap di form terlihat di UI | |
+| AT-01 | Semua | Masuk dan keluar | Lulus (UI) | Masuk dengan akun demo, sesi pulih setelah muat ulang || Ian, 18 Des 2026 |
+| AT-02 | Manajer Proyek | Melihat progres proyek berbobot dan kurva S | Lulus (UI) | RSIA: 46% berbobot RAB, 26 poin di belakang rencana, tooltip kurva || Ian, 18 Des 2026 |
+| AT-03 | Manajer Proyek | Memperbarui progres satu tahap | Lulus (UI) | Form terbuka hanya untuk satu tahap, tertutup setelah disimpan || Ian, 18 Des 2026 |
+| AT-04 | Manajer Proyek | Mengaitkan item RAB ke tahap | Lulus (API) | System test ST-02; pilihan Tahap di form terlihat di UI || Ian, 18 Des 2026 |
 | AT-05 | Manajer Proyek | Menulis laporan harian | Lulus (UI) | Tanggal bawaan hari ini, laporan muncul di atas, ringkasan berubah | |
 | AT-06 | Manajer Proyek | Ditolak saat menulis laporan kedua di hari yang sama atau untuk besok | Lulus (API) | System test ST-03 (409 dan 422) | |
 | AT-07 | Manajer Proyek | Mengevaluasi titik lokasi dan mengunduh laporan PDF | Lulus (API) | System test ST-04: skor 77, PDF 9 kB | |
@@ -37,6 +37,17 @@ disetujui.
 | AT-15 | Manajer Proyek | Mengajukan termin kontraktor yang progresnya tercapai | Lulus (UI) | Proyek uji: konfirmasi dua langkah, hutang Rp 190 jt (20% dari Rp 1 M dikurangi retensi 5%) tercatat, jatuh tempo 30 hari, kontrak terkunci; 375 px tanpa geser halaman | |
 | AT-16 | Keuangan | Melihat termin tanpa bisa mengajukannya | Lulus (API) | Test render: tanpa tombol Ajukan dan Tambah termin, ada tautan ke Tagihan; endpoint pengajuan butuh hak tulis Proyek | |
 | AT-17 | Admin | Menyetujui adendum pekerjaan kurang | Lulus (UI) | RSIA Adendum 2 (−Rp 350 jt): nilai berjalan turun ke Rp 24,4 M, termin 5 dihitung ulang, jejak disetujui tercatat; dikembalikan ke usulan setelah uji | |
+
+## Masukan dari pengujian penerimaan
+
+Catatan yang muncul saat anggota tim mengulang skenario. Skenarionya tetap
+disetujui, tetapi masukan ini menjadi bahan perbaikan.
+
+| Skenario | Dari | Masukan |
+|---|---|---|
+| AT-01 | Ian | Setelah menekan Masuk, ada jeda sebelum halaman terbuka tanpa tanda sedang memuat, sehingga aplikasi sempat dikira tidak merespons |
+| AT-03 | Ian | Tombol Perbarui progres sulit ditemukan karena kartu Tahap proyek ada di bagian bawah tab Ringkasan yang panjang |
+| AT-04 | Ian | Pilihan Tahap di form item RAB kurang menonjol dan sempat terlewat |
 
 ## Rincian skenario
 
