@@ -1,7 +1,6 @@
 # Laporan Hasil Pengujian
 
-Pengujian dijalankan 16 sampai 17 Oktober 2026 pada `main` setelah PR #64 dan
-#65, ditambah integration test dari PR #66. Rencana dan cara menjalankannya ada
+Pengujian dijalankan 16 sampai 17 Oktober 2026 pada `main`, termasuk integration test ke PostgreSQL dan PostGIS. Rencana dan cara menjalankannya ada
 di [rencana pengujian](README.md).
 
 ## Ringkasan
@@ -17,8 +16,8 @@ di [rencana pengujian](README.md).
 
 ### Pembaruan 18 Oktober: pembayaran on-chain dan alur uang
 
-Dihitung ulang pada `main` setelah PR #92 sampai #95 (grafik, pembayaran
-tagihan menjadi kas, termin pemberi kerja, NIK tersamar dan CSP). Jumlah test
+Dihitung ulang pada `main` setelah penambahan grafik, pembayaran
+tagihan menjadi kas, termin pemberi kerja, NIK tersamar, dan CSP. Jumlah test
 Go dan integration dihitung dari fungsi `Test` di kode sumber dan lulus di CI;
 test frontend dijalankan ulang dengan Vitest. Coverage tidak diukur ulang.
 
@@ -31,9 +30,9 @@ test frontend dijalankan ulang dengan Vitest. Coverage tidak diukur ulang.
 
 ### Pembaruan 17 Oktober: hak akses per proyek dan jejak audit
 
-Dihitung ulang pada `main` setelah PR #86 (hak akses per proyek), #87 (jejak audit
-pengguna), dan #88. Jumlah test Go dan integration dihitung dari fungsi `Test` di
-kode sumber dan semuanya lulus di CI PR #88; test frontend dijalankan ulang dengan
+Dihitung ulang pada `main` setelah penambahan hak akses per proyek dan jejak audit
+pengguna. Jumlah test Go dan integration dihitung dari fungsi `Test` di
+kode sumber dan semuanya lulus di CI; test frontend dijalankan ulang dengan
 Vitest. Coverage tidak diukur ulang, jadi angka coverage di bawah tetap angka sebelumnya.
 
 | Level | Jumlah | Lulus | Gagal | Catatan |
@@ -45,8 +44,7 @@ Vitest. Coverage tidak diukur ulang, jadi angka coverage di bawah tetap angka se
 
 ### Pembaruan setelah termin, retensi, dan adendum
 
-Diukur ulang pada branch PR #71 (termin dan retensi), yang sudah memuat PR #67 sampai
-#70. Angka di bagian lain laporan ini tetap angka pengukuran pertama.
+Diukur ulang setelah penambahan termin dan retensi. Angka di bagian lain laporan ini tetap angka pengukuran pertama.
 
 | Level | Jumlah | Lulus | Gagal | Catatan |
 |---|---|---|---|---|
@@ -174,19 +172,19 @@ Diukur di laptop pengembang dengan data demo.
 | 22 endpoint baca halaman utama | Median 8 sampai 25 ms |
 | Perhitungan skor di layanan penilaian | Median 125 ms |
 | Evaluasi lokasi ujung ke ujung, sebelum perbaikan | Median 3,4 s, bisa sampai 10 s |
-| Evaluasi lokasi, sesudah perbaikan (PR #58) | Paling lama sekitar 2 s; 0,23 s untuk wilayah yang sudah dievaluasi |
+| Evaluasi lokasi, sesudah perbaikan | Paling lama sekitar 2 s; 0,23 s untuk wilayah yang sudah dievaluasi |
 | Bundle awal frontend | 111 kB gzip; 15 halaman dimuat terpisah, peta 1 MB hanya di halaman peta |
 
 ## Cacat yang ditemukan lewat pengujian
 
 | Cacat | Ditemukan oleh | Dampak | Perbaikan |
 |---|---|---|---|
-| Dua test PayPage gagal saat mesin sibuk | Suite frontend di laptop yang sedang berat | CI bisa merah tanpa ada bug | #56: hash ditempel, bukan diketik |
-| Kata sandi 72 karakter beraksen (lebih dari 72 byte) menyebabkan galat 500 | Unit test baru paket `security` | Pendaftaran dan ganti kata sandi gagal dengan galat server | #62: 422 `password_too_long` |
-| Evaluasi lokasi menunggu Google News sampai 10 s | Pengukuran performa | Pengguna menunggu lama untuk kartu yang tidak ikut dihitung | #58: berita paralel, batas 2 s, cache |
-| Tanggal "hari ini" mundur sehari antara 00.00 dan 07.00 WIB | Pemeriksaan data setelah migrasi PR #61 | Status jatuh tempo dan riwayat progres salah tanggal | #63: zona waktu `Asia/Jakarta` |
-| Skor cadangan tersimpan seperti skor model | Penelusuran kode untuk sequence diagram | Keputusan investasi bisa memakai angka semu | #64: tanda simulasi sampai laporan PDF |
-| Progres proyek rata-rata biasa, tidak berbobot | Penilaian domain | Progres terlihat lebih tinggi dari nilai pekerjaan sebenarnya | #61: progres berbobot RAB |
+| Dua test PayPage gagal saat mesin sibuk | Suite frontend di laptop yang sedang berat | CI bisa merah tanpa ada bug | hash ditempel, bukan diketik |
+| Kata sandi 72 karakter beraksen (lebih dari 72 byte) menyebabkan galat 500 | Unit test baru paket `security` | Pendaftaran dan ganti kata sandi gagal dengan galat server | 422 `password_too_long` |
+| Evaluasi lokasi menunggu Google News sampai 10 s | Pengukuran performa | Pengguna menunggu lama untuk kartu yang tidak ikut dihitung | berita paralel, batas 2 s, cache |
+| Tanggal "hari ini" mundur sehari antara 00.00 dan 07.00 WIB | Pemeriksaan data setelah migrasi progres berbobot | Status jatuh tempo dan riwayat progres salah tanggal | zona waktu `Asia/Jakarta` |
+| Skor cadangan tersimpan seperti skor model | Penelusuran kode untuk sequence diagram | Keputusan investasi bisa memakai angka semu | tanda simulasi sampai laporan PDF |
+| Progres proyek rata-rata biasa, tidak berbobot | Penilaian domain | Progres terlihat lebih tinggi dari nilai pekerjaan sebenarnya | progres berbobot RAB |
 
 ## Keterbatasan
 
