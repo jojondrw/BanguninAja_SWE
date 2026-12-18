@@ -28,10 +28,10 @@ disetujui.
 | AT-06 | Manajer Proyek | Ditolak saat menulis laporan kedua di hari yang sama atau untuk besok | Lulus (API) | System test ST-03 (409 dan 422) | Erik, 18 Des 2026 |
 | AT-07 | Manajer Proyek | Mengevaluasi titik lokasi dan mengunduh laporan PDF | Lulus (API) | System test ST-04: skor 77, PDF 9 kB | |
 | AT-08 | Manajer Proyek | Diberi peringatan saat skor berasal dari cadangan | Lulus (API) | Layanan penilaian dimatikan: `is_simulated` dan `scoreSimulated` bernilai true; test render label | Erik, 18 Des 2026 |
-| AT-09 | Penjualan | Tidak bisa menghapus unit yang terikat kontrak | Lulus (UI) | Unit Terjual dan Dipesan tanpa tombol Hapus | |
-| AT-10 | Pengadaan | Membuat dan mengirim pesanan pembelian | Lulus (UI) | Akun uji berperan Pengadaan: pesanan 20 sak semen x Rp 72.000 = Rp 1.440.000, harga dan satuan terisi dari material, status Dikirim ke vendor dan isi terkunci; menu hanya modul yang boleh dibuka peran ini. Data uji dihapus | |
-| AT-11 | Keuangan | Membaca transaksi terbaru dan arus kas | Lulus (UI) | Jumlah bertanda dan berwarna, tanggal satu baris | |
-| AT-12 | Admin | Tidak bisa menonaktifkan akun sendiri dari halaman Pengguna | Lulus (UI) | Baris (Anda) tanpa Nonaktifkan | |
+| AT-09 | Penjualan | Tidak bisa menghapus unit yang terikat kontrak | Lulus (UI) | Unit Terjual dan Dipesan tanpa tombol Hapus | Derick, 18 Des 2026 |
+| AT-10 | Pengadaan | Membuat dan mengirim pesanan pembelian | Lulus (UI) | Akun uji berperan Pengadaan: pesanan 20 sak semen x Rp 72.000 = Rp 1.440.000, harga dan satuan terisi dari material, status Dikirim ke vendor dan isi terkunci; menu hanya modul yang boleh dibuka peran ini. Data uji dihapus | Derick, 18 Des 2026 |
+| AT-11 | Keuangan | Membaca transaksi terbaru dan arus kas | Lulus (UI) | Jumlah bertanda dan berwarna, tanggal satu baris | Derick, 18 Des 2026 |
+| AT-12 | Admin | Tidak bisa menonaktifkan akun sendiri dari halaman Pengguna | Lulus (UI) | Baris (Anda) tanpa Nonaktifkan | Derick, 18 Des 2026 |
 | AT-13 | Pembeli | Membayar tagihan lewat tautan on-chain | Lulus (UI) | DEMO-INV-003 (Rp 48,5 jt) dibayar 0,0000485 SepoliaETH lewat MetaMask, transaksi [0x7be583…abff02](https://sepolia.etherscan.io/tx/0x7be5838c8694e5c890aded49b5ba3cfad53c617748c2e58a487a04ccf4abff02) sukses; faktur dan piutang tertaut lunas dengan satu pembayaran metode onchain, kas masuk tercatat. Rincian di bawah | |
 | AT-14 | Semua | Memakai aplikasi di ponsel | Lulus (UI) | 390 px: sepuluh halaman dan tab Lapangan tanpa geser ke samping | |
 | AT-15 | Manajer Proyek | Mengajukan termin kontraktor yang progresnya tercapai | Lulus (UI) | Proyek uji: konfirmasi dua langkah, hutang Rp 190 jt (20% dari Rp 1 M dikurangi retensi 5%) tercatat, jatuh tempo 30 hari, kontrak terkunci; 375 px tanpa geser halaman | |
