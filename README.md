@@ -227,7 +227,7 @@ docker compose exec database createdb -U $POSTGRES_USER bangunin_aja_test
 docker compose exec -e POSTGRES_DB=bangunin_aja_test backend go test -tags integration -v ./internal/integration/
 ```
 
-Di CI, keempatnya berjalan otomatis di setiap pull request, ditambah pemeriksaan
+Di CI, keempatnya berjalan otomatis di setiap push ke `main` dan setiap pull request, ditambah pemeriksaan
 kerentanan dependensi Go (`govulncheck`) dan npm (dependensi produksi).
 
 ## Dokumentasi
@@ -236,6 +236,10 @@ Desain sistem (UML, ERD, deployment) ada di `docs/desain`, rencana dan hasil
 pengujian di `docs/pengujian`, analisis domain dan risiko di `docs/analisis`, serta
 model SDLC, Gantt rencana dan realisasi, WBS, dan pembagian kerja di
 `docs/proses`. Alasan di balik tiap keputusan ada di `docs/requirements`.
+
+Cara berkontribusi (branch, pull request, review, dan menangani konflik) ada di
+[CONTRIBUTING.md](CONTRIBUTING.md). Setiap pull request memakai template di
+`.github/pull_request_template.md`.
 
 | Berkas | Isi |
 |---|---|
