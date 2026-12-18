@@ -20,23 +20,23 @@ disetujui.
 
 | ID | Peran | Skenario | Status | Bukti | Disetujui |
 |---|---|---|---|---|---|
-| AT-01 | Semua | Masuk dan keluar | Lulus (UI) | Masuk dengan akun demo, sesi pulih setelah muat ulang || Ian, 18 Des 2026 |
-| AT-02 | Manajer Proyek | Melihat progres proyek berbobot dan kurva S | Lulus (UI) | RSIA: 46% berbobot RAB, 26 poin di belakang rencana, tooltip kurva || Ian, 18 Des 2026 |
-| AT-03 | Manajer Proyek | Memperbarui progres satu tahap | Lulus (UI) | Form terbuka hanya untuk satu tahap, tertutup setelah disimpan || Ian, 18 Des 2026 |
-| AT-04 | Manajer Proyek | Mengaitkan item RAB ke tahap | Lulus (API) | System test ST-02; pilihan Tahap di form terlihat di UI || Ian, 18 Des 2026 |
-| AT-05 | Manajer Proyek | Menulis laporan harian | Lulus (UI) | Tanggal bawaan hari ini, laporan muncul di atas, ringkasan berubah | |
-| AT-06 | Manajer Proyek | Ditolak saat menulis laporan kedua di hari yang sama atau untuk besok | Lulus (API) | System test ST-03 (409 dan 422) | |
+| AT-01 | Semua | Masuk dan keluar | Lulus (UI) | Masuk dengan akun demo, sesi pulih setelah muat ulang | Ian, 18 Des 2026 |
+| AT-02 | Manajer Proyek | Melihat progres proyek berbobot dan kurva S | Lulus (UI) | RSIA: 46% berbobot RAB, 26 poin di belakang rencana, tooltip kurva | Ian, 18 Des 2026 |
+| AT-03 | Manajer Proyek | Memperbarui progres satu tahap | Lulus (UI) | Form terbuka hanya untuk satu tahap, tertutup setelah disimpan | Ian, 18 Des 2026 |
+| AT-04 | Manajer Proyek | Mengaitkan item RAB ke tahap | Lulus (API) | System test ST-02; pilihan Tahap di form terlihat di UI | Ian, 18 Des 2026 |
+| AT-05 | Manajer Proyek | Menulis laporan harian | Lulus (UI) | Tanggal bawaan hari ini, laporan muncul di atas, ringkasan berubah | Erik, 18 Des 2026 |
+| AT-06 | Manajer Proyek | Ditolak saat menulis laporan kedua di hari yang sama atau untuk besok | Lulus (API) | System test ST-03 (409 dan 422) | Erik, 18 Des 2026 |
 | AT-07 | Manajer Proyek | Mengevaluasi titik lokasi dan mengunduh laporan PDF | Lulus (API) | System test ST-04: skor 77, PDF 9 kB | |
-| AT-08 | Manajer Proyek | Diberi peringatan saat skor berasal dari cadangan | Lulus (API) | Layanan penilaian dimatikan: `is_simulated` dan `scoreSimulated` bernilai true; test render label | |
-| AT-09 | Penjualan | Tidak bisa menghapus unit yang terikat kontrak | Lulus (UI) | Unit Terjual dan Dipesan tanpa tombol Hapus | |
-| AT-10 | Pengadaan | Membuat dan mengirim pesanan pembelian | Lulus (UI) | Akun uji berperan Pengadaan: pesanan 20 sak semen x Rp 72.000 = Rp 1.440.000, harga dan satuan terisi dari material, status Dikirim ke vendor dan isi terkunci; menu hanya modul yang boleh dibuka peran ini. Data uji dihapus | |
-| AT-11 | Keuangan | Membaca transaksi terbaru dan arus kas | Lulus (UI) | Jumlah bertanda dan berwarna, tanggal satu baris | |
-| AT-12 | Admin | Tidak bisa menonaktifkan akun sendiri dari halaman Pengguna | Lulus (UI) | Baris (Anda) tanpa Nonaktifkan | |
+| AT-08 | Manajer Proyek | Diberi peringatan saat skor berasal dari cadangan | Lulus (API) | Layanan penilaian dimatikan: `is_simulated` dan `scoreSimulated` bernilai true; test render label | Erik, 18 Des 2026 |
+| AT-09 | Penjualan | Tidak bisa menghapus unit yang terikat kontrak | Lulus (UI) | Unit Terjual dan Dipesan tanpa tombol Hapus | Derick, 18 Des 2026 |
+| AT-10 | Pengadaan | Membuat dan mengirim pesanan pembelian | Lulus (UI) | Akun uji berperan Pengadaan: pesanan 20 sak semen x Rp 72.000 = Rp 1.440.000, harga dan satuan terisi dari material, status Dikirim ke vendor dan isi terkunci; menu hanya modul yang boleh dibuka peran ini. Data uji dihapus | Derick, 18 Des 2026 |
+| AT-11 | Keuangan | Membaca transaksi terbaru dan arus kas | Lulus (UI) | Jumlah bertanda dan berwarna, tanggal satu baris | Derick, 18 Des 2026 |
+| AT-12 | Admin | Tidak bisa menonaktifkan akun sendiri dari halaman Pengguna | Lulus (UI) | Baris (Anda) tanpa Nonaktifkan | Derick, 18 Des 2026 |
 | AT-13 | Pembeli | Membayar tagihan lewat tautan on-chain | Lulus (UI) | DEMO-INV-003 (Rp 48,5 jt) dibayar 0,0000485 SepoliaETH lewat MetaMask, transaksi [0x7be583…abff02](https://sepolia.etherscan.io/tx/0x7be5838c8694e5c890aded49b5ba3cfad53c617748c2e58a487a04ccf4abff02) sukses; faktur dan piutang tertaut lunas dengan satu pembayaran metode onchain, kas masuk tercatat. Rincian di bawah | |
 | AT-14 | Semua | Memakai aplikasi di ponsel | Lulus (UI) | 390 px: sepuluh halaman dan tab Lapangan tanpa geser ke samping | |
 | AT-15 | Manajer Proyek | Mengajukan termin kontraktor yang progresnya tercapai | Lulus (UI) | Proyek uji: konfirmasi dua langkah, hutang Rp 190 jt (20% dari Rp 1 M dikurangi retensi 5%) tercatat, jatuh tempo 30 hari, kontrak terkunci; 375 px tanpa geser halaman | |
-| AT-16 | Keuangan | Melihat termin tanpa bisa mengajukannya | Lulus (API) | Test render: tanpa tombol Ajukan dan Tambah termin, ada tautan ke Tagihan; endpoint pengajuan butuh hak tulis Proyek | |
-| AT-17 | Admin | Menyetujui adendum pekerjaan kurang | Lulus (UI) | RSIA Adendum 2 (−Rp 350 jt): nilai berjalan turun ke Rp 24,4 M, termin 5 dihitung ulang, jejak disetujui tercatat; dikembalikan ke usulan setelah uji | |
+| AT-16 | Keuangan | Melihat termin tanpa bisa mengajukannya | Lulus (API) | Test render: tanpa tombol Ajukan dan Tambah termin, ada tautan ke Tagihan; endpoint pengajuan butuh hak tulis Proyek | Jonathan, 18 Des 2026 |
+| AT-17 | Admin | Menyetujui adendum pekerjaan kurang | Lulus (UI) | RSIA Adendum 2 (−Rp 350 jt): nilai berjalan turun ke Rp 24,4 M, termin 5 dihitung ulang, jejak disetujui tercatat; dikembalikan ke usulan setelah uji | Jonathan, 18 Des 2026 |
 
 ## Masukan dari pengujian penerimaan
 
