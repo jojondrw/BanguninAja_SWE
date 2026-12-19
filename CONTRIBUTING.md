@@ -5,9 +5,8 @@ bisa dijalankan.
 
 ## 1. Ambil tugas
 
-Ambil issue di tab Issues dan pasang diri sebagai assignee. Kalau belum ada
-issue untuk pekerjaan itu, buat dulu supaya anggota lain tahu siapa
-mengerjakan apa.
+Ambil tugas dari tabel sisa pekerjaan di `PROJECT_HANDOFF.md` (bagian 5), lalu
+kabari tim di grup supaya anggota lain tahu siapa mengerjakan apa.
 
 ## 2. Buat branch
 
@@ -37,9 +36,12 @@ Buka PR ke `main`, isi template, dan pilih satu anggota lain sebagai reviewer.
 ## 5. Review
 
 Reviewer membaca perubahan, menjalankan langkah cek di PR, lalu memilih
-**Approve** atau **Request changes** dengan komentar yang jelas. PR digabung
-setelah CI hijau dan minimal satu persetujuan, dengan **Create a merge commit**
-supaya batas setiap PR terlihat di riwayat.
+**Approve** atau **Request changes** dengan komentar yang jelas.
+
+`main` dilindungi: hanya pemilik repo (`jojondrw`) yang bisa mengubahnya, jadi
+tidak ada yang bisa push langsung ke `main`. Setelah CI hijau, pemilik repo
+menggabung PR dengan **Create a merge commit** supaya batas setiap PR terlihat
+di riwayat.
 
 ## 6. Konflik
 

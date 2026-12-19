@@ -1,8 +1,8 @@
-# PROJECT HANDOFF — BanguninAja
+# PROJECT HANDOFF: BanguninAja
 
-**Last updated:** 2026-10-17 (P1 construction features, security, docs) · **Canonical copy:** this file, in `BanguninAjaApp`. The copy in the `BanguninAja` data repo is outdated — ignore it.
+**Last updated:** 2026-12-19 (repository, process docs, branch protection) · **Repository:** `jojondrw/BanguninAja_SWE`. Older copies of this file elsewhere are outdated.
 
-> Written to be handed to a teammate **and their own AI agent**. It states decisions and current state; the repo plus this doc should be enough for an agent to derive concrete tasks.
+> Written for a teammate taking over the project. It states decisions and current state; the repo plus this doc should be enough to derive concrete tasks.
 
 ---
 
@@ -69,7 +69,7 @@ Pages are lazy-loaded per route; a route-level error boundary keeps one broken p
 
 ## 2. Data Status
 
-5 of 6 layers are nationally complete. Raw data is on Google Drive (`AOL SWE`); the scoring service only needs **`scoring-bundle.zip`** (239 MB) from the same Drive — not committed to GitHub because the repo is public and the bundle contains GADM-derived boundaries (licence forbids redistribution) and ATR/BPN ZNT data.
+5 of 6 layers are nationally complete. Raw data is on Google Drive (`AOL SWE`); the scoring service only needs **`scoring-bundle.zip`** (239 MB) from the same Drive, uploaded there manually by the member who builds it. It is not committed to GitHub because the repo is public and the bundle contains GADM-derived boundaries (licence forbids redistribution) and ATR/BPN ZNT data.
 
 Regulasi/Zonasi is real for 11 RDTR cities and simulated elsewhere (source unreachable since mid-September), so it is **never scored**, only shown as context.
 
@@ -126,7 +126,7 @@ docker compose exec -e POSTGRES_DB=bangunin_aja_test backend go test -tags integ
 ```
 
 Gotchas seen on Derick's laptop:
-- A Windows PostgreSQL service on 5432 collides with the compose database — stop it or remap the port.
+- A Windows PostgreSQL service on 5432 collides with the compose database; stop it or remap the port.
 - Some networks cut Go's TLS 1.3 handshake (`go mod download` → `EOF`). Workaround: a local module mirror (`GOPROXY=file://...`).
 - Another app on `[::1]:5173` hijacked `localhost:5173`; use `127.0.0.1` and add it to `CORS_ALLOWED_ORIGINS`.
 
@@ -138,24 +138,24 @@ Gotchas seen on Derick's laptop:
 
 ### Next
 
-Tracked as issues in the AoL akhir milestone.
+Tracked in this table; the repository does not use GitHub Issues.
 
 | # | Task | Notes | Priority |
 |---|---|---|---|
-| L1 | Final presentation (slides or video) | Problem, solution, design, testing, team contributions, ethics, SE trends. Material: `docs/proses`, `docs/pengujian`, `docs/analisis` | high |
+| L1 | Final presentation (live, with demo) | Problem, solution, design, testing, team contributions, ethics, SE trends. Material: `docs/proses`, `docs/pengujian`, `docs/analisis` | high |
 | L2 | Every member contributes through their own branch and PR | The VCS criterion grades consistent contributions from all members; most PRs since 2026-10-02 come from one account. See `docs/proses/jadwal.md` §3 | high |
-| L3 | Branch protection on `main` | Repo owner (`jojondrw`): require PR, the 5 CI jobs, and one approval | high |
+| L3 | ~~Branch protection on `main`~~ | ✅ 2026-12-19: a ruleset on `main` lets only the repo owner (`jojondrw`) update it, so every change goes through a PR that the owner merges after CI passes | done |
 | L4 | ~~Run acceptance scenario AT-13 (on-chain payment with a wallet on Sepolia)~~ | ✅ 2026-10-18: DEMO-INV-003 paid on Sepolia (tx `0x7be583…abff02`), invoice and linked receivable paid, cash-in recorded; 17 of 17 acceptance scenarios pass. `docs/pengujian/acceptance.md` | done |
-| L5 | Project-level access (OWASP A01) | Project roles in `project_member` are not enforced yet; needs a team decision on who sees which project | medium |
-| L6 | Audit trail for role and status changes (A09) | Touches `auth/*` (see §6), so agree on it first | medium |
-| L7 | `COOKIE_SECURE=true` for the HTTPS demo, CSP headers on Vercel, NIK encryption | `docs/analisis/risiko-keamanan.md` follow-up table | low |
-| L8 | Billing toward the employer (receivable terms) and posting billing payments to cash | Current terms pay the contractor; billing payments do not create cash entries yet | low |
+| L5 | ~~Project-level access (OWASP A01)~~ | ✅ Project roles in `project_member` are enforced; see `backend/internal/project/member.go` | done |
+| L6 | ~~Audit trail for role and status changes (A09)~~ | ✅ Role and status changes are recorded with actor and target; alerting is still open (`docs/analisis/risiko-keamanan.md`) | done |
+| L7 | `COOKIE_SECURE=true` for the HTTPS demo, NIK encryption | CSP and security headers on Vercel are done. Left: `COOKIE_SECURE=true` on the demo server and encrypting the NIK column; see the follow-up table in `docs/analisis/risiko-keamanan.md` | low |
+| L8 | ~~Billing toward the employer (receivable terms) and posting billing payments to cash~~ | ✅ Employer terms become receivables and billing payments post to cash; see `backend/internal/integration/owner_billing_test.go` | done |
 
 ### Done
 
 | # | Task | Notes | Priority |
 |---|---|---|---|
-| N3 | ~~On-chain payment simulation~~ | ✅ branch `feat/onchain-payment` — Sepolia testnet. Staff create a payment request for a customer invoice or receivable in `/tagihan` (QR with an EIP-681 URI, public link `/bayar/<token>`, amount in IDR and SepoliaETH at a *simulation* rate); the buyer pays from MetaMask or a phone wallet; `POST /api/pay/:token/confirm` verifies the tx on Sepolia itself over JSON-RPC (chain, receiver, value, receipt status, confirmations, block time inside the request window, hash never reused) and records one `billing_payment` row (method `onchain`, reference = tx hash) through the G6 path in the same DB transaction, idempotently. No private keys anywhere: the company only receives. Env `ONCHAIN_*` in `.env.example` (empty `ONCHAIN_RECEIVER_ADDRESS` = feature off); `cmd/migrate` adds `onchain_payment_request` and widens `billing_payment.reference` to 80. Details: `docs/requirements/backend/slice-bisnis.md` → Billing → Pembayaran on-chain. Left: no block scanning, so a QR payment from a phone still needs its tx hash pasted on the pay page | done |
+| N3 | ~~On-chain payment simulation~~ | ✅ Sepolia testnet. Staff create a payment request for a customer invoice or receivable in `/tagihan` (QR with an EIP-681 URI, public link `/bayar/<token>`, amount in IDR and SepoliaETH at a *simulation* rate); the buyer pays from MetaMask or a phone wallet; `POST /api/pay/:token/confirm` verifies the tx on Sepolia itself over JSON-RPC (chain, receiver, value, receipt status, confirmations, block time inside the request window, hash never reused) and records one `billing_payment` row (method `onchain`, reference = tx hash) through the G6 path in the same DB transaction, idempotently. No private keys anywhere: the company only receives. Env `ONCHAIN_*` in `.env.example` (empty `ONCHAIN_RECEIVER_ADDRESS` = feature off); `cmd/migrate` adds `onchain_payment_request` and widens `billing_payment.reference` to 80. Details: `docs/requirements/backend/slice-bisnis.md` → Billing → Pembayaran on-chain. Left: no block scanning, so a QR payment from a phone still needs its tx hash pasted on the pay page | done |
 | G1 | ~~Receiving goods doesn't move stock~~ | ✅ A goods receipt posts `in` stock movements in the same transaction; lines whose order unit ≠ stock unit are skipped and reported (no conversion data) | done |
 | G2 | ~~Cash transactions don't post journal entries~~ | ✅ Every cash transaction keeps one `KAS-<year>-<n>` journal in sync; `cmd/migrate` backfills old ones | done |
 | G3 | ~~Receivables/payables unlinked; invoice + receivable double-count~~ | ✅ Receivables link to project/contract/invoice (one receivable per invoice), payables to project/PO | done |
@@ -168,7 +168,7 @@ Tracked as issues in the AoL akhir milestone.
 ## 6. Don't Touch
 
 - `auth/*` and the login/session frontend. The only changes since 2026-10-03 were small security fixes (password length, login rate limit and security headers) and the user audit trail (approved by Derick), each with tests.
-- The `site` slice's stub fallback — it keeps the demo alive if the scoring service is down.
+- The `site` slice's stub fallback: it keeps the demo alive if the scoring service is down.
 - `scoring/train.py`'s refusal to bulk-query the live ATR/BPN server.
 - The RDTR scraper's throttling in `scripts/ambil_rdtr.py` (data collection scripts on the team Drive).
 
@@ -176,6 +176,5 @@ Tracked as issues in the AoL akhir milestone.
 
 ## 7. Open Questions
 
-- Final presentation date and format (slides or video).
-- Who owns L4 to L6, and through which PRs.
+- Final presentation date (format: live presentation with a demo).
 - Has `scoring-bundle.zip` been uploaded to the team Drive?
