@@ -85,8 +85,8 @@ sebagai pemilik produk.
 | Frederick Clarence (Erik) | `erik580` | Landing page, Master data backend, Proyek backend, Tagihan backend, Unit test backend, Halaman Proyek, Halaman Keuangan, Data demo, Integration test, Pembayaran QRIS |
 | Anthony Tio Sebastian Budiarto (Ian) | `AnthonyBudiarto` | Kerangka backend, Hak akses, Lokasi tersimpan, Keuangan backend, Laporan backend, Halaman Analisis Lokasi, Layanan scoring, Halaman Master data dan Laporan, Analisis risiko dan keamanan, System test |
 
-Sisa pekerjaan dilacak sebagai issue di milestone AoL akhir. Setiap anggota mengambil issue, mengerjakannya lewat
-branch dan PR sendiri, dan setiap PR ditinjau minimal satu anggota lain.
+Sisa pekerjaan dilacak di tabel bagian 5 `PROJECT_HANDOFF.md`. Setiap anggota mengerjakan bagiannya lewat
+branch dan PR, lalu PR dibuka untuk ditinjau anggota lain.
 
 | Anggota | Isi |
 |---|---|

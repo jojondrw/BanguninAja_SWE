@@ -4,7 +4,7 @@
 
 ## Kenapa
 
-<!-- Masalah atau kebutuhan yang diselesaikan. Sebut issue kalau ada, misalnya "Closes #3". -->
+<!-- Masalah atau kebutuhan yang diselesaikan. -->
 
 ## Cara mengecek
 
