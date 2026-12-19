@@ -1,6 +1,6 @@
 # PROJECT HANDOFF: BanguninAja
 
-**Last updated:** 2026-12-19 (repository, process docs, branch protection) · **Repository:** `jojondrw/BanguninAja_SWE`. Older copies of this file elsewhere are outdated.
+**Last updated:** 2026-12-19 (repository, process docs, branch protection, scoring bundle) · **Repository:** `jojondrw/BanguninAja_SWE`. Older copies of this file elsewhere are outdated.
 
 > Written for a teammate taking over the project. It states decisions and current state; the repo plus this doc should be enough to derive concrete tasks.
 
@@ -70,6 +70,8 @@ Pages are lazy-loaded per route; a route-level error boundary keeps one broken p
 ## 2. Data Status
 
 5 of 6 layers are nationally complete. Raw data is on Google Drive (`AOL SWE`); the scoring service only needs **`scoring-bundle.zip`** (239 MB) from the same Drive, uploaded there manually by the member who builds it. It is not committed to GitHub because the repo is public and the bundle contains GADM-derived boundaries (licence forbids redistribution) and ATR/BPN ZNT data.
+
+On 2026-12-19 Frederick found a complete copy of the bundle (15 files: 7 hazard rasters, DEM, population, road distance, land price, POI, regions, transit, IKK). The service starts with it and `POST /api/site/evaluate` returns `is_simulated: false`; see `docs/pengujian/laporan-hasil.md`. Whoever does not have the zip yet can ask Frederick for it.
 
 Regulasi/Zonasi is real for 11 RDTR cities and simulated elsewhere (source unreachable since mid-September), so it is **never scored**, only shown as context.
 
@@ -177,4 +179,4 @@ Tracked in this table; the repository does not use GitHub Issues.
 ## 7. Open Questions
 
 - Final presentation date (format: live presentation with a demo).
-- Has `scoring-bundle.zip` been uploaded to the team Drive?
+- ~~Has `scoring-bundle.zip` been uploaded to the team Drive?~~ Resolved 2026-12-19: Frederick has a verified copy (see section 2).
