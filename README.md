@@ -184,14 +184,21 @@ Google Drive tim "AOL SWE". Kalau belum ada di Drive, minta ke anggota yang
 mengelola layanan penilaian, atau bangun ulang dari data mentah (lihat
 `scoring/README.md`).
 
-Ekstrak bundle ke `scoring/bundle`, lalu:
+Ekstrak bundle ke `scoring/bundle`. Folder itu harus berisi 15 berkas: tujuh
+`hazard_*.tif`, `dem.tif`, `population.tif`, `road_distance.tif`,
+`land_price.tif`, `ikk.csv`, `poi.gpkg`, `regions.gpkg`, dan `transit.gpkg`.
+Isi `SCORE_SERVICE_URL=http://scoring:8090` serta `SCORE_SERVICE_TIMEOUT=15s`
+di `.env`, lalu:
 
 ```bash
-docker compose --profile scoring up -d scoring
+docker compose --profile scoring up -d --build scoring
+docker compose up -d backend   # backend membaca .env saat start
 ```
 
-dan isi `SCORE_SERVICE_URL=http://scoring:8090` serta `SCORE_SERVICE_TIMEOUT=15s`
-di `.env`. Tanpa layanan ini skor tetap muncul tapi dari data simulasi
+Pakai `--build` setiap kali `scoring/Dockerfile` berubah setelah `git pull`.
+Kalau container `scoring` langsung berhenti, lihat penyebabnya dengan
+`docker compose logs scoring`. Baris `data bundle ready` berarti bundle terbaca.
+Tanpa layanan ini skor tetap muncul tapi dari data simulasi
 (penjelasannya diakhiri "(data simulasi)"), dan lapisan peta tidak tersedia.
 Untuk memastikan layanan menyala, buka `http://localhost:8090/health`, lalu
 evaluasi satu titik di halaman Analisis Lokasi: hasilnya tidak boleh bertanda

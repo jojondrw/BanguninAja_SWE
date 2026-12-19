@@ -14,6 +14,24 @@ di [rencana pengujian](README.md).
 | System | 5 skenario, 27 langkah | 27 | 0 | 3,2 detik |
 | Acceptance | 14 skenario | 12 | 0 | 8 lewat UI, 4 lewat API; 2 belum dijalankan (pesanan pembelian, pembayaran on-chain). Persetujuan pengguna di [acceptance.md](acceptance.md) |
 
+### Pembaruan 19 Desember: evaluasi lokasi dengan data asli
+
+Layanan penilaian dinyalakan dengan bundle data lengkap (`scoring/bundle`, 15
+berkas), lalu dua titik dievaluasi lewat `POST /api/site/evaluate` memakai akun
+demo dan profil bangunan Tempat Hiburan. Keduanya mengembalikan
+`is_simulated: false`, dan setiap penjelasan dimensi menyebut sumber datanya.
+
+| Titik | Skor | Fisik | Infrastruktur | Demografi | Pasar | Finansial | Risk flag |
+|---|---|---|---|---|---|---|---|
+| Senayan (-6,2254; 106,8000) | 74 | 49 | 92 | 99 | 40 | 4 | Banjir sedang |
+| Bekasi Timur (-6,2490; 107,0170) | 79 | 47 | 95 | 99 | 68 | 12 | Banjir dan gempa bumi sedang |
+
+Perbedaannya sesuai kondisi lapangan: Senayan kalah di finansial karena harga
+tanah ZNT sekitar Rp107,9 juta/m² dan di pasar karena ada 11 tempat hiburan
+dalam 3 km, sedangkan di titik Bekasi tidak ada pesaing sejenis dan harga tanah
+sekitar Rp3,8 juta/m². Kedua lokasi uji dihapus lagi dari akun demo setelah
+pengujian.
+
 ### Pembaruan 17 Desember: setelah pembaruan dependensi
 
 Dihitung ulang pada `main` setelah toolchain Go naik ke 1.27.5 dan
@@ -200,6 +218,7 @@ Diukur di laptop pengembang dengan data demo.
 | Tanggal "hari ini" mundur sehari antara 00.00 dan 07.00 WIB | Pemeriksaan data setelah migrasi progres berbobot | Status jatuh tempo dan riwayat progres salah tanggal | zona waktu `Asia/Jakarta` |
 | Skor cadangan tersimpan seperti skor model | Penelusuran kode untuk sequence diagram | Keputusan investasi bisa memakai angka semu | tanda simulasi sampai laporan PDF |
 | Progres proyek rata-rata biasa, tidak berbobot | Penilaian domain | Progres terlihat lebih tinggi dari nilai pekerjaan sebenarnya | progres berbobot RAB |
+| Container layanan penilaian berhenti saat start (`libexpat.so.1` tidak ada) | Menyalakan layanan dengan bundle asli | Skor kembali ke data simulasi dan lapisan peta tidak tersedia | `libexpat1` dipasang di `scoring/Dockerfile` |
 
 ## Keterbatasan
 
