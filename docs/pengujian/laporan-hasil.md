@@ -73,7 +73,7 @@ Vitest. Coverage tidak diukur ulang, jadi angka coverage di bawah tetap angka se
 | Unit, backend Go | 510 test | 510 | 0 | Ditambah test hak akses per proyek dan jejak audit |
 | Unit, frontend | 161 test di 26 berkas | 161 | 0 | Ditambah test akses tim proyek dan kalimat riwayat audit |
 | Integration (PostgreSQL + PostGIS) | 11 | 11 | 0 | Ditambah peran terbatas yang hanya melihat proyek timnya, dan audit perubahan peran yang mencatat pelaku dan target |
-| Acceptance | 17 skenario | 16 | 0 | Tidak berubah; AT-13 masih menunggu dompet Sepolia |
+| Acceptance | 17 skenario | 16 | 0 | Tidak berubah; AT-13 diperiksa dari bukti pada 20 Des 2026 |
 
 ### Pembaruan setelah termin, retensi, dan adendum
 
