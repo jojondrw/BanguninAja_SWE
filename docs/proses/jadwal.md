@@ -25,12 +25,14 @@ gantt
     Sprint 2 MVP lengkap             :done, a2, 2026-09-28, 2026-10-05
     MVP terintegrasi                 :milestone, a3, 2026-10-03, 0d
     Sprint 3 peran, mutu, domain     :done, a5, 2026-10-12, 2026-10-19
+    Sprint 4 penyelesaian dan serah terima :done, a6, 2026-12-17, 2026-12-21
 
     section Dokumentasi dan mutu
     Requirements dan aturan          :done, d1, 2026-09-18, 2026-10-18
     CI di setiap PR                  :milestone, d2, 2026-10-02, 0d
     UML dan ERD                      :done, d3, 2026-10-16, 1d
     Pengujian empat level            :done, d4, 2026-10-16, 2026-10-18
+    Uji pengguna, validasi bobot, proteksi main :done, d5, 2026-12-17, 2026-12-21
 ```
 
 ### Selisih rencana dan realisasi
@@ -40,6 +42,7 @@ gantt
 | Aplikasi terintegrasi dan bisa didemokan | 27 September | 3 Oktober | 6 hari terlambat |
 | Cakupan MVP | Tiga tab: Ringkasan, Analisis Lokasi, Keuangan | Semua modul ERP, termasuk Penjualan, Pengadaan, Inventaris, dan SDM yang semula P2 | Cakupan lebih luas dari rencana |
 | Pembagian kerja | Lima vertikal paralel, satu orang satu fitur | Setiap anggota memegang 10 sampai 11 paket kerja yang tersebar di backend, frontend, pengujian, dan dokumentasi | Integrasi antarmodul baru terlihat di akhir sprint 2 |
+| Pekerjaan setelah sprint 3 | Tidak direncanakan | 17 sampai 20 Desember: dokumen pengujian, persetujuan acceptance, validasi bobot pada data uji, uji pengguna, retrospektif sprint, dan ruleset `main` | Penutupan proyek dikerjakan dalam empat hari, setelah jeda panjang |
 | Hari tanpa commit | Tidak direncanakan | 28 September sampai 1 Oktober, dan 4 sampai 14 Oktober | Dua jeda, pekerjaan berlanjut dalam beberapa hari yang padat |
 
 ## 2. Work Breakdown Structure
