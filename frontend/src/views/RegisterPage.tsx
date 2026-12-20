@@ -47,7 +47,7 @@ export function RegisterPage() {
           id="name"
           label="Nama lengkap"
           autoComplete="name"
-          placeholder="Jonathan Andrew"
+          placeholder="Budi Santoso"
           minLength={2}
           required
           value={name}
