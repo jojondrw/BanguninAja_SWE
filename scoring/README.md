@@ -92,10 +92,15 @@ stub. Cek penjelasan dimensi: stub selalu diakhiri "(data simulasi)", skor asli 
 ### Catatan jujur soal bobot
 
 Target berbagi komponen penduduk dengan dimensi demografi, jadi R² tinggi
-(0,73–0,94) sebagian bersifat mekanis dan regresi murni memberi bahaya bencana
+(0,72–0,94) sebagian bersifat mekanis dan regresi murni memberi bahaya bencana
 serta infrastruktur bobot 0. Karena itu bobot akhir = 10% tetap per dimensi + 50%
 dibagi menurut koefisien hasil belajar (penyusutan ke bobot rata). Bahaya tinggi
 tetap selalu muncul sebagai risk flag terpisah, apa pun bobotnya.
+
+Validasi pada data uji dijalankan dengan `python validate_weights.py` (acak 80/20 dan validasi
+silang per wilayah). R² uji hampir sama dengan R² latih, tetapi R² mengukur kecocokan terhadap
+proksi permintaan, bukan keberhasilan bisnis lokasi, dan turun ke 0,51–0,74 tanpa dimensi
+demografi. Rincian di [docs/pengujian/validasi-bobot.md](../docs/pengujian/validasi-bobot.md).
 
 ## Melatih ulang
 
