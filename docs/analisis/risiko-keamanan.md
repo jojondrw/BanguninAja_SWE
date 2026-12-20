@@ -26,7 +26,7 @@ proyek.
 | R9 | Pelanggaran lisensi data (GADM, ZNT ATR/BPN, OSM) | Dampak bisnis | 20% | 2 | Tidak; bundle tidak diunggah ke repo publik |
 | R10 | Kebocoran data pribadi pelanggan (NIK, kontak) | Pelanggan | 15% | 1 | Tidak |
 | R11 | Kesalahan perhitungan yang memengaruhi keputusan (progres, skor, jatuh tempo) | Ukuran produk | 40% | 2 | Ya: progres rata-rata biasa, tanggal UTC |
-| R12 | Perubahan yang belum lulus test masuk ke `main` | Proses | 30% | 3 | Tidak; branch `main` belum diproteksi |
+| R12 | Perubahan yang belum lulus test masuk ke `main` | Proses | 30% | 3 | Tidak; sejak Desember 2026 branch `main` dilindungi ruleset yang mewajibkan PR dan kelima job CI hijau |
 
 ### RMMM
 
@@ -43,7 +43,7 @@ proyek.
 | R9 | Bundle GIS hanya lewat Google Drive tim; atribusi OSM di peta | Isi repo publik sebelum push | Hapus berkas dari riwayat Git dan ganti dengan petunjuk unduh |
 | R10 | Akses data pelanggan hanya untuk peran Penjualan (tulis) serta Keuangan dan Pengamat (baca); HTTPS di demo | Log akses dan daftar pengguna aktif | Nonaktifkan akun terkait (sesi langsung dicabut), ganti `JWT_ACCESS_SECRET`, beri tahu pihak terdampak |
 | R11 | Aturan perhitungan di service dengan unit test; integration test untuk yang bergantung pada database | CI di setiap PR; system test sebelum demo | Perbaiki, tambah test yang mereproduksi, hitung ulang data lewat backfill migrasi |
-| R12 | CI lima job di setiap PR | Status CI sebelum merge | Pemilik repo mengaktifkan branch protection: wajib PR dan wajib kelima job lulus |
+| R12 | CI lima job di setiap PR | Status CI sebelum merge | Sudah dijalankan pada Desember 2026: ruleset `Lindungi main` mewajibkan PR dan kelima job lulus. Ruleset hanya bisa diubah pemilik repositori |
 
 ## 2. Analisis keamanan (OWASP Top 10 2021)
 
@@ -59,7 +59,7 @@ diketahui), **Diperbaiki** (celah ditemukan dan ditutup pada siklus ini).
 | A05 Security Misconfiguration | Diperbaiki | CORS dari daftar asal di env; galat ke klien tanpa detail internal; header keamanan API; CSP dan header keamanan frontend di Vercel dari `frontend/vercel.json` | Trusted proxies belum diatur |
 | A06 Vulnerable and Outdated Components | Sebagian | Job CI `Security (govulncheck)` gagal kalau ada kerentanan Go yang terjangkau kode; `npm audit --omit=dev --audit-level=high` jalan di job frontend. Pemeriksaan pertama menemukan 10 kerentanan terjangkau (standard library Go 1.27.1, `golang.org/x/net`, `quic-go`), semua ditutup dengan Go 1.27.2 dan upgrade modul | 1 kerentanan *high* di `source-map-js` (alat build dan test, tidak ikut ke produksi). Image Docker yang sudah terlanjur dibangun perlu dibangun ulang |
 | A07 Identification and Authentication Failures | Diperbaiki | Batas 10 percobaan login per email per 15 menit; panjang kata sandi 8 sampai 72 byte; rotasi refresh token dengan deteksi pemakaian ulang (diuji integration test); akun nonaktif ditolak di request berikutnya | Batas per email bisa dipakai orang lain untuk mengunci satu akun selama 15 menit |
-| A08 Software and Data Integrity Failures | Sebagian | CI lima job di setiap PR, termasuk integration test PostGIS dan pemeriksaan kerentanan | Branch `main` belum diproteksi, jadi merge tanpa CI hijau masih mungkin |
+| A08 Software and Data Integrity Failures | Sebagian | CI lima job di setiap PR, termasuk integration test PostGIS dan pemeriksaan kerentanan | Sejak Desember 2026 branch `main` dilindungi ruleset: merge wajib lewat PR dengan kelima job CI hijau |
 | A09 Security Logging and Monitoring Failures | Sebagian | Log terstruktur (`slog`); pembayaran mencatat `created_by`; laporan harian, pengajuan termin, dan keputusan adendum mencatat pelakunya; perubahan peran dan status pengguna tercatat di `user_audit` dalam transaksi yang sama dan tampil di halaman Pengguna | Belum ada peringatan otomatis untuk kejadian mencurigakan, misalnya banyak login gagal |
 | A10 Server-Side Request Forgery | Terkendali | Permintaan keluar hanya ke alamat dari konfigurasi (layanan penilaian, node RPC, Google News); proxy tile memvalidasi nama layer dengan regex dan koordinat sebagai angka | |
 
@@ -73,7 +73,7 @@ perangkat lunak, dan menambah kategori penanganan kondisi luar biasa.
 |---|---|---|---|
 | A01:2025 Broken Access Control | A01, ditambah A10 SSRF | Sebagian | Hak akses per proyek di modul Proyek sudah ditegakkan; modul lain belum. SSRF terkendali |
 | A02:2025 Security Misconfiguration | A05 | Diperbaiki | |
-| A03:2025 Software Supply Chain Failures | A06, diperluas | Sebagian | `go.sum` dan `package-lock.json` mengunci versi dan checksum; `govulncheck` dan `npm audit` di CI. Belum ada SBOM dan branch `main` belum diproteksi |
+| A03:2025 Software Supply Chain Failures | A06, diperluas | Sebagian | `go.sum` dan `package-lock.json` mengunci versi dan checksum; `govulncheck` dan `npm audit` di CI. Belum ada SBOM. Branch `main` sudah dilindungi ruleset sejak Desember 2026 |
 | A04:2025 Cryptographic Failures | A02 | Sebagian | |
 | A05:2025 Injection | A03 | Terkendali | |
 | A06:2025 Insecure Design | A04 | Terkendali | Aturan bisnis keuangan dijaga di service dan constraint database, misalnya termin yang tidak bisa diajukan sebelum progresnya tercapai |
