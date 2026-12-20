@@ -220,11 +220,29 @@ Diukur di laptop pengembang dengan data demo.
 | Progres proyek rata-rata biasa, tidak berbobot | Penilaian domain | Progres terlihat lebih tinggi dari nilai pekerjaan sebenarnya | progres berbobot RAB |
 | Container layanan penilaian berhenti saat start (`libexpat.so.1` tidak ada) | Menyalakan layanan dengan bundle asli | Skor kembali ke data simulasi dan lapisan peta tidak tersedia | `libexpat1` dipasang di `scoring/Dockerfile` |
 
+### Pembaruan 20 Desember: coverage frontend
+
+`@vitest/coverage-v8` sudah terpasang dan skrip `npm run coverage` tersedia di `frontend/`.
+Pengukuran pada `main` setelah penggabungan PR 21 menjalankan 229 test di 50 berkas, semuanya lulus.
+
+| Ukuran | Hasil |
+|---|---|
+| Statement | 60,99% |
+| Branch | 50,21% |
+| Fungsi | 46,04% |
+| Baris | 67,62% |
+
+Angka ini hanya mencakup berkas yang dimuat oleh test. Berkas yang tidak pernah
+disentuh test tidak ikut dihitung, jadi cakupan seluruh frontend lebih rendah.
+Beberapa berkas yang dimuat masih 0%, antara lain `ProjectCards.tsx`,
+`LookupName.tsx`, dan `ReportPreviewPanel.tsx`. Pemasangan plugin ikut menaikkan
+`vitest` dari 5.0.3 ke 5.1.2.
+
 ## Keterbatasan
 
 | Keterbatasan | Rencana |
 |---|---|
-| Coverage frontend belum diukur karena `@vitest/coverage-v8` belum dipasang | Tambah dependensi dan laporkan di CI |
+| Coverage frontend baru diukur untuk berkas yang dimuat test, sehingga berkas tanpa test belum terhitung (lihat pembaruan 20 Desember) | Tetapkan daftar berkas yang dihitung dengan `coverage.include` dan laporkan hasilnya di CI |
 | Belum ada test otomatis lewat browser (end-to-end) | System test API ditambah beberapa skenario Playwright untuk alur paling penting |
 | Coverage beberapa slice ERP masih rendah (`sales` 15,9%, `asset` 7,3%, `inventory` 20,1%) | Prioritaskan aturan bisnis yang belum dites: transisi kontrak, stok keluar |
 | Pengukuran performa memakai data demo yang kecil | Uji beban dengan data sintetis ribuan transaksi di database terpisah |
