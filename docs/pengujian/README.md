@@ -3,7 +3,9 @@
 Dokumen ini menjelaskan apa yang diuji, di level mana, dengan alat apa, dan
 kapan sebuah perubahan dianggap siap digabung. Hasil terakhirnya ada di
 [laporan hasil](laporan-hasil.md), skenario penerimaan pengguna di
-[acceptance test](acceptance.md).
+[acceptance test](acceptance.md), uji pengguna di
+[uji pengguna](uji-pengguna.md), dan validasi bobot skor di
+[validasi bobot](validasi-bobot.md).
 
 ## Tujuan
 
@@ -20,10 +22,10 @@ kapan sebuah perubahan dianggap siap digabung. Hasil terakhirnya ada di
 
 | Level | Yang diuji | Alat | Jumlah | Kapan berjalan |
 |---|---|---|---|---|
-| Unit | Fungsi, service, dan repository satu per satu. Database dan layanan luar diganti tiruan | Go `testing` + `httptest` + driver SQL palsu (`shared/databasetest`); Vitest + Testing Library; pytest | 473 Go, 143 frontend, 15 Python | Setiap PR (CI) dan saat menulis kode |
-| Integration | Service dan repository bersama PostgreSQL + PostGIS sungguhan: migrasi, constraint, CASCADE dan SET NULL, `ST_DWithin`, rotasi token | Go `testing` dengan build tag `integration`, database berakhiran `_test` | 6 | Setiap PR (CI, container `postgis/postgis:18-3.6`) |
+| Unit | Fungsi, service, dan repository satu per satu. Database dan layanan luar diganti tiruan | Go `testing` + `httptest` + driver SQL palsu (`shared/databasetest`); Vitest + Testing Library; pytest | 596 Go, 229 frontend, 15 Python | Setiap PR (CI) dan saat menulis kode |
+| Integration | Service dan repository bersama PostgreSQL + PostGIS sungguhan: migrasi, constraint, CASCADE dan SET NULL, `ST_DWithin`, rotasi token | Go `testing` dengan build tag `integration`, database berakhiran `_test` | 14 | Setiap PR (CI, container `postgis/postgis:18-3.6`) |
 | System | Alur utama pada aplikasi yang hidup lewat API sungguhan: autentikasi, proyek dan progres berbobot, laporan harian, evaluasi lokasi dan laporan PDF | `tests/system/run_system_tests.py` (Python, pustaka standar) | 5 skenario, 27 langkah | Sebelum demo dan sebelum rilis, di laptop dengan seluruh layanan menyala |
-| Acceptance | Apakah sistem memenuhi kebutuhan pengguna per peran | Skenario Given/When/Then di [acceptance.md](acceptance.md), dijalankan manual di browser | 14 skenario | Sebelum demo; diulang oleh pengguna (anggota tim di luar pengembang) |
+| Acceptance | Apakah sistem memenuhi kebutuhan pengguna per peran | Skenario Given/When/Then di [acceptance.md](acceptance.md), dijalankan manual di browser | 17 skenario | Sebelum demo; diulang oleh pengguna (anggota tim di luar pengembang) |
 
 Pengujian tampilan pendukung yang dilakukan selama pengembangan: pemeriksaan
 visual di browser pada 1440 px dan 390 px, dan pengukuran performa API.
