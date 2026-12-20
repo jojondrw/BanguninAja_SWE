@@ -60,7 +60,7 @@ python -m venv .venv
 BUNDLE_DIR=bundle .venv/Scripts/uvicorn banguninaja_scoring.app:app --port 8090
 ```
 
-Docker (dari root repo): `docker compose --profile scoring up -d scoring` — bundle
+Docker (dari root repo): `docker compose --profile scoring up -d scoring`. Bundle
 dibaca dari `scoring/bundle` (atau `SCORING_BUNDLE_DIR` di `.env`).
 
 Lalu di `.env` backend:
@@ -72,7 +72,7 @@ SCORE_SERVICE_TIMEOUT=15s
 ```
 
 Kalau `SCORE_SERVICE_URL` kosong atau layanan mati, backend diam-diam memakai skor
-stub — cek penjelasan dimensi: stub selalu diakhiri "(data simulasi)", skor asli tidak.
+stub. Cek penjelasan dimensi: stub selalu diakhiri "(data simulasi)", skor asli tidak.
 
 ## Cara menghitung
 
@@ -82,11 +82,11 @@ stub — cek penjelasan dimensi: stub selalu diakhiri "(data simulasi)", skor as
 2. **Skor dimensi 0–100** = persentil fitur terhadap 1.489 titik sampel se-Indonesia
    (3 titik acak per kab/kota), arahnya disesuaikan (bahaya/jarak/harga makin rendah
    makin baik). Data kosong di satu titik dianggap netral (50).
-3. **Skor total** = jumlah berbobot 5 dimensi. Regulasi sengaja tidak ikut — itu
+3. **Skor total** = jumlah berbobot 5 dimensi. Regulasi sengaja tidak ikut karena itu
    batasan ya/tidak, ditampilkan terpisah di backend.
 4. **Bobot dipelajari** (`train.py`) per profil bangunan dengan regresi linear
    koefisien non-negatif, target `log1p(penduduk_5km / (fasilitas_sejenis_5km + 1))`
-   — proksi "permintaan belum terlayani". Untuk perumahan, "fasilitas sejenis" =
+   (proksi "permintaan belum terlayani"). Untuk perumahan, "fasilitas sejenis" =
    sekolah (proksi layanan permukiman, karena tidak ada data perumahan eksisting).
 
 ### Catatan jujur soal bobot
