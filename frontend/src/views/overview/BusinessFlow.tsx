@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom'
 import { useCan } from '../../controllers/useAccess'
 import { useProjectSummary, useSavedLocationSummary } from '../../controllers/useErp'
 import { useEmployeeHeadcount } from '../../controllers/useHr'
-import { useLowStockMaterials, useMaterials } from '../../controllers/useInventory'
+import { useInventoryOverview, useMaterials } from '../../controllers/useInventory'
 import { usePurchaseOrderSummary } from '../../controllers/useProcurement'
 import { useContractSummary, useUnitSummary } from '../../controllers/useSales'
 import type { ModuleKey } from '../../models/auth'
@@ -142,9 +142,9 @@ function ProcurementBody() {
 
 function InventoryBody() {
   const materials = useMaterials({ pageSize: 1 })
-  const lowStock = useLowStockMaterials(1)
+  const overview = useInventoryOverview()
   const total = materials.data?.totalItems
-  const low = lowStock.data?.totalItems
+  const low = overview.data?.lowStockMaterials
   const ready = total !== undefined && low !== undefined
   return (
     <StageFigure

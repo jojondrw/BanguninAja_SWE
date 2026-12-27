@@ -8,6 +8,7 @@ import { renderWithProviders } from './render'
 const STOCK: Stock = {
   stockValue: 1_000_000_000,
   lowStock: 4,
+  lowStockMaterials: 3,
   warehouses: [{ name: 'Gudang Pusat Cikarang', value: 700_000_000, items: 9 }, { name: 'Gudang Proyek Sky', value: 300_000_000, items: 3 }],
   weeks: [{ week: '2026-10-12', inValue: 50_000_000, outValue: 20_000_000 }],
 }

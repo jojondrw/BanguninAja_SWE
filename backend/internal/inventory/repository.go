@@ -12,10 +12,17 @@ import (
 
 const (
 	lowStockCondition = "m.minimum_stock > 0 AND COALESCE(s.total, 0) < m.minimum_stock"
-	lowStockSource    = "material m LEFT JOIN (SELECT material_id, SUM(quantity) AS total FROM stock GROUP BY material_id) s ON s.material_id = m.id"
-	lowStockUnitJoin  = "LEFT JOIN unit_of_measure u ON u.id = m.unit_of_measure_id"
-	lowStockColumns   = "m.id AS material_id, m.code, m.name, m.unit_of_measure_id, COALESCE(u.code, '') AS unit_of_measure_code, " +
-		"m.minimum_stock, COALESCE(s.total, 0) AS total_quantity"
+	lowStockSource    = "material m LEFT JOIN (SELECT stock.material_id, warehouse.project_id, project.name AS project_name, " +
+		"SUM(stock.quantity) AS total FROM stock JOIN warehouse ON warehouse.id = stock.warehouse_id " +
+		"LEFT JOIN project ON project.id = warehouse.project_id " +
+		"WHERE project.id IS NULL OR project.status NOT IN ('completed','cancelled') " +
+		"GROUP BY stock.material_id, warehouse.project_id, project.name) s ON s.material_id = m.id"
+	lowStockUnitJoin = "LEFT JOIN unit_of_measure u ON u.id = m.unit_of_measure_id"
+	lowStockColumns  = "m.id AS material_id, m.code, m.name, m.unit_of_measure_id, COALESCE(u.code, '') AS unit_of_measure_code, " +
+		"m.minimum_stock, COALESCE(s.total, 0) AS total_quantity, s.project_id, COALESCE(s.project_name, '') AS project_name, " +
+		"s.material_id IS NOT NULL AS stocked"
+	lowStockOrder  = "s.project_name ASC NULLS LAST, s.project_id ASC, m.code ASC"
+	lowStockCounts = "COUNT(*) AS places, COUNT(DISTINCT m.id) AS materials"
 
 	unitJoin     = "JOIN unit_of_measure ON unit_of_measure.id = material.unit_of_measure_id"
 	stockColumns = "stock.id, stock.material_id, material.code AS material_code, material.name AS material_name, " +
@@ -71,6 +78,14 @@ type StockLevel struct {
 	UnitOfMeasureCode string
 	MinimumStock      float64
 	TotalQuantity     float64
+	ProjectID         *uuid.UUID
+	ProjectName       string
+	Stocked           bool
+}
+
+type LowStockCount struct {
+	Places    int64
+	Materials int64
 }
 
 type StockRow struct {
@@ -119,7 +134,7 @@ type WeeklyMovement struct {
 
 type Repository interface {
 	ValueStockByWarehouse(ctx context.Context) ([]WarehouseValue, error)
-	CountLowStock(ctx context.Context) (int64, error)
+	CountLowStock(ctx context.Context) (LowStockCount, error)
 	SumMovementsByWeek(ctx context.Context, weeks int) ([]WeeklyMovement, error)
 	Transaction(ctx context.Context, work func(Repository) error) error
 
@@ -181,7 +196,7 @@ func (r *gormRepository) ListLowStockMaterials(ctx context.Context, offset, limi
 		Select(lowStockColumns).
 		Joins(lowStockUnitJoin).
 		Where(lowStockCondition).
-		Order("m.code ASC").
+		Order(lowStockOrder).
 		Offset(offset).
 		Limit(limit).
 		Scan(&levels).Error
@@ -389,10 +404,10 @@ func (r *gormRepository) ValueStockByWarehouse(ctx context.Context) ([]Warehouse
 	return rows, database.Translate(err)
 }
 
-func (r *gormRepository) CountLowStock(ctx context.Context) (int64, error) {
-	var total int64
-	err := r.db.WithContext(ctx).Table(lowStockSource).Where(lowStockCondition).Count(&total).Error
-	return total, database.Translate(err)
+func (r *gormRepository) CountLowStock(ctx context.Context) (LowStockCount, error) {
+	var count LowStockCount
+	err := r.db.WithContext(ctx).Table(lowStockSource).Select(lowStockCounts).Where(lowStockCondition).Scan(&count).Error
+	return count, database.Translate(err)
 }
 
 func (r *gormRepository) SumMovementsByWeek(ctx context.Context, weeks int) ([]WeeklyMovement, error) {

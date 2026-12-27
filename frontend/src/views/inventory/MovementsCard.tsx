@@ -204,7 +204,7 @@ export function MovementsCard({ today }: { today: string }) {
   })
 
   return (
-    <Card title="Mutasi stok" description="Barang masuk, keluar, pindah gudang, dan penyesuaian. Terbaru di atas.">
+    <Card title="Mutasi stok">
       <Toolbar>
         <FilterSelect
           id="movement-filter-type"
@@ -240,7 +240,7 @@ export function MovementsCard({ today }: { today: string }) {
                 header: 'Jenis',
                 cell: (row) => <Chip tone={MOVEMENT_TYPE_TONE[row.type]}>{MOVEMENT_TYPE_LABEL[row.type]}</Chip>,
               },
-              { header: 'Material', cell: materialText },
+              { header: 'Material', cell: (row) => row.materialName ?? materialText(row) },
               { header: 'Jumlah', align: 'right', cell: movementQuantity },
               { header: 'Dari', cell: (row) => warehouseText(row.sourceWarehouseId, row.sourceWarehouseName) },
               { header: 'Ke', cell: (row) => warehouseText(row.targetWarehouseId, row.targetWarehouseName) },
