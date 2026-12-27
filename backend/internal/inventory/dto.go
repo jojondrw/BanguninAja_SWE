@@ -36,13 +36,16 @@ type MaterialResponse struct {
 }
 
 type LowStockResponse struct {
-	MaterialID        uuid.UUID `json:"materialId"`
-	Code              string    `json:"code"`
-	Name              string    `json:"name"`
-	UnitOfMeasureID   uuid.UUID `json:"unitOfMeasureId"`
-	UnitOfMeasureCode string    `json:"unitOfMeasureCode"`
-	MinimumStock      float64   `json:"minimumStock"`
-	TotalQuantity     float64   `json:"totalQuantity"`
+	MaterialID        uuid.UUID  `json:"materialId"`
+	Code              string     `json:"code"`
+	Name              string     `json:"name"`
+	UnitOfMeasureID   uuid.UUID  `json:"unitOfMeasureId"`
+	UnitOfMeasureCode string     `json:"unitOfMeasureCode"`
+	MinimumStock      float64    `json:"minimumStock"`
+	TotalQuantity     float64    `json:"totalQuantity"`
+	ProjectID         *uuid.UUID `json:"projectId"`
+	ProjectName       string     `json:"projectName"`
+	Stocked           bool       `json:"stocked"`
 }
 
 type WarehouseRequest struct {
@@ -147,6 +150,9 @@ func newLowStockResponse(level StockLevel) LowStockResponse {
 		UnitOfMeasureCode: level.UnitOfMeasureCode,
 		MinimumStock:      level.MinimumStock,
 		TotalQuantity:     level.TotalQuantity,
+		ProjectID:         level.ProjectID,
+		ProjectName:       level.ProjectName,
+		Stocked:           level.Stocked,
 	}
 }
 
@@ -210,8 +216,9 @@ type WeeklyMovementResponse struct {
 }
 
 type InventoryOverviewResponse struct {
-	StockValue int64                    `json:"stockValue"`
-	LowStock   int64                    `json:"lowStock"`
-	Warehouses []WarehouseValueResponse `json:"warehouses"`
-	Weeks      []WeeklyMovementResponse `json:"weeks"`
+	StockValue        int64                    `json:"stockValue"`
+	LowStock          int64                    `json:"lowStock"`
+	LowStockMaterials int64                    `json:"lowStockMaterials"`
+	Warehouses        []WarehouseValueResponse `json:"warehouses"`
+	Weeks             []WeeklyMovementResponse `json:"weeks"`
 }

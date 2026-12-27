@@ -154,16 +154,29 @@ func TestStockReportScopesWarehousesAndLowStockToProject(t *testing.T) {
 			Rows:    [][]driver.Value{{"GDG-UJI", "UJI Gudang", "MAT-1", "UJI Semen", "Struktur", "sak", 12.5}},
 		},
 		databasetest.Result{
-			Columns: []string{"material_code", "material_name", "unit_code", "minimum_stock", "total_quantity"},
-			Rows:    [][]driver.Value{{"MAT-1", "UJI Semen", "sak", 50.0, 12.5}},
+			Columns: []string{"material_code", "material_name", "unit_code", "minimum_stock", "total_quantity", "project_name", "stocked"},
+			Rows:    [][]driver.Value{{"MAT-1", "UJI Semen", "sak", 50.0, 12.5, "UJI Proyek", true}},
 		},
 	)
 
 	assertSQLContains(t, queries[1].SQL, "JOIN warehouse ON warehouse.id = stock.warehouse_id", "warehouse.project_id = $1")
-	assertSQLContains(t, queries[2].SQL, "SUM(stock.quantity) AS quantity", "warehouse.project_id = $1",
+	assertSQLContains(t, queries[2].SQL, "SUM(stock.quantity) AS quantity", "totals.project_id = $1", "project.status NOT IN ('completed','cancelled')",
 		"AS totals ON totals.material_id = material.id", "material.minimum_stock > 0 AND COALESCE(totals.quantity, 0) < material.minimum_stock")
 	assertRow(t, preview.Sections[0].Rows[0], "GDG-UJI UJI Gudang", "MAT-1", "UJI Semen", "Struktur", "sak", 12.5)
-	assertRow(t, preview.Sections[1].Rows[0], "MAT-1", "UJI Semen", "sak", 12.5, 50.0, 37.5)
+	assertRow(t, preview.Sections[1].Rows[0], "UJI Proyek", "MAT-1", "UJI Semen", "sak", 12.5, 50.0, 37.5)
+}
+
+func TestLowStockPlaceNamesTheProjectOrTheCentralWarehouse(t *testing.T) {
+	cases := map[string]LowStockRow{
+		"Sekolah Depok":  {ProjectName: "Sekolah Depok", Stocked: true},
+		"Gudang pusat":   {Stocked: true},
+		"Belum ada stok": {},
+	}
+	for want, row := range cases {
+		if got := lowStockPlace(row); got != want {
+			t.Errorf("lowStockPlace(%+v) = %q, want %q", row, got, want)
+		}
+	}
 }
 
 func TestStockReportRejectsAPeriod(t *testing.T) {

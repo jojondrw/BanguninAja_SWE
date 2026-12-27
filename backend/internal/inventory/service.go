@@ -385,11 +385,12 @@ func (s *service) Overview(ctx context.Context) (InventoryOverviewResponse, erro
 	return newInventoryOverview(warehouses, low, weeks), nil
 }
 
-func newInventoryOverview(warehouses []WarehouseValue, low int64, weeks []WeeklyMovement) InventoryOverviewResponse {
+func newInventoryOverview(warehouses []WarehouseValue, low LowStockCount, weeks []WeeklyMovement) InventoryOverviewResponse {
 	overview := InventoryOverviewResponse{
-		LowStock:   low,
-		Warehouses: make([]WarehouseValueResponse, len(warehouses)),
-		Weeks:      make([]WeeklyMovementResponse, len(weeks)),
+		LowStock:          low.Places,
+		LowStockMaterials: low.Materials,
+		Warehouses:        make([]WarehouseValueResponse, len(warehouses)),
+		Weeks:             make([]WeeklyMovementResponse, len(weeks)),
 	}
 	for index, warehouse := range warehouses {
 		overview.Warehouses[index] = WarehouseValueResponse{Name: warehouse.Name, Value: warehouse.Value, Items: warehouse.Items}

@@ -28,7 +28,8 @@ const (
 	stockColumns = "warehouse.code AS warehouse_code, warehouse.name AS warehouse_name, material.code AS material_code, " +
 		"material.name AS material_name, material.category, unit_of_measure.code AS unit_code, stock.quantity"
 	lowStockColumns = "material.code AS material_code, material.name AS material_name, unit_of_measure.code AS unit_code, " +
-		"material.minimum_stock, COALESCE(totals.quantity, 0) AS total_quantity"
+		"material.minimum_stock, COALESCE(totals.quantity, 0) AS total_quantity, " +
+		"COALESCE(totals.project_name, '') AS project_name, totals.material_id IS NOT NULL AS stocked"
 	payrollColumns = "payroll.period, employee.identity_number, employee.name AS employee_name, employee.position, " +
 		"project.code AS project_code, project.name AS project_name, payroll.basic_pay, payroll.allowance, payroll.deduction, " +
 		"payroll.net_pay, payroll.paid"
@@ -118,6 +119,8 @@ type LowStockRow struct {
 	UnitCode      string
 	MinimumStock  float64
 	TotalQuantity float64
+	ProjectName   string
+	Stocked       bool
 }
 
 type PayrollRow struct {
@@ -321,19 +324,22 @@ func (r *gormRepository) ListStockLevels(ctx context.Context, filter DatasetFilt
 
 func (r *gormRepository) ListLowStock(ctx context.Context, filter DatasetFilter) ([]LowStockRow, error) {
 	totals := r.db.Table("stock").
-		Select("stock.material_id, SUM(stock.quantity) AS quantity").
+		Select("stock.material_id, warehouse.project_id, project.name AS project_name, SUM(stock.quantity) AS quantity").
 		Joins("JOIN warehouse ON warehouse.id = stock.warehouse_id").
-		Group("stock.material_id")
-	if filter.ProjectID != nil {
-		totals = totals.Where("warehouse.project_id = ?", *filter.ProjectID)
-	}
+		Joins("LEFT JOIN project ON project.id = warehouse.project_id").
+		Where("project.id IS NULL OR project.status NOT IN ('completed','cancelled')").
+		Group("stock.material_id, warehouse.project_id, project.name")
 	var rows []LowStockRow
-	err := r.db.WithContext(ctx).Table("material").
+	query := r.db.WithContext(ctx).Table("material").
 		Select(lowStockColumns).
 		Joins("JOIN unit_of_measure ON unit_of_measure.id = material.unit_of_measure_id").
 		Joins("LEFT JOIN (?) AS totals ON totals.material_id = material.id", totals).
-		Where("material.minimum_stock > 0 AND COALESCE(totals.quantity, 0) < material.minimum_stock").
-		Order("material.code ASC").
+		Where("material.minimum_stock > 0 AND COALESCE(totals.quantity, 0) < material.minimum_stock")
+	if filter.ProjectID != nil {
+		query = query.Where("totals.project_id = ?", *filter.ProjectID)
+	}
+	err := query.
+		Order("totals.project_name ASC NULLS LAST, totals.project_id ASC, material.code ASC").
 		Limit(maximumRowCount).
 		Scan(&rows).Error
 	return rows, database.Translate(err)

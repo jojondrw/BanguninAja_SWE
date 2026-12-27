@@ -276,18 +276,29 @@ func lowStockSection(low []LowStockRow) export.Section {
 	section := export.Section{
 		Title: "Stok menipis",
 		Columns: []export.Column{
-			{Header: "Kode material", Kind: export.Text}, {Header: "Material", Kind: export.Text}, {Header: "Satuan", Kind: export.Text},
-			{Header: "Stok total", Kind: export.Decimal}, {Header: "Stok minimum", Kind: export.Decimal}, {Header: "Kekurangan", Kind: export.Decimal},
+			{Header: "Proyek", Kind: export.Text}, {Header: "Kode material", Kind: export.Text}, {Header: "Material", Kind: export.Text}, {Header: "Satuan", Kind: export.Text},
+			{Header: "Stok", Kind: export.Decimal}, {Header: "Stok minimum", Kind: export.Decimal}, {Header: "Kekurangan", Kind: export.Decimal},
 		},
 		Rows: make([][]any, 0, len(low)),
 	}
 	for _, material := range low {
 		section.Rows = append(section.Rows, []any{
-			material.MaterialCode, material.MaterialName, material.UnitCode, material.TotalQuantity, material.MinimumStock,
+			lowStockPlace(material), material.MaterialCode, material.MaterialName, material.UnitCode, material.TotalQuantity, material.MinimumStock,
 			material.MinimumStock - material.TotalQuantity,
 		})
 	}
 	return section
+}
+
+func lowStockPlace(material LowStockRow) string {
+	switch {
+	case !material.Stocked:
+		return "Belum ada stok"
+	case material.ProjectName == "":
+		return "Gudang pusat"
+	default:
+		return material.ProjectName
+	}
 }
 
 func buildPayroll(ctx context.Context, repository Repository, filter DatasetFilter, _ time.Time) ([]export.Section, error) {

@@ -94,7 +94,7 @@ func (sampleRepository) ListStockLevels(context.Context, DatasetFilter) ([]Stock
 }
 
 func (sampleRepository) ListLowStock(context.Context, DatasetFilter) ([]LowStockRow, error) {
-	return []LowStockRow{{MaterialCode: "MAT-002", MaterialName: "Besi beton 10 mm", UnitCode: "btg", MinimumStock: 200, TotalQuantity: 45.5}}, nil
+	return []LowStockRow{{MaterialCode: "MAT-002", MaterialName: "Besi beton 10 mm", UnitCode: "btg", MinimumStock: 200, TotalQuantity: 45.5, ProjectName: "Contoh Cibubur Residence", Stocked: true}}, nil
 }
 
 func (sampleRepository) ListPayrolls(context.Context, DatasetFilter) ([]PayrollRow, error) {

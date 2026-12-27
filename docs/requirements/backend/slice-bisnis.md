@@ -272,7 +272,7 @@ Semua di bawah `/api/inventory`.
 | Method | Path | Keterangan |
 |---|---|---|
 | GET, POST | `/materials` | Filter `search`, `category` |
-| GET | `/materials/low-stock` | Material dengan total stok semua gudang di bawah `minimumStock` |
+| GET | `/materials/low-stock` | Stok di bawah `minimumStock`, dihitung per proyek dan gudang pusat. Berisi `projectId`, `projectName`, dan `stocked`. Proyek selesai atau batal tidak dihitung |
 | GET, PUT, DELETE | `/materials/:id` | |
 | GET, POST | `/warehouses` | Filter `search`, `projectId` |
 | GET, PUT, DELETE | `/warehouses/:id` | |
