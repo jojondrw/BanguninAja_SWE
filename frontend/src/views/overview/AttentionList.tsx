@@ -81,7 +81,7 @@ export function AttentionList() {
       to: INVENTORY_PATH,
       label: 'Stok menipis',
       count: countOf(lowStock.data?.totalItems, lowStock.isError),
-      detail: 'Material di bawah stok minimum',
+      detail: 'Per proyek, di bawah stok minimum',
       severity: 'urgent',
     },
     {

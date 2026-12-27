@@ -33,6 +33,7 @@ const INVENTORY_KEY = 'inventory'
 const MATERIALS_KEY = [INVENTORY_KEY, 'materials'] as const
 const LOW_STOCK_KEY = [INVENTORY_KEY, 'low-stock'] as const
 const WAREHOUSES_KEY = [INVENTORY_KEY, 'warehouses'] as const
+const OVERVIEW_KEY = [INVENTORY_KEY, 'overview'] as const
 const STOCKS_KEY = [INVENTORY_KEY, 'stocks'] as const
 const MOVEMENTS_KEY = [INVENTORY_KEY, 'stock-movements'] as const
 const ASSETS_KEY = ['assets'] as const
@@ -186,13 +187,14 @@ export function useRecordStockMovement() {
       void queryClient.invalidateQueries({ queryKey: STOCKS_KEY })
       void queryClient.invalidateQueries({ queryKey: MOVEMENTS_KEY })
       void queryClient.invalidateQueries({ queryKey: LOW_STOCK_KEY })
+      void queryClient.invalidateQueries({ queryKey: OVERVIEW_KEY })
     },
   })
 }
 
 export function useInventoryOverview() {
   return useQuery({
-    queryKey: [INVENTORY_KEY, 'overview'],
+    queryKey: OVERVIEW_KEY,
     queryFn: () => inventoryApi.overview(),
     ...DATA_QUERY,
   })

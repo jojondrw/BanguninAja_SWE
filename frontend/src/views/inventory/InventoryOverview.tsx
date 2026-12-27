@@ -111,7 +111,7 @@ export function InventoryOverview({ drill }: { drill: InventoryDrill }) {
             <Tile
               label="Stok menipis"
               value={inventory.lowStock}
-              note="di bawah stok minimum"
+              note="dihitung per proyek"
               tone="bg-amber-50 text-amber-800 hover:bg-amber-100/70"
               onClick={drill.openStock}
             />

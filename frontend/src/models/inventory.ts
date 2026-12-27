@@ -50,6 +50,34 @@ export interface LowStockMaterial {
   unitOfMeasureCode: string
   minimumStock: number
   totalQuantity: number
+  projectId: string | null
+  projectName: string
+  stocked: boolean
+}
+
+export function lowStockPlace(row: Pick<LowStockMaterial, 'projectName' | 'stocked'>): string {
+  if (!row.stocked) {
+    return 'Belum ada stok'
+  }
+  return row.projectName === '' ? 'Gudang pusat' : row.projectName
+}
+
+export interface LowStockGroup {
+  key: string
+  place: string
+  rows: LowStockMaterial[]
+}
+
+export function groupLowStock(rows: LowStockMaterial[]): LowStockGroup[] {
+  const groups = new Map<string, LowStockGroup>()
+  for (const row of rows) {
+    const place = lowStockPlace(row)
+    const key = row.projectId ?? place
+    const group = groups.get(key) ?? { key, place, rows: [] }
+    group.rows.push(row)
+    groups.set(key, group)
+  }
+  return [...groups.values()]
 }
 
 export interface Warehouse {
@@ -503,6 +531,7 @@ export function toStockMovementRequest(values: MovementFormValues): StockMovemen
 export interface InventoryOverview {
   stockValue: number
   lowStock: number
+  lowStockMaterials: number
   warehouses: { name: string; value: number; items: number }[]
   weeks: { week: string; inValue: number; outValue: number }[]
 }
@@ -514,4 +543,41 @@ export interface AssetOverview {
   serviceOverdue: number
   serviceSoon: number
   serviceWindow: number
+}
+
+export function shortage(row: Pick<LowStockMaterial, 'minimumStock' | 'totalQuantity'>): number {
+  return Math.round((row.minimumStock - row.totalQuantity) * 100) / 100
+}
+
+export interface SendStockPlan {
+  sources: Stock[]
+  targetWarehouseId: string
+  quantity: number
+}
+
+// Hanya gudang tanpa proyek yang boleh jadi asal, supaya menutup kekurangan
+// satu proyek tidak mengambil stok proyek lain.
+export function planSendStock(
+  row: LowStockMaterial,
+  stocks: Stock[],
+  warehouses: Warehouse[],
+  targets: Warehouse[],
+): SendStockPlan | null {
+  const central = new Set(warehouses.filter((item) => item.projectId === null).map((item) => item.id))
+  const sources = stocks
+    .filter((stock) => central.has(stock.warehouseId) && stock.quantity > 0)
+    .sort((left, right) => right.quantity - left.quantity)
+  const target = targets.find((item) => stocks.some((stock) => stock.warehouseId === item.id)) ?? targets[0]
+  if (sources.length === 0 || target === undefined) {
+    return null
+  }
+  return { sources, targetWarehouseId: target.id, quantity: Math.min(shortage(row), sources[0].quantity) }
+}
+
+export function reverseTransfer(movement: MovementFormValues): MovementFormValues {
+  return {
+    ...movement,
+    sourceWarehouseId: movement.targetWarehouseId,
+    targetWarehouseId: movement.sourceWarehouseId,
+  }
 }

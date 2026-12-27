@@ -17,14 +17,16 @@ import { InventoryOverview } from './inventory/InventoryOverview'
 import { EquipmentCard } from './inventory/EquipmentCard'
 import { MaterialsCard } from './inventory/MaterialsCard'
 import { MovementsCard } from './inventory/MovementsCard'
-import { LowStockCard, StockCard } from './inventory/StockCards'
+import { LowStockCard } from './inventory/LowStockCard'
+import { StockCard } from './inventory/StockCards'
 import { WarehousesCard } from './inventory/WarehousesCard'
 
-type InventoryTab = 'overview' | 'stock' | 'catalog' | 'assets'
+type InventoryTab = 'overview' | 'stock' | 'movements' | 'catalog' | 'assets'
 
 const TABS: { value: InventoryTab; label: string }[] = [
   { value: 'overview', label: 'Ringkasan' },
-  { value: 'stock', label: 'Stok dan mutasi' },
+  { value: 'stock', label: 'Stok' },
+  { value: 'movements', label: 'Mutasi' },
   { value: 'catalog', label: 'Material dan gudang' },
   { value: 'assets', label: 'Aset dan alat' },
 ]
@@ -76,13 +78,12 @@ export function InventoryPage() {
 
       {tab === 'stock' ? (
         <div className="grid gap-8">
-          <div className="grid min-w-0 gap-8 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-            <StockCard />
-            <LowStockCard />
-          </div>
-          <MovementsCard today={today} />
+          <LowStockCard today={today} />
+          <StockCard />
         </div>
       ) : null}
+
+      {tab === 'movements' ? <MovementsCard today={today} /> : null}
 
       {tab === 'catalog' ? (
         <div className="grid gap-8">
