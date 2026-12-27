@@ -8,6 +8,7 @@ import {
 } from '../../models/suitability'
 import { Chip } from '../components/ListTools'
 import { Ring } from '../components/Ring'
+import { EvaluatedAt } from './EvaluatedAt'
 
 const VERDICT_TONE: Record<Verdict, string> = {
   meets_minimum: 'bg-emerald-100 text-emerald-800',
@@ -22,7 +23,7 @@ export function VerdictChip({ verdict }: { verdict: Verdict }) {
 
 // Skor, kesimpulan, dan alasannya di satu tempat supaya angkanya tidak
 // diulang di bagian lain. children diisi tombol unduh laporan.
-export function SuitabilitySummary({ children, ...props }: SuitabilityInput & { children?: ReactNode }) {
+export function SuitabilitySummary({ children, evaluatedAt, ...props }: SuitabilityInput & { evaluatedAt?: string; children?: ReactNode }) {
   const { verdict, reason } = assessSuitability(props)
 
   return (
@@ -31,6 +32,7 @@ export function SuitabilitySummary({ children, ...props }: SuitabilityInput & { 
       <div className="min-w-0 flex-1 basis-60">
         <VerdictChip verdict={verdict} />
         <p className="mt-2 text-sm text-slate-600">{reason}</p>
+        {evaluatedAt ? <EvaluatedAt at={evaluatedAt} isSimulated={props.isSimulated} /> : null}
       </div>
       {children}
     </section>

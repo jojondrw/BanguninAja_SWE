@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 
 import { PHYSICAL_DIMENSION_CODE, type ComparisonTable, type SavedLocationDetail } from '../../models/location'
 import { MINIMUM_SCORE, assessSuitability } from '../../models/suitability'
-import { number, rupiah, shortDate } from '../../shared/format'
+import { daysAgo, number, rupiah, shortDate } from '../../shared/format'
 import { RiskChips, ScoreCell, ValueWithMark } from './parts'
 import { ReportRowButton } from './ReportDownload'
 import { VerdictChip } from './SuitabilityCard'
@@ -139,6 +139,11 @@ export function ComparisonGrid({ locations, table, names, onRemove, downloadingI
             )}
           />
           <Row
+            label="Dievaluasi"
+            items={locations}
+            render={(location) => `${shortDate(location.savedAt)}, ${daysAgo(location.savedAt)}`}
+          />
+          <Row
             label="Penanda risiko"
             hint="Tinggi atau sedang"
             items={table.risks}
@@ -227,7 +232,6 @@ export function ComparisonGrid({ locations, table, names, onRemove, downloadingI
               render={(location) => (location.note.trim() ? location.note : emptyText('Tidak ada'))}
             />
           ) : null}
-          <Row label="Dievaluasi" items={locations} render={(location) => shortDate(location.savedAt)} />
           <Row
             label="Laporan lokasi"
             hint="PDF analisis satu lokasi"

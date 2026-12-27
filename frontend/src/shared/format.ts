@@ -40,6 +40,13 @@ export function shortDate(iso: string | null): string {
   })
 }
 
+export function daysAgo(iso: string, now = new Date()): string {
+  const at = new Date(iso)
+  const day = (date: Date) => Date.UTC(date.getFullYear(), date.getMonth(), date.getDate())
+  const days = Math.round((day(now) - day(at)) / 86_400_000)
+  return days <= 0 ? 'hari ini' : `${NUMBER.format(days)} hari lalu`
+}
+
 export function shortDateTime(iso: string): string {
   return new Date(iso).toLocaleString('id-ID', {
     day: 'numeric',

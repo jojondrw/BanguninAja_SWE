@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react'
 import { useDimensions, useProfileWeights, useProjectNames, useSavedLocationDetails } from '../../controllers/useLocations'
 import { PHYSICAL_DIMENSION_CODE } from '../../models/location'
 import { dimensionBreakdown } from '../../models/suitability'
-import { rupiah, shortDate } from '../../shared/format'
+import { rupiah } from '../../shared/format'
 import { Card, LoadFailed, Loading } from '../components/Data'
 import { Button } from '../components/Form'
 import { Money } from '../components/Money'
@@ -44,7 +44,6 @@ export function SavedLocationPanel({ id, onClose }: { id: string; onClose: () =>
     <div ref={panelRef} className="scroll-mt-6 space-y-6">
       <Card
         title={site ? site.name : 'Rincian lokasi'}
-        description={site ? `Dievaluasi ${shortDate(site.savedAt)}` : undefined}
         action={
           <Button variant="subtle" onClick={onClose}>
             Tutup rincian
@@ -65,6 +64,7 @@ export function SavedLocationPanel({ id, onClose }: { id: string; onClose: () =>
                 score={site.score}
                 physicalScore={breakdown.find((row) => row.code === PHYSICAL_DIMENSION_CODE)?.value}
                 isSimulated={site.scoreSimulated}
+                evaluatedAt={site.savedAt}
                 riskCodes={(site.riskFlags ?? []).map((flag) => flag.code)}
               >
                 <SiteReportPanel savedLocationId={site.id} />
