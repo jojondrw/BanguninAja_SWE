@@ -6,7 +6,8 @@ import { usePayBilling } from '../controllers/useBilling'
 import { AccessScopeContext } from '../controllers/useAccess'
 import type { BillingPayment, Payable } from '../models/billing'
 import { PAYMENT_PROOF_MAX_BYTES, paymentProofProblem } from '../models/paymentProof'
-import { PaymentForm, PaymentHistory } from '../views/billing/BillingPayments'
+import { SidePanel } from '../views/components/SidePanel'
+import { PaymentHistory, PaymentSection } from '../views/billing/BillingPayments'
 import { renderWithProviders } from './render'
 
 const TIME = '2026-12-28T00:00:00Z'
@@ -46,14 +47,15 @@ function stubServer({ payment = PAYMENT, proofStatus = 200 } = {}) {
 }
 
 function Form() {
-  return <PaymentForm record={PAYABLE} noun="utang" today="2026-12-28" linkedTo={null} pay={usePayBilling('payables')} />
+  return <PaymentSection record={PAYABLE} today="2026-12-28" linkedTo={null} pay={usePayBilling('payables')} />
 }
 
 async function payWithProof() {
+  await userEvent.click(screen.getByRole('button', { name: 'Catat pembayaran' }))
   await userEvent.upload(screen.getByLabelText('Bukti bayar'), NOTE)
   expect(screen.getByText('nota.pdf')).toBeInTheDocument()
-  await userEvent.click(screen.getByRole('button', { name: 'Catat pembayaran' }))
-  await userEvent.click(screen.getByRole('button', { name: 'Ya, catat pembayaran' }))
+  await userEvent.click(screen.getByRole('button', { name: 'Simpan' }))
+  await userEvent.click(screen.getByRole('button', { name: 'Ya, catat' }))
 }
 
 beforeEach(() => {
@@ -76,7 +78,7 @@ describe('bukti bayar', () => {
     renderWithProviders(<Form />)
     await payWithProof()
 
-    expect(await screen.findByText(/tercatat\. Sekarang utang ini lunas/)).toBeInTheDocument()
+    expect(await screen.findByText('Pembayaran tercatat.')).toBeInTheDocument()
     const upload = calls.find((call) => call.method === 'PUT')
     expect(upload?.url).toContain('/billing/payments/b-2/proof')
     expect(((upload!.body as FormData).get('file') as File).name).toBe('nota.pdf')
@@ -87,8 +89,8 @@ describe('bukti bayar', () => {
     renderWithProviders(<Form />)
     await payWithProof()
 
-    expect(await screen.findByText(/jangan catat ulang pembayarannya/)).toBeInTheDocument()
-    expect(screen.getByText(/tercatat\. Sekarang/)).toBeInTheDocument()
+    expect(await screen.findByText(/jangan catat ulang/)).toBeInTheDocument()
+    expect(screen.getByText('Pembayaran tercatat.')).toBeInTheDocument()
     expect(calls.filter((call) => call.method === 'POST')).toHaveLength(1)
   })
 
@@ -96,7 +98,7 @@ describe('bukti bayar', () => {
     const calls = stubServer()
     renderWithProviders(<PaymentHistory kind="payables" record={PAYABLE} />)
 
-    await userEvent.upload(await screen.findByLabelText('Unggah bukti bayar'), NOTE)
+    await userEvent.upload(await screen.findByLabelText('Unggah bukti'), NOTE)
     await waitFor(() => expect(calls.some((call) => call.method === 'PUT' && call.url.includes('/payments/b-1/proof'))).toBe(true))
   })
 
@@ -117,7 +119,44 @@ describe('bukti bayar', () => {
       </AccessScopeContext.Provider>,
     )
 
-    expect(await screen.findByText('Belum ada bukti')).toBeInTheDocument()
-    expect(screen.queryByLabelText('Unggah bukti bayar')).not.toBeInTheDocument()
+    expect(await screen.findByText('Tanpa bukti')).toBeInTheDocument()
+    expect(screen.queryByLabelText('Unggah bukti')).not.toBeInTheDocument()
+  })
+
+  it('Escape menutup bukti dulu, panel rincian tetap terbuka', async () => {
+    stubServer({ payment: { ...PAYMENT, proof: { fileName: 'nota.pdf', contentType: 'application/pdf', uploadedAt: TIME } } })
+    const onClose = vi.fn()
+    renderWithProviders(
+      <SidePanel label="Rincian utang" onClose={onClose}>
+        <PaymentHistory kind="payables" record={PAYABLE} />
+      </SidePanel>,
+    )
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Lihat bukti' }))
+    await screen.findByRole('dialog', { name: 'nota.pdf' })
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'nota.pdf' })).not.toBeInTheDocument())
+    expect(onClose).not.toHaveBeenCalled()
+    await userEvent.keyboard('{Escape}')
+    expect(onClose).toHaveBeenCalledOnce()
+  })
+
+  it('tagihan yang sudah lunas tidak menampilkan formulir', () => {
+    stubServer()
+    function Settled() {
+      const record = { ...PAYABLE, paidAmount: 1000, outstanding: 0, status: 'paid' as const }
+      return <PaymentSection record={record} today="2026-12-28" linkedTo={null} pay={usePayBilling('payables')} />
+    }
+    renderWithProviders(<Settled />)
+    expect(screen.queryByRole('button', { name: 'Catat pembayaran' })).not.toBeInTheDocument()
+  })
+
+  it('bukti yang salah bisa diganti dari detail pembayaran', async () => {
+    const calls = stubServer({ payment: { ...PAYMENT, proof: { fileName: 'salah.pdf', contentType: 'application/pdf', uploadedAt: TIME } } })
+    renderWithProviders(<PaymentHistory kind="payables" record={PAYABLE} />)
+
+    await userEvent.click(await screen.findByRole('button', { name: /Detail pembayaran/ }))
+    await userEvent.upload(await screen.findByLabelText('Ganti bukti'), NOTE)
+    await waitFor(() => expect(calls.some((call) => call.method === 'PUT')).toBe(true))
   })
 })

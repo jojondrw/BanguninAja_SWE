@@ -1,3 +1,5 @@
+import { Collapsible } from '@base-ui/react/collapsible'
+import { ChevronDown } from 'lucide-react'
 import { type ReactNode, useState } from 'react'
 
 import { useScopedCan } from '../../controllers/useAccess'
@@ -5,12 +7,13 @@ import { useBillingRecord, useDeleteBilling, usePayBilling } from '../../control
 import {
   BILLING_KIND_NOUN,
   dueNote,
+  paidPercent,
   type BillingKind,
   type BillingRecord,
   type BillingRecordOf,
 } from '../../models/billing'
 import { errorMessage } from '../../shared/errorMessage'
-import { number, rupiah, shortDate } from '../../shared/format'
+import { rupiah, shortDate } from '../../shared/format'
 import { Card, LoadFailed, Loading } from '../components/Data'
 import { BUTTON_BASE, Button, ErrorNote, SuccessNote } from '../components/Form'
 import { FormPanel } from '../components/RecordControls'
@@ -19,11 +22,13 @@ import type { OnchainBillingKind } from '../../models/onchain'
 import { StatusChip } from './BillingCells'
 import { OnchainSection } from './OnchainPanel'
 import { QrisSection } from './QrisPanel'
-import { PaymentForm, PaymentHistory } from './BillingPayments'
+import { PaymentHistory, PaymentSection } from './BillingPayments'
 
+// Hanya kolom isMain yang langsung tampil, sisanya di balik "Detail lain".
 export interface DetailField {
   label: string
   value: ReactNode
+  isMain?: boolean
 }
 
 interface EditControls {
@@ -54,7 +59,7 @@ function DeleteAction({ kind, record, label, onDeleted }: {
   const noun = BILLING_KIND_NOUN[kind]
 
   if (record.paidAmount > 0) {
-    return <p className="text-xs text-slate-500">Sudah ada pembayaran, jadi {noun} ini tidak bisa dihapus.</p>
+    return <p className="text-xs text-slate-500">Tidak bisa dihapus karena sudah ada pembayaran.</p>
   }
 
   if (!isConfirming) {
@@ -95,7 +100,7 @@ function DeleteAction({ kind, record, label, onDeleted }: {
 
 function DetailList({ fields }: { fields: DetailField[] }) {
   return (
-    <dl className="grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+    <dl className="grid gap-x-6 gap-y-4 sm:grid-cols-3">
       {fields.map((field) => (
         <div key={field.label} className="min-w-0">
           <dt className="text-xs font-medium text-slate-500">{field.label}</dt>
@@ -103,6 +108,29 @@ function DetailList({ fields }: { fields: DetailField[] }) {
         </div>
       ))}
     </dl>
+  )
+}
+
+function Balance({ record }: { record: BillingRecord }) {
+  const isSettled = record.outstanding === 0
+  const percent = paidPercent(record)
+  return (
+    <div>
+      <p className="text-[13px] text-slate-500">{isSettled ? 'Sudah dibayar' : 'Sisa'}</p>
+      <p className="mt-0.5 text-2xl font-semibold tracking-[-0.02em] text-slate-900 tabular-nums">
+        <Money>{rupiah(isSettled ? record.amount : record.outstanding)}</Money>
+      </p>
+      {isSettled ? null : (
+        <>
+          <div aria-hidden="true" className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-100">
+            <div className="h-full rounded-full bg-navy-700" style={{ width: `${percent}%` }} />
+          </div>
+          <p className="mt-1.5 text-[13px] text-slate-500">
+            {percent}% terbayar dari <Money>{rupiah(record.amount)}</Money>
+          </p>
+        </>
+      )}
+    </div>
   )
 }
 
@@ -148,64 +176,42 @@ export function BillingDetail<K extends BillingKind>({ kind, id, today, heading,
   const title = heading(data)
   const note = dueNote(data, today)
 
-  return (
-    <Card title={`Rincian ${title}`} description={`Dibuat ${shortDate(data.createdAt)}, terakhir diubah ${shortDate(data.updatedAt)}`}>
-      <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
-        <span className="flex flex-wrap items-center gap-3">
-          <StatusChip status={data.status} />
-          {note ? (
-            <span className={`text-sm ${data.status === 'overdue' ? 'font-medium text-red-700' : 'text-amber-700'}`}>
-              {note}
-            </span>
-          ) : null}
-        </span>
-        {canWrite ? (
-          <span className="flex flex-wrap items-start justify-end gap-2">
-            <Button
-              variant="subtle"
-              onClick={() => {
-                setIsEditing((open) => !open)
-                setNotice(null)
-              }}
-            >
-              {isEditing ? 'Tutup formulir ubah' : 'Ubah data'}
-            </Button>
-            <DeleteAction kind={kind} record={data} label={title} onDeleted={onDeleted} />
-          </span>
-        ) : null}
-      </div>
+  const allFields = fields(data)
 
+  return (
+    <Card title={title.charAt(0).toUpperCase() + title.slice(1)} action={<span className="mr-1.5"><StatusChip status={data.status} /></span>}>
       {notice ? (
         <div className="mb-4">
           <SuccessNote message={notice} />
         </div>
       ) : null}
 
-      {isEditing && canWrite ? (
-        <FormPanel>
-          {renderEdit(data, {
-            onSaved: () => {
-              setIsEditing(false)
-              setNotice(`Perubahan ${title} disimpan.`)
-            },
-            onCancel: () => setIsEditing(false),
-          })}
-        </FormPanel>
-      ) : null}
+      <Balance record={data} />
 
-      <DetailList
-        fields={[
-          ...fields(data),
-          { label: 'Jatuh tempo', value: shortDate(data.dueDate) },
-          { label: 'Nilai', value: rupiah(data.amount) },
-          { label: 'Sudah dibayar', value: rupiah(data.paidAmount) },
-          { label: 'Sisa', value: <span className="font-medium"><Money>{rupiah(data.outstanding)}</Money></span> },
-          {
-            label: 'Keterlambatan',
-            value: data.daysOverdue > 0 ? `${number(data.daysOverdue)} hari lewat jatuh tempo` : 'Tidak terlambat',
-          },
-        ]}
-      />
+      <div className="mt-5">
+        <DetailList
+          fields={[
+            ...allFields.filter((field) => field.isMain),
+            {
+              label: 'Jatuh tempo',
+              value: (
+                <>
+                  {shortDate(data.dueDate)}
+                  {note ? (
+                    <span className={`block text-[13px] ${data.status === 'overdue' ? 'font-medium text-red-700' : 'text-amber-700'}`}>
+                      {note}
+                    </span>
+                  ) : null}
+                </>
+              ),
+            },
+          ]}
+        />
+      </div>
+
+      {canWrite ? (
+        <PaymentSection record={data} today={today} linkedTo={linkedTo?.(data) ?? null} pay={pay} />
+      ) : null}
 
       <PaymentHistory kind={kind} record={data} />
 
@@ -213,18 +219,52 @@ export function BillingDetail<K extends BillingKind>({ kind, id, today, heading,
 
       {isOnchainKind(kind) && isCustomerSide(data) ? <OnchainSection kind={kind} record={data} /> : null}
 
-      {canWrite ? (
-        <section className="mt-6 border-t border-slate-100 pt-5">
-          <PaymentForm
-            key={data.outstanding}
-            record={data}
-            noun={noun}
-            today={today}
-            linkedTo={linkedTo?.(data) ?? null}
-            pay={pay}
+      <Collapsible.Root className="mt-6 border-t border-slate-100 pt-2">
+        <Collapsible.Trigger className="group flex h-11 w-full items-center justify-between rounded-lg text-sm font-medium text-slate-700 hover:text-slate-900">
+          Detail lain
+          <ChevronDown
+            aria-hidden="true"
+            className="size-4 text-slate-400 transition-transform group-data-[panel-open]:rotate-180"
+            strokeWidth={1.8}
           />
-        </section>
-      ) : null}
+        </Collapsible.Trigger>
+        <Collapsible.Panel className="pt-2">
+          <DetailList
+            fields={[
+              ...allFields.filter((field) => !field.isMain),
+              { label: 'Dibuat', value: shortDate(data.createdAt) },
+              { label: 'Terakhir diubah', value: shortDate(data.updatedAt) },
+            ]}
+          />
+          {canWrite ? (
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <Button
+                variant="subtle"
+                onClick={() => {
+                  setIsEditing((open) => !open)
+                  setNotice(null)
+                }}
+              >
+                {isEditing ? 'Tutup formulir' : 'Ubah data'}
+              </Button>
+              <DeleteAction kind={kind} record={data} label={title} onDeleted={onDeleted} />
+            </div>
+          ) : null}
+          {isEditing && canWrite ? (
+            <div className="mt-4">
+              <FormPanel>
+                {renderEdit(data, {
+                  onSaved: () => {
+                    setIsEditing(false)
+                    setNotice(`Perubahan ${title} disimpan.`)
+                  },
+                  onCancel: () => setIsEditing(false),
+                })}
+              </FormPanel>
+            </div>
+          ) : null}
+        </Collapsible.Panel>
+      </Collapsible.Root>
     </Card>
   )
 }

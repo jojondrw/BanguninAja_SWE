@@ -216,14 +216,14 @@ export function InvoicesSection({ today, onRecordReceivable }: {
             today={today}
             heading={(invoice) => `faktur ${invoice.number}`}
             fields={(invoice) => [
-              { label: 'Nomor faktur', value: invoice.number },
               {
                 label: 'Ditagihkan kepada',
                 value: `${invoice.partyName ?? '-'} (${PARTY_TYPE_LABEL[invoice.partyType].toLowerCase()})`,
+                isMain: true,
               },
-              { label: 'Proyek', value: invoice.projectName ?? NO_PROJECT },
+              { label: 'Proyek', value: invoice.projectName ?? NO_PROJECT, isMain: true },
               { label: 'Catatan', value: invoice.note || '-' },
-              { label: 'Piutang', value: <ReceivableStatus invoice={invoice} onRecord={onRecordReceivable} /> },
+              { label: 'Piutang', value: <ReceivableStatus invoice={invoice} onRecord={onRecordReceivable} />, isMain: true },
             ]}
             linkedTo={(invoice) => (invoice.receivableReference ? `piutang ${invoice.receivableReference}` : null)}
             renderEdit={(invoice, controls) => (

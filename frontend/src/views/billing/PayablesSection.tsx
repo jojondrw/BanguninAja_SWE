@@ -172,9 +172,8 @@ export function PayablesSection({ today, initialStatus = '' }: { today: string; 
             today={today}
             heading={(payable) => `utang ${payable.reference}`}
             fields={(payable) => [
-              { label: 'Referensi', value: payable.reference },
-              { label: 'Vendor', value: payable.vendorName },
-              { label: 'Proyek', value: payable.projectName ?? 'Tanpa proyek' },
+              { label: 'Vendor', value: payable.vendorName, isMain: true },
+              { label: 'Proyek', value: payable.projectName ?? 'Tanpa proyek', isMain: true },
               { label: 'Pesanan pembelian', value: payable.purchaseOrderNumber ?? 'Tidak ditautkan' },
             ]}
             renderEdit={(payable, controls) => (

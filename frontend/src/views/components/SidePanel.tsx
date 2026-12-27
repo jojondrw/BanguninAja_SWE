@@ -22,7 +22,9 @@ export function SidePanel({ label, onClose, children }: { label: string; onClose
     panel.current?.focus()
 
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && !event.defaultPrevented) {
+      // Dialog di atas panel (misalnya bukti bayar) ditutup lebih dulu.
+      const hasDialogOnTop = document.querySelector('[role="dialog"][data-open]') !== null
+      if (event.key === 'Escape' && !event.defaultPrevented && !hasDialogOnTop) {
         closeRef.current()
       }
     }

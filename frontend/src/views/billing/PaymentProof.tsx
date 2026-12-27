@@ -11,7 +11,7 @@ import { ErrorNote, LABEL_CLASS } from '../components/Form'
 
 const ACCEPT = PAYMENT_PROOF_TYPES.join(',')
 const LINK =
-  'inline-flex items-center gap-1 rounded text-xs font-medium text-navy-700 underline-offset-2 hover:underline pointer-coarse:min-h-11'
+  'inline-flex items-center gap-1 rounded text-[13px] font-medium text-navy-700 underline-offset-2 hover:underline pointer-coarse:min-h-11'
 
 function takeFile(event: ChangeEvent<HTMLInputElement>): File | null {
   const file = event.target.files?.[0] ?? null
@@ -38,7 +38,7 @@ export function ProofField({ file, disabled, onChange }: {
 
   return (
     <div className="min-w-0">
-      <p className={LABEL_CLASS}>Bukti bayar (opsional)</p>
+      <p className={LABEL_CLASS}>Bukti (opsional)</p>
       <div className="mt-1.5 flex items-center gap-1">
         <label
           className={`flex h-9 min-w-0 flex-1 items-center gap-2 rounded-lg border border-slate-200 px-3 text-sm shadow-control
@@ -47,7 +47,7 @@ export function ProofField({ file, disabled, onChange }: {
                       }`}
         >
           <Paperclip aria-hidden="true" className="size-4 shrink-0 text-slate-400" strokeWidth={1.8} />
-          <span className={`truncate ${file ? 'text-slate-900' : 'text-slate-500'}`}>{file?.name ?? 'Pilih nota atau kuitansi'}</span>
+          <span className={`truncate ${file ? 'text-slate-900' : 'text-slate-500'}`}>{file?.name ?? 'Foto atau PDF'}</span>
           <input type="file" aria-label="Bukti bayar" accept={ACCEPT} disabled={disabled} onChange={choose} className="sr-only" />
         </label>
         {file && !disabled ? (
@@ -63,18 +63,35 @@ export function ProofField({ file, disabled, onChange }: {
       </div>
       {problem ? (
         <p role="alert" className="mt-1.5 text-xs text-red-600">{problem}</p>
-      ) : (
-        <p className="mt-1.5 text-xs text-slate-500">Foto atau PDF, maksimal 5 MB</p>
-      )}
+      ) : null}
     </div>
   )
 }
 
-export function ProofActions({ paymentId, proof, canWrite }: {
+export function ProofAction({ paymentId, proof, canWrite }: {
   paymentId: string
   proof: PaymentProof | null
   canWrite: boolean
 }) {
+  if (proof) {
+    return <ProofViewer paymentId={paymentId} proof={proof} />
+  }
+  return canWrite ? (
+    <ProofUpload paymentId={paymentId} label="Unggah bukti" />
+  ) : (
+    <span className="text-[13px] text-slate-500">Tanpa bukti</span>
+  )
+}
+
+export function ReplaceProof({ paymentId }: { paymentId: string }) {
+  return (
+    <div className="mt-2">
+      <ProofUpload paymentId={paymentId} label="Ganti bukti" />
+    </div>
+  )
+}
+
+function ProofUpload({ paymentId, label }: { paymentId: string; label: string }) {
   const upload = useUploadPaymentProof()
   const [problem, setProblem] = useState<string | null>(null)
 
@@ -91,27 +108,20 @@ export function ProofActions({ paymentId, proof, canWrite }: {
   }
 
   const failure = problem ?? (upload.isError ? errorMessage(upload.error) : null)
-  const uploadLabel = proof ? 'Ganti' : 'Unggah bukti'
 
   return (
-    <div className="mt-1">
-      <div className="flex flex-wrap items-center gap-x-3">
-        {proof ? <ProofViewer paymentId={paymentId} proof={proof} /> : null}
-        {!proof && !canWrite ? <span className="text-xs text-slate-500">Belum ada bukti</span> : null}
-        {canWrite ? (
-          <label className={`${LINK} cursor-pointer focus-within:ring-2 focus-within:ring-navy-500/40`}>
-            {upload.isPending ? 'Mengunggah' : uploadLabel}
-            <input
-              type="file"
-              aria-label={proof ? `Ganti bukti ${proof.fileName}` : 'Unggah bukti bayar'}
-              accept={ACCEPT}
-              disabled={upload.isPending}
-              onChange={choose}
-              className="sr-only"
-            />
-          </label>
-        ) : null}
-      </div>
+    <div className="max-w-44">
+      <label className={`${LINK} cursor-pointer focus-within:ring-2 focus-within:ring-navy-500/40`}>
+        {upload.isPending ? 'Mengunggah' : label}
+        <input
+          type="file"
+          aria-label={label}
+          accept={ACCEPT}
+          disabled={upload.isPending}
+          onChange={choose}
+          className="sr-only"
+        />
+      </label>
       {failure ? <p role="alert" className="mt-1 text-xs text-red-600">{failure}</p> : null}
     </div>
   )
