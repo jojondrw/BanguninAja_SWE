@@ -20,7 +20,7 @@ Klik **Analisis Lokasi** di menu kiri. Di bagian atas ada dua tab:
 Ada dua cara, pilih salah satu:
 
 1. **Klik peta** di lokasi yang dimaksud.
-2. **Isi koordinat**: kolom **Lintang (latitude)** dan **Bujur (longitude)** di bawah peta.
+2. **Isi koordinat**: kolom **Lintang** dan **Bujur** di formulir.
    Cara ini paling pasti kalau Anda sudah punya koordinatnya.
 
 Lapisan di pojok kiri atas peta (misalnya **Bahaya banjir**) hanya membantu melihat sekitar
@@ -32,13 +32,16 @@ titik. Lapisan itu tidak memengaruhi skor.
 - **Profil bangunan**: pilih satu dari Perumahan, Rumah sakit, Pusat belanja, atau Tempat
   hiburan. Profil menentukan bobot skor, jadi lokasi yang sama bisa berskor berbeda di tiap profil.
 
+Klik **Cara skor dihitung** di kanan atas untuk melihat bobot tiap dimensi dan arti skor tinggi.
+
 ## 5. Klik Evaluasi lokasi
 
 Tunggu sekitar dua detik. Hasilnya berisi:
 
-- **Skor keseluruhan** 0 sampai 100.
-- **Lima kartu dimensi** (Fisik dan Lingkungan, Infrastruktur dan Akses, Demografi dan Sosial,
-  Pasar dan Kompetisi, Finansial Proyek), masing-masing dengan alasan tertulis.
+- **Skor keseluruhan** 0 sampai 100 beserta kategorinya.
+- **Kesimpulan**: apakah lokasi mencapai skor minimum 50, atau perlu kajian risiko fisik.
+- **Skor per dimensi** (Fisik dan Lingkungan, Infrastruktur dan Akses, Demografi dan Sosial,
+  Pasar dan Kompetisi, Finansial Proyek), klik barisnya untuk membaca alasannya.
 - **Penanda risiko** bila ada, misalnya rawan banjir. Penanda ini tampil terpisah dan tidak
   mengurangi skor.
 

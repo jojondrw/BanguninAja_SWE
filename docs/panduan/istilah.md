@@ -11,6 +11,8 @@ Arti istilah yang muncul di aplikasi dan dokumen BanguninAja, disusun dari yang 
 | Profil bangunan | Jenis bangunan yang dinilai: Perumahan, Rumah sakit, Pusat belanja, atau Tempat hiburan. Tiap profil punya bobot dimensi sendiri. |
 | Bobot | Seberapa besar satu dimensi memengaruhi skor akhir. Bobot dipelajari dari 1.489 titik sampel di seluruh Indonesia, dengan batas minimal 10% per dimensi. |
 | Persentil | Posisi sebuah nilai dibanding titik lain. Persentil 90 berarti lebih baik dari 90% titik sampel. Dipakai untuk mengubah data mentah menjadi skor 0 sampai 100. |
+| Skor minimum | Batas 50 yang diambil dari median 1.489 titik sampel. Di bawah 35 rendah, 35 sampai 49 di bawah minimum, 50 sampai 64 cukup, 65 ke atas tinggi. Dasarnya di [skor-minimum.md](../pengujian/skor-minimum.md). |
+| Perlu kajian risiko fisik | Kesimpulan untuk lokasi yang skornya sudah 50 ke atas, tetapi skor Fisik dan Lingkungannya di bawah 34. |
 | Penanda risiko | Peringatan bahaya (misalnya banjir atau gempa bumi) yang tampil terpisah dari skor. Skor tinggi tetap bisa disertai penanda risiko. |
 | Simulasi | Penanda bahwa angka berasal dari data cadangan, bukan model atau data resmi. Muncul bila layanan skor mati atau data resmi tidak tersedia. |
 | R² | Ukuran seberapa baik model cocok dengan data, dari 0 sampai 1. R² 0,72 berarti model menjelaskan sekitar 72% perbedaan antar lokasi. |
