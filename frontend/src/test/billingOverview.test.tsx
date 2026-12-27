@@ -34,7 +34,8 @@ describe('ringkasan tagihan', () => {
     renderWithProviders(<BillingOverview drill={drill} />)
 
     expect(await screen.findByText('PT Hotelindo Makassar')).toBeInTheDocument()
-    expect(screen.getByText('40% dari sisa')).toBeInTheDocument()
+    expect(screen.getByText('Rp 1 M', { selector: '.text-2xl *' })).toBeInTheDocument()
+    expect(screen.queryByText('Terlambat 31 sampai 60 hari')).not.toBeInTheDocument()
     fireEvent.click(screen.getAllByRole('button', { name: /Terlambat/ })[0])
     expect(drill.openReceivables).toHaveBeenCalledWith('overdue')
   })

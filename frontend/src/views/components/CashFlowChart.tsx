@@ -101,7 +101,7 @@ export function CashFlowChart({ periods }: { periods: CashFlowBar[] }) {
                 y={toY(tick)}
                 textAnchor="end"
                 dominantBaseline="middle"
-                className="fill-slate-400 font-uang text-[11px] tabular-nums"
+                className="fill-slate-400 text-[11px] tabular-nums"
               >
                 {tick === 0 ? '0' : rupiahShort(tick)}
               </text>
@@ -224,7 +224,7 @@ function TooltipRow({ label, value, tone = 'text-slate-900' }: { label: string; 
   return (
     <p className="mt-1 flex justify-between gap-3">
       <span className="text-slate-500">{label}</span>
-      <span className={`font-uang font-medium tabular-nums ${tone}`}>{value}</span>
+      <span className={`font-medium tabular-nums ${tone}`}>{value}</span>
     </p>
   )
 }
