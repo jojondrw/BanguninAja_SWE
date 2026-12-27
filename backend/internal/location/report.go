@@ -132,6 +132,9 @@ func scoreSection(report siteReport) export.Section {
 		Fields: []export.Field{
 			{Label: "Sumber skor", Value: scoreSourceText(report.Location.ScoreSimulated)},
 			{Label: "Skor keseluruhan", Value: scoreText(report.Location.Score)},
+			{Label: "Kategori skor", Value: scoreBand(report.Location.Score)},
+			{Label: "Kesimpulan", Value: suitabilityVerdict(report.Location, physicalScoreOf(report.Dimensions, values))},
+			{Label: "Batas minimum", Value: minimumScoreText()},
 			{Label: "Penanda risiko", Value: riskSummaryText(decodeRiskFlags(report.Location.RiskFlags))},
 		},
 		Columns: []export.Column{
@@ -211,6 +214,7 @@ func readingGuideSection(source string) export.Section {
 			fmt.Sprintf("Setiap skor dimensi juga berskala 0–100 dan dihitung dengan membandingkan lokasi terhadap %s "+
 				"titik sampel di seluruh Indonesia. Makin tinggi skornya, makin baik posisi lokasi dibanding titik sampel lain.",
 				export.DisplayText(export.Integer, samplePointCount)),
+			suitabilityGuideText(),
 			"Penanda risiko dinilai terpisah dan tidak mengubah skor. Lokasi dengan skor tinggi tetap perlu diperiksa " +
 				"penanda risikonya sebelum diputuskan.",
 			source,
@@ -255,6 +259,8 @@ func comparisonTableSection(report comparisonReport, labels []string) export.Sec
 	scores := scoresOf(report.Scores)
 	rows := [][]any{aspectRow("Skor keseluruhan (0–100)", report.Locations, func(location SavedLocation) any {
 		return int64(location.Score)
+	}), aspectRow("Kesimpulan", report.Locations, func(location SavedLocation) any {
+		return suitabilityVerdict(location, physicalScoreOf(report.Dimensions, scores[location.ID]))
 	})}
 	for _, dimension := range report.Dimensions {
 		rows = append(rows, aspectRow(dimension.Name, report.Locations, func(location SavedLocation) any {
