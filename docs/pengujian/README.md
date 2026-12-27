@@ -4,8 +4,9 @@ Dokumen ini menjelaskan apa yang diuji, di level mana, dengan alat apa, dan
 kapan sebuah perubahan dianggap siap digabung. Hasil terakhirnya ada di
 [laporan hasil](laporan-hasil.md), skenario penerimaan pengguna di
 [acceptance test](acceptance.md), uji pengguna di
-[uji pengguna](uji-pengguna.md), dan validasi bobot skor di
-[validasi bobot](validasi-bobot.md).
+[uji pengguna](uji-pengguna.md), validasi bobot skor di
+[validasi bobot](validasi-bobot.md), dan dasar skor minimum di
+[skor minimum](skor-minimum.md).
 
 ## Tujuan
 

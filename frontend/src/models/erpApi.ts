@@ -132,7 +132,14 @@ export interface BuildingProfile {
   updatedAt: string
 }
 
+export interface ProfileWeight {
+  dimensionId: string
+  percent: number
+}
+
 export const scoringApi = {
+  profileWeights: (profileId: string) =>
+    request<ProfileWeight[]>(`/scoring/building-profiles/${profileId}/weights`),
   buildingProfiles: () =>
     request<BuildingProfile[]>('/scoring/building-profiles'),
 }

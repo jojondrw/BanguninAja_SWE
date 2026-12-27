@@ -1,10 +1,12 @@
 import { X } from 'lucide-react'
 import type { ReactNode } from 'react'
 
-import type { ComparisonTable, SavedLocationDetail } from '../../models/location'
+import { PHYSICAL_DIMENSION_CODE, type ComparisonTable, type SavedLocationDetail } from '../../models/location'
+import { MINIMUM_SCORE, assessSuitability } from '../../models/suitability'
 import { number, rupiah, shortDate } from '../../shared/format'
 import { RiskChips, ScoreCell, ValueWithMark } from './parts'
 import { ReportRowButton } from './ReportDownload'
+import { VerdictChip } from './SuitabilityCard'
 import { Money } from '../components/Money'
 
 const COORDINATE_DIGITS = 4
@@ -74,6 +76,7 @@ function emptyText(text: string) {
 // dibaca berdampingan. Kolom aspek menempel di kiri saat tabel digeser.
 export function ComparisonGrid({ locations, table, names, onRemove, downloadingId, onDownloadReport }: ComparisonGridProps) {
   const span = locations.length + 1
+  const physicalScores = table.dimensionRows.find((row) => row.dimension.code === PHYSICAL_DIMENSION_CODE)?.values
   const minWidth = `${LABEL_COLUMN_REM + locations.length * LOCATION_COLUMN_REM}rem`
 
   return (
@@ -116,6 +119,23 @@ export function ComparisonGrid({ locations, table, names, onRemove, downloadingI
             items={locations}
             render={(location, index) => (
               <ScoreCell value={location.score} isBest={table.scoreBest.has(index)} isSimulated={location.scoreSimulated} />
+            )}
+          />
+          <Row
+            label="Kesimpulan"
+            hint={`Skor minimum ${MINIMUM_SCORE}`}
+            items={locations}
+            render={(location, index) => (
+              <VerdictChip
+                verdict={
+                  assessSuitability({
+                    score: location.score,
+                    physicalScore: physicalScores?.[index],
+                    isSimulated: location.scoreSimulated,
+                    riskCodes: (location.riskFlags ?? []).map((flag) => flag.code),
+                  }).verdict
+                }
+              />
             )}
           />
           <Row

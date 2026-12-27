@@ -5,7 +5,7 @@ import {
   type ComparisonFilter,
   type ComparisonRequest,
 } from '../models/location'
-import { projectApi } from '../models/erpApi'
+import { projectApi, scoringApi } from '../models/erpApi'
 import { comparisonApi, dimensionApi, regionApi, savedLocationApi } from '../models/locationApi'
 import { DATA_QUERY, PROJECTS_KEY, SAVED_LOCATIONS_KEY } from './useErp'
 
@@ -44,6 +44,16 @@ export function useDimensions() {
   return useQuery({
     queryKey: [DIMENSIONS_KEY],
     queryFn: dimensionApi.list,
+    ...DATA_QUERY,
+    staleTime: TEN_MINUTES,
+  })
+}
+
+export function useProfileWeights(profileId: string | null | undefined) {
+  return useQuery({
+    queryKey: ['scoring-weights', profileId],
+    queryFn: () => scoringApi.profileWeights(profileId ?? ''),
+    enabled: Boolean(profileId),
     ...DATA_QUERY,
     staleTime: TEN_MINUTES,
   })

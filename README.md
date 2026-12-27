@@ -7,7 +7,7 @@ untuk mengelola proyek yang sudah berjalan.
 
 | Bagian | Teknologi |
 |---|---|
-| Frontend | React 19, Vite, TypeScript, Tailwind v4, TanStack Query, Zustand |
+| Frontend | React 19, Vite, TypeScript, Tailwind v4, Base UI, TanStack Query, Zustand |
 | Backend | Go 1.27, Gin, GORM, arsitektur vertical slice |
 | Database | PostgreSQL 18 dengan PostGIS |
 

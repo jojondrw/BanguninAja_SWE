@@ -16,13 +16,19 @@ import 'leaflet/dist/leaflet.css'
 import { getAccessToken } from '../../controllers/sessionStore'
 import type { SavedLocation } from '../../models/erpApi'
 import { API_BASE_URL } from '../../shared/apiClient'
-import { CONTROL_CLASS } from './Form'
 import { findMapLayer, MAP_LAYERS, type MapLayerId } from './mapLayers'
+import { SelectMenu } from './SelectMenu'
 
 export interface MapPoint {
   latitude: number
   longitude: number
 }
+
+const NO_LAYER = 'tanpa'
+const LAYER_OPTIONS = [
+  { value: NO_LAYER, label: 'Tanpa lapisan data' },
+  ...MAP_LAYERS.map((layer) => ({ value: layer.id, label: layer.label })),
+]
 
 const INDONESIA_CENTER: [number, number] = [-2, 118]
 const INDONESIA_ZOOM = 4.5
@@ -213,26 +219,18 @@ export function SiteMap({ picked, sites, focus, onPick, onOpenSite }: SiteMapPro
           ref={containerRef}
           role="region"
           aria-label="Peta lokasi. Klik peta untuk memilih titik koordinat."
-          className="h-80 w-full overflow-hidden rounded-xl bg-slate-100 shadow-hairline sm:h-96"
+          className="h-80 w-full overflow-hidden rounded-xl bg-slate-100 shadow-hairline sm:h-96 xl:h-[30rem]"
         />
-        <div className="absolute top-2.5 left-2.5 z-[1000] flex items-center gap-2 rounded-xl bg-white/90 py-1 pr-1 pl-2.5 shadow-panel backdrop-blur">
+        <div className="absolute top-2.5 left-2.5 z-[1000] flex items-center gap-2 rounded-xl bg-white py-1 pr-1 pl-2.5 shadow-panel">
           <Layers aria-hidden="true" className="size-4 text-slate-500" strokeWidth={1.8} />
-          <label htmlFor="lapisan-peta" className="sr-only">
-            Lapisan data di peta
-          </label>
-          <select
-            id="lapisan-peta"
-            value={layerId ?? ''}
-            onChange={(event) => setLayerId((event.target.value || null) as MapLayerId | null)}
-            className={`${CONTROL_CLASS} h-8 max-w-52 px-2 text-[13px]`}
-          >
-            <option value="">Tanpa lapisan data</option>
-            {MAP_LAYERS.map((layer) => (
-              <option key={layer.id} value={layer.id}>
-                {layer.label}
-              </option>
-            ))}
-          </select>
+          <SelectMenu
+            label="Lapisan data di peta"
+            hideLabel
+            options={LAYER_OPTIONS}
+            value={layerId ?? NO_LAYER}
+            onChange={(next) => setLayerId(next === NO_LAYER ? null : (next as MapLayerId))}
+            className="h-8 w-52 px-2 text-[13px]"
+          />
         </div>
       </div>
       {activeLayer ? (
@@ -255,7 +253,7 @@ export function SiteMap({ picked, sites, focus, onPick, onOpenSite }: SiteMapPro
       ) : null}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600">
         <LegendDot color={PICKED_COLOR} label="Titik yang dipilih" />
-        <LegendDot color={SAVED_COLOR} label="Lokasi yang sudah dievaluasi, klik untuk melihat skor" />
+        <LegendDot color={SAVED_COLOR} label="Sudah dievaluasi, klik untuk melihat skor" />
       </div>
     </div>
   )

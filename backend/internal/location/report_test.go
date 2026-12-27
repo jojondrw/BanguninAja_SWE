@@ -265,7 +265,7 @@ func TestComparisonDocumentPutsOneColumnPerLocation(t *testing.T) {
 	if got := strings.Join(headers, "|"); got != "Aspek|Kandidat Jakarta Barat|Lahan Cibubur (1)|Lahan Cibubur (2)" {
 		t.Fatalf("got columns %s", got)
 	}
-	if len(table.Rows) != 1+len(reportDimensions)+2 {
+	if len(table.Rows) != 2+len(reportDimensions)+2 {
 		t.Fatalf("got %d rows", len(table.Rows))
 	}
 	rows := map[string][]any{}
@@ -274,6 +274,7 @@ func TestComparisonDocumentPutsOneColumnPerLocation(t *testing.T) {
 	}
 	checks := map[string][]any{
 		"Skor keseluruhan (0–100)": {int64(78), int64(78), int64(64)},
+		"Kesimpulan":               {verdictMeetsMinimum, verdictMeetsMinimum, verdictMeetsMinimum},
 		"Pasar & Kompetisi":        {int64(98), int64(58), missingValue},
 		"Penanda risiko (jumlah)":  {int64(1), int64(0), notRecorded},
 		"Harga tanah ZNT (Rp/m²)":  {int64(8580000), int64(8580000), notAvailable},
