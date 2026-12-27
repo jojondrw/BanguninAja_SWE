@@ -25,7 +25,9 @@ const (
 		"purchase_order.number AS purchase_order_number, " +
 		"(SELECT MAX(billing_payment.paid_at) FROM billing_payment WHERE billing_payment.payable_id = payable.id) AS last_paid_at"
 	paymentColumns = "billing_payment.*, invoice.number AS invoice_number, " +
-		"receivable.reference AS receivable_reference, users.name AS created_by_name"
+		"receivable.reference AS receivable_reference, users.name AS created_by_name, " +
+		"billing_payment_proof.file_name AS proof_name, billing_payment_proof.content_type AS proof_type, " +
+		"billing_payment_proof.updated_at AS proof_uploaded_at"
 
 	reconciliationColumns = "invoice.id AS invoice_id, invoice.number AS invoice_number, " +
 		"invoice.amount AS invoice_amount, invoice.paid_amount AS invoice_paid_amount, " +
@@ -80,6 +82,9 @@ type PaymentRow struct {
 	InvoiceNumber       *string
 	ReceivableReference *string
 	CreatedByName       *string
+	ProofName           *string
+	ProofType           *string
+	ProofUploadedAt     *time.Time
 }
 
 type PaymentFilter struct {
@@ -220,6 +225,8 @@ type Repository interface {
 
 	CreatePayment(ctx context.Context, payment *Payment) error
 	ListPayments(ctx context.Context, filter PaymentFilter) ([]PaymentRow, int64, error)
+	SavePaymentProof(ctx context.Context, proof *PaymentProof) error
+	FindPaymentProof(ctx context.Context, paymentID uuid.UUID) (PaymentProof, error)
 	LinkPayments(ctx context.Context, invoiceID, receivableID uuid.UUID) error
 	BackfillPayments(ctx context.Context) (int64, error)
 	ListUnreconciledPairs(ctx context.Context, offset, limit int) ([]ReconciliationRow, int64, error)
@@ -410,6 +417,7 @@ func (r *gormRepository) ListPayments(ctx context.Context, filter PaymentFilter)
 		Joins("LEFT JOIN invoice ON invoice.id = billing_payment.invoice_id").
 		Joins("LEFT JOIN receivable ON receivable.id = billing_payment.receivable_id").
 		Joins("LEFT JOIN users ON users.id = billing_payment.created_by").
+		Joins("LEFT JOIN billing_payment_proof ON billing_payment_proof.payment_id = billing_payment.id").
 		Select(paymentColumns).
 		Order("billing_payment.paid_at DESC, billing_payment.created_at DESC").
 		Offset(filter.Offset).

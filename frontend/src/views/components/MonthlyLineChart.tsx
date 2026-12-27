@@ -78,7 +78,7 @@ export function MonthlyLineChart({ points, label }: { points: MonthlyValue[]; la
                 y={toY(tick)}
                 textAnchor="end"
                 dominantBaseline="middle"
-                className="fill-slate-400 font-uang text-[11px] tabular-nums"
+                className="fill-slate-400 text-[11px] tabular-nums"
               >
                 {tick === 0 ? '0' : rupiahShort(tick)}
               </text>
@@ -169,7 +169,7 @@ export function MonthlyLineChart({ points, label }: { points: MonthlyValue[]; la
             <p className="font-semibold text-slate-900">{monthLabel(selected.period)}</p>
             <p className="mt-1 flex justify-between gap-3">
               <span className="text-slate-500">Kas keluar</span>
-              <span className="font-uang font-medium tabular-nums text-slate-900">{rupiahShort(selected.value)}</span>
+              <span className="font-medium tabular-nums text-slate-900">{rupiahShort(selected.value)}</span>
             </p>
           </div>
         ) : null}

@@ -1,3 +1,4 @@
+import type { PaymentProof } from './paymentProof'
 import { toApiDate } from '../shared/localDate'
 
 // Tiga jenis catatan di backend/internal/billing. Nilainya sekaligus potongan
@@ -148,6 +149,7 @@ export interface BillingPayment {
   createdBy: string | null
   createdByName: string | null
   createdAt: string
+  proof: PaymentProof | null
 }
 
 export interface BillingRecordOf {

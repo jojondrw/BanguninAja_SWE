@@ -258,7 +258,13 @@ export function SiteEvaluation({ project, focus, onFocus }: SiteEvaluationProps)
 
       {openedSiteId ? <SavedLocationPanel id={openedSiteId} onClose={() => setOpenedSiteId(null)} /> : null}
 
-      {result ? <EvaluationResult result={result} profileId={evaluate.variables?.building_profile_id} /> : null}
+      {result ? (
+        <EvaluationResult
+          result={result}
+          profileId={evaluate.variables?.building_profile_id}
+          evaluatedAt={new Date(evaluate.submittedAt).toISOString()}
+        />
+      ) : null}
     </div>
   )
 }
@@ -283,7 +289,11 @@ function ProjectSelect({ value, onChange }: { value: string; onChange: (projectI
   )
 }
 
-function EvaluationResult({ result, profileId }: { result: SiteEvaluateResponse; profileId?: string }) {
+function EvaluationResult({ result, profileId, evaluatedAt }: {
+  result: SiteEvaluateResponse
+  profileId?: string
+  evaluatedAt: string
+}) {
   const dimensions = useDimensions()
   const weights = useProfileWeights(profileId)
   const { predictive } = result
@@ -311,6 +321,7 @@ function EvaluationResult({ result, profileId }: { result: SiteEvaluateResponse;
           score={predictive.overall_score}
           physicalScore={predictive.dimension_scores.find((score) => score.dimension_code === PHYSICAL_DIMENSION_CODE)?.value}
           isSimulated={predictive.is_simulated}
+          evaluatedAt={evaluatedAt}
           riskCodes={predictive.risk_flags.map((flag) => flag.code)}
         >
           <SiteReportPanel key={result.saved_location_id} savedLocationId={result.saved_location_id} />

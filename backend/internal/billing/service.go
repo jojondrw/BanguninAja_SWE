@@ -94,6 +94,8 @@ type Service interface {
 	DeleteInvoice(ctx context.Context, id uuid.UUID) error
 	PayInvoice(ctx context.Context, id uuid.UUID, request PaymentRequest, actor *uuid.UUID) (InvoiceResponse, error)
 	InvoicePayments(ctx context.Context, id uuid.UUID, query PaymentQuery) (pagination.Page[PaymentResponse], error)
+	SavePaymentProof(ctx context.Context, paymentID uuid.UUID, upload PaymentProofUpload, actor *uuid.UUID) (PaymentProofResponse, error)
+	PaymentProofFile(ctx context.Context, paymentID uuid.UUID) (PaymentProofFile, error)
 
 	ListReceivables(ctx context.Context, query ReceivableQuery) (pagination.Page[ReceivableResponse], error)
 	GetReceivable(ctx context.Context, id uuid.UUID) (ReceivableResponse, error)
@@ -224,10 +226,12 @@ func (s *service) PayInvoice(ctx context.Context, id uuid.UUID, request PaymentR
 		if err != nil {
 			return err
 		}
-		if err := settlePayment(ctx, repository, parents, request, actor, now); err != nil {
+		paymentID, err := settlePayment(ctx, repository, parents, request, actor, now)
+		if err != nil {
 			return err
 		}
 		response, err = invoiceResponse(ctx, repository, id, duedate.Today(now))
+		response.PaymentID = &paymentID
 		return err
 	})
 	if err != nil {
@@ -388,10 +392,12 @@ func (s *service) PayReceivable(ctx context.Context, id uuid.UUID, request Payme
 		if err != nil {
 			return err
 		}
-		if err := settlePayment(ctx, repository, parents, request, actor, now); err != nil {
+		paymentID, err := settlePayment(ctx, repository, parents, request, actor, now)
+		if err != nil {
 			return err
 		}
 		response, err = receivableResponse(ctx, repository, id, duedate.Today(now))
+		response.PaymentID = &paymentID
 		return err
 	})
 	if err != nil {
@@ -497,10 +503,12 @@ func (s *service) PayPayable(ctx context.Context, id uuid.UUID, request PaymentR
 		if err != nil {
 			return err
 		}
-		if err := settlePayment(ctx, repository, parents, request, actor, now); err != nil {
+		paymentID, err := settlePayment(ctx, repository, parents, request, actor, now)
+		if err != nil {
 			return err
 		}
 		response, err = payableResponse(ctx, repository, id, duedate.Today(now))
+		response.PaymentID = &paymentID
 		return err
 	})
 	if err != nil {

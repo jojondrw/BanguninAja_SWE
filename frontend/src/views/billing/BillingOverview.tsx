@@ -5,12 +5,13 @@ import { Card, LoadFailed, Loading } from '../components/Data'
 import { LinkButton } from '../components/LinkButton'
 import { Money } from '../components/Money'
 
+// Abu untuk yang belum jatuh tempo, merah makin gelap untuk yang makin lama telat.
 const BUCKET_COLOR: Record<AgingBucket, string> = {
-  current: 'bg-green-500',
-  days_30: 'bg-amber-300',
-  days_60: 'bg-amber-500',
-  days_90: 'bg-orange-600',
-  days_over_90: 'bg-red-600',
+  current: 'bg-slate-300',
+  days_30: 'bg-red-300',
+  days_60: 'bg-red-400',
+  days_90: 'bg-red-600',
+  days_over_90: 'bg-red-800',
 }
 
 export interface BillingDrill {
@@ -23,7 +24,7 @@ function AgingBar({ summary }: { summary: BalanceSummary }) {
     return null
   }
   return (
-    <span aria-hidden="true" className="flex h-3 w-full overflow-hidden rounded-full bg-slate-100">
+    <span aria-hidden="true" className="flex h-2 w-full gap-0.5 overflow-hidden rounded-full">
       {summary.buckets.map((bucket) =>
         bucket.amount > 0 ? (
           <span
@@ -43,30 +44,28 @@ function BalanceCard({ title, partyLabel, summary, onOpen }: {
   summary: BalanceSummary
   onOpen: (status: BillingStatus | '') => void
 }) {
-  const overdueShare = summary.outstanding > 0 ? Math.round((summary.overdue / summary.outstanding) * 100) : 0
+  const buckets = summary.buckets.filter((bucket) => bucket.count > 0)
   return (
     <Card title={title} action={<LinkButton label={`Semua ${title.toLowerCase()}`} onClick={() => onOpen('')} />}>
-      <div className="grid grid-cols-2 gap-3">
-        <button type="button" onClick={() => onOpen('')} className="rounded-xl bg-slate-50 px-3.5 py-3 text-left hover:bg-slate-100">
-          <span className="block text-xs text-slate-500">Sisa belum lunas</span>
-          <span className="mt-0.5 block text-xl font-semibold tracking-[-0.02em] text-slate-900">
+      <div className="grid grid-cols-2 gap-6">
+        <button type="button" onClick={() => onOpen('')} className="group text-left">
+          <span className="block text-[13px] text-slate-500 group-hover:text-slate-900">Sisa</span>
+          <span className="mt-0.5 block text-2xl font-semibold tracking-[-0.02em] text-slate-900">
             <Money>{rupiahShort(summary.outstanding)}</Money>
           </span>
-          <span className="text-xs text-slate-500">{number(summary.openCount)} tagihan terbuka</span>
         </button>
-        <button type="button" onClick={() => onOpen('overdue')} className="rounded-xl bg-red-50 px-3.5 py-3 text-left hover:bg-red-100/70">
-          <span className="block text-xs text-red-700">Terlambat</span>
-          <span className="mt-0.5 block text-xl font-semibold tracking-[-0.02em] text-red-700">
+        <button type="button" onClick={() => onOpen('overdue')} className="group text-left">
+          <span className="block text-[13px] text-slate-500 group-hover:text-slate-900">Terlambat</span>
+          <span className={`mt-0.5 block text-2xl font-semibold tracking-[-0.02em] ${summary.overdue > 0 ? 'text-red-700' : 'text-slate-900'}`}>
             <Money>{rupiahShort(summary.overdue)}</Money>
           </span>
-          <span className="text-xs text-red-700/80">{overdueShare}% dari sisa</span>
         </button>
       </div>
 
       <div className="mt-5 space-y-2">
         <AgingBar summary={summary} />
-        <ul className="space-y-1">
-          {summary.buckets.map((bucket) => (
+        <ul className="-mx-1.5 space-y-1">
+          {buckets.map((bucket) => (
             <li key={bucket.bucket}>
               <button
                 type="button"
@@ -75,7 +74,7 @@ function BalanceCard({ title, partyLabel, summary, onOpen }: {
               >
                 <span aria-hidden="true" className={`size-2 shrink-0 rounded-full ${BUCKET_COLOR[bucket.bucket]}`} />
                 <span className="min-w-0 flex-1 text-slate-700">{AGING_LABEL[bucket.bucket]}</span>
-                <span className="text-xs text-slate-400 tabular-nums">{number(bucket.count)}</span>
+                <span className="text-xs text-slate-500 tabular-nums">{number(bucket.count)} tagihan</span>
                 <span className="w-24 text-right text-slate-900 tabular-nums">
                   <Money>{rupiahShort(bucket.amount)}</Money>
                 </span>
@@ -94,7 +93,7 @@ function BalanceCard({ title, partyLabel, summary, onOpen }: {
                 <span className="min-w-0 truncate text-slate-900">{party.name}</span>
                 <span className="shrink-0 text-slate-900 tabular-nums">
                   <Money>{rupiahShort(party.amount)}</Money>
-                  <span className="ml-1.5 text-xs text-slate-400">{number(party.count)} tagihan</span>
+                  <span className="ml-1.5 text-xs text-slate-500">{number(party.count)} tagihan</span>
                 </span>
               </li>
             ))}

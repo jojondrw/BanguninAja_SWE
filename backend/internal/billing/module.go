@@ -87,6 +87,9 @@ func (m *Module) RegisterRoutes(router gin.IRouter) {
 	payables.POST("/:id/payments", m.controller.PayPayable)
 	payables.GET("/:id/payments", m.controller.PayablePayments)
 
+	routes.PUT("/payments/:id/proof", m.controller.SavePaymentProof)
+	routes.GET("/payments/:id/proof", m.controller.PaymentProofFile)
+
 	routes.GET("/reconciliation", m.controller.ListUnreconciledPairs)
 	routes.GET("/summary", m.controller.Summarize)
 

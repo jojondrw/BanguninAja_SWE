@@ -159,22 +159,22 @@ func lockPayablePayment(ctx context.Context, repository Repository, id uuid.UUID
 	return paymentParents{payable: &payable}, nil
 }
 
-func settlePayment(ctx context.Context, repository Repository, parents paymentParents, request PaymentRequest, actor *uuid.UUID, now time.Time) error {
+func settlePayment(ctx context.Context, repository Repository, parents paymentParents, request PaymentRequest, actor *uuid.UUID, now time.Time) (uuid.UUID, error) {
 	paidAt, err := paymentDate(request.PaidAt, jakartaToday(now))
 	if err != nil {
-		return err
+		return uuid.Nil, err
 	}
 	if err := parents.credit(request.Amount, duedate.Today(now)); err != nil {
-		return err
+		return uuid.Nil, err
 	}
 	payment := parents.newPayment(request, actor, paidAt)
 	if err := repository.CreatePayment(ctx, &payment); err != nil {
-		return paymentWriteErrors.Resolve(err)
+		return uuid.Nil, paymentWriteErrors.Resolve(err)
 	}
 	if err := parents.save(ctx, repository); err != nil {
-		return err
+		return uuid.Nil, err
 	}
-	return recordCash(ctx, repository, parents, payment)
+	return payment.ID, recordCash(ctx, repository, parents, payment)
 }
 
 func (p paymentParents) isLinked() bool {

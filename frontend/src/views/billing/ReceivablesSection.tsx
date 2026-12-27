@@ -202,9 +202,8 @@ export function ReceivablesSection({ today, draftInvoice, initialStatus = '' }: 
             today={today}
             heading={(receivable) => `piutang ${receivable.reference}`}
             fields={(receivable) => [
-              { label: 'Referensi', value: receivable.reference },
-              { label: 'Pelanggan', value: receivable.customerName },
-              { label: 'Proyek', value: receivable.projectName ?? 'Tanpa proyek' },
+              { label: 'Pelanggan', value: receivable.customerName, isMain: true },
+              { label: 'Proyek', value: receivable.projectName ?? 'Tanpa proyek', isMain: true },
               { label: 'Kontrak penjualan', value: receivable.contractNumber ?? 'Tidak ditautkan' },
               { label: 'Faktur', value: receivable.invoiceNumber ?? 'Tidak ditautkan' },
             ]}

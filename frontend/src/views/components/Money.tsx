@@ -3,10 +3,11 @@ import type { ReactNode } from 'react'
 import { splitMoney } from '../../shared/money'
 
 export function Money({ children }: { children: string }) {
-  return <span className="font-uang">{children}</span>
+  return <span className="whitespace-nowrap tabular-nums">{children}</span>
 }
 
-// Teks biasa dilewatkan apa adanya; hanya potongan Rupiah yang diberi font uang.
+// Teks biasa dilewatkan apa adanya; hanya potongan Rupiah yang
+// dibuat tidak terpotong baris dan lebar angkanya sama.
 export function MoneyText({ children }: { children: ReactNode }) {
   if (typeof children !== 'string') {
     return children
