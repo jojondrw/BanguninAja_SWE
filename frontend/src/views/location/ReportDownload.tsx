@@ -36,32 +36,24 @@ export function ReportRowButton({ srLabel, isPending, onClick }: {
   )
 }
 
-// Ditampilkan di atas hasil evaluasi. Evaluasi selalu menyimpan lokasinya, jadi
+// Dipasang di kartu kesimpulan. Evaluasi selalu menyimpan lokasinya, jadi
 // laporannya bisa langsung diunduh. Dipasang dengan key id lokasi supaya catatan
 // unduhan evaluasi sebelumnya tidak terbawa.
 export function SiteReportPanel({ savedLocationId }: { savedLocationId: string }) {
   const download = useDownloadSiteReport()
 
   return (
-    <section className="space-y-3 rounded-2xl bg-white px-5 py-4 shadow-hairline sm:px-6 sm:py-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="min-w-0">
-          <h2 className="text-[15px] font-semibold text-slate-900">Laporan analisis lokasi</h2>
-          <p className="mt-0.5 text-[13px] text-slate-500">
-            Hasil evaluasi ini sudah tersimpan. Unduh skor, penanda risiko, dan konteks regulasinya sebagai PDF.
-          </p>
-        </div>
-        <Button
-          variant="subtle"
-          isPending={download.isPending}
-          pendingLabel={REPORT_PENDING_LABEL}
-          onClick={() => download.mutate(savedLocationId)}
-        >
-          <ReportIcon />
-          {REPORT_BUTTON_LABEL}
-        </Button>
-      </div>
+    <div className="space-y-3">
+      <Button
+        variant="subtle"
+        isPending={download.isPending}
+        pendingLabel={REPORT_PENDING_LABEL}
+        onClick={() => download.mutate(savedLocationId)}
+      >
+        <ReportIcon />
+        {REPORT_BUTTON_LABEL}
+      </Button>
       <DownloadNotes fileName={download.data} error={download.error} />
-    </section>
+    </div>
   )
 }

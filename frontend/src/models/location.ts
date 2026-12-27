@@ -120,7 +120,7 @@ const HAZARD_HIGH = 0.66
 // InaRISK dan kemiringan lahan, jadi skor rendah berarti lahan relatif rawan.
 // Di bawah 34 berarti termasuk sepertiga paling rawan.
 export const PHYSICAL_RISK_BELOW: Record<RiskLevel, number> = { high: 34, medium: 50 }
-const PHYSICAL_DIMENSION_CODE = 'fisik_lingkungan'
+export const PHYSICAL_DIMENSION_CODE = 'fisik_lingkungan'
 
 function hazardLevel(index: number): RiskLevel | null {
   if (index >= HAZARD_HIGH) {
