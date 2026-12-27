@@ -436,7 +436,8 @@ func (s *onchainService) recordPayment(ctx context.Context, repository Repositor
 		Reference: hash,
 		Note:      truncateRunes(fmt.Sprintf("Dibayar on-chain dari %s, bukti %s", payer, s.txURL(hash)), paymentNoteLimit),
 	}
-	return settlePayment(ctx, repository, parents, payment, request.CreatedBy, now)
+	_, err = settlePayment(ctx, repository, parents, payment, request.CreatedBy, now)
+	return err
 }
 
 func markPaid(request *OnchainRequest, hash, payer string, now time.Time) {

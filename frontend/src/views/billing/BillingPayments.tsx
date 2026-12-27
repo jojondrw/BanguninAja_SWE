@@ -1,5 +1,6 @@
 import { type ChangeEvent, type FormEvent, useState } from 'react'
 
+import { useScopedCan } from '../../controllers/useAccess'
 import { useBillingPayments, usePayBilling } from '../../controllers/useBilling'
 import { useOnchainConfig } from '../../controllers/useOnchain'
 import {
@@ -23,6 +24,7 @@ import { Button, ErrorNote, Field, SuccessNote } from '../components/Form'
 import { Pager, SelectField } from '../components/RecordControls'
 import { TxLink } from '../pay/PayParts'
 import { Money } from '../components/Money'
+import { ProofActions, ProofField } from './PaymentProof'
 
 const HISTORY_PAGE_SIZE = 5
 const DEFAULT_EXPLORER_URL = 'https://sepolia.etherscan.io'
@@ -41,6 +43,7 @@ function alsoRecordedIn(kind: BillingKind, payment: BillingPayment): string | nu
 
 function PaymentItem({ kind, payment, explorerUrl }: { kind: BillingKind; payment: BillingPayment; explorerUrl: string }) {
   const linked = alsoRecordedIn(kind, payment)
+  const canWrite = useScopedCan('write')
   // Referensi pembayaran on-chain adalah hash transaksi, jadi ditampilkan
   // sebagai tautan Etherscan, bukan teks 66 karakter.
   const txHash = payment.method === 'onchain' ? normalizeTxHash(payment.reference) : null
@@ -64,6 +67,7 @@ function PaymentItem({ kind, payment, explorerUrl }: { kind: BillingKind; paymen
         {payment.createdByName ? (
           <p className="mt-0.5 text-xs text-slate-500">Dicatat oleh {payment.createdByName}</p>
         ) : null}
+        {txHash ? null : <ProofActions paymentId={payment.id} proof={payment.proof} canWrite={canWrite} />}
       </div>
       <span className="text-sm font-medium text-slate-900 tabular-nums"><Money>{rupiah(payment.amount)}</Money></span>
     </li>
@@ -125,6 +129,7 @@ export function PaymentForm({ record, noun, today, linkedTo, pay }: {
   pay: ReturnType<typeof usePayBilling>
 }) {
   const [values, setValues] = useState<PaymentFormValues>(() => paymentFormOf(record, today))
+  const [proof, setProof] = useState<File | null>(null)
   const [isConfirming, setIsConfirming] = useState(false)
   const isSettled = record.outstanding === 0
   const amount = Number(values.amount)
@@ -139,7 +144,7 @@ export function PaymentForm({ record, noun, today, linkedTo, pay }: {
     setIsConfirming(true)
   }
 
-  const confirm = () => pay.mutate({ id: record.id, values }, { onSettled: () => setIsConfirming(false) })
+  const confirm = () => pay.mutate({ id: record.id, values, proof }, { onSettled: () => setIsConfirming(false) })
 
   return (
     <form onSubmit={submit}>
@@ -199,17 +204,20 @@ export function PaymentForm({ record, noun, today, linkedTo, pay }: {
             onChange={change('reference')}
           />
         </div>
-        <Field
-          id="billing-payment-note"
-          label="Catatan (opsional)"
-          placeholder="Pelunasan termin 2"
-          autoComplete="off"
-          maxLength={PAYMENT_NOTE_MAX_LENGTH}
-          hint={`Maksimal ${PAYMENT_NOTE_MAX_LENGTH} karakter`}
-          disabled={isConfirming}
-          value={values.note}
-          onChange={change('note')}
-        />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field
+            id="billing-payment-note"
+            label="Catatan (opsional)"
+            placeholder="Pelunasan termin 2"
+            autoComplete="off"
+            maxLength={PAYMENT_NOTE_MAX_LENGTH}
+            hint={`Maksimal ${PAYMENT_NOTE_MAX_LENGTH} karakter`}
+            disabled={isConfirming}
+            value={values.note}
+            onChange={change('note')}
+          />
+          <ProofField file={proof} disabled={isConfirming || isSettled} onChange={setProof} />
+        </div>
         {linkedTo ? <p className="text-xs text-slate-600">Pembayaran ini juga tercatat di {linkedTo}.</p> : null}
 
         {isConfirming ? (
@@ -237,9 +245,14 @@ export function PaymentForm({ record, noun, today, linkedTo, pay }: {
         {pay.isSuccess ? (
           <SuccessNote
             message={`Pembayaran ${rupiah(Number(pay.variables.values.amount))} tercatat. ${
-              pay.data.status === 'paid' ? `Sekarang ${noun} ini lunas.` : `Sisa ${rupiah(pay.data.outstanding)}.`
+              pay.data.record.status === 'paid' ? `Sekarang ${noun} ini lunas.` : `Sisa ${rupiah(pay.data.record.outstanding)}.`
             }`}
           />
+        ) : null}
+        {pay.data?.isProofMissing ? (
+          <div className="mt-2">
+            <ErrorNote message="Buktinya gagal diunggah. Unggah lagi lewat riwayat pembayaran, jangan catat ulang pembayarannya." />
+          </div>
         ) : null}
       </div>
     </form>

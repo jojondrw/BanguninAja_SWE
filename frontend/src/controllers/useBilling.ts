@@ -137,9 +137,38 @@ export function useUpdatePayable() {
 // Pembayaran faktur yang tertaut piutang ikut menggeser piutangnya (dan
 // sebaliknya), jadi semua query tagihan dibatalkan, bukan hanya jenis ini.
 export function usePayBilling(kind: BillingKind) {
-  return useBillingMutation(({ id, values }: { id: string; values: PaymentFormValues }) =>
-    billingApi.pay(kind, id, toPaymentRequest(values)),
+  return useBillingMutation(async ({ id, values, proof }: { id: string; values: PaymentFormValues; proof: File | null }) => {
+    const record = await billingApi.pay(kind, id, toPaymentRequest(values))
+    return { record, isProofMissing: proof !== null && !(await isProofSaved(record.paymentId, proof)) }
+  })
+}
+
+// Pembayaran sudah tercatat saat bukti diunggah, jadi unggahan yang gagal tidak
+// boleh tampil sebagai pembayaran gagal dan memancing pencatatan ulang.
+async function isProofSaved(paymentId: string, proof: File): Promise<boolean> {
+  try {
+    await billingApi.uploadProof(paymentId, proof)
+    return true
+  } catch {
+    return false
+  }
+}
+
+export function useUploadPaymentProof() {
+  return useBillingMutation(({ paymentId, file }: { paymentId: string; file: File }) =>
+    billingApi.uploadProof(paymentId, file),
   )
+}
+
+// Bukti bisa diganti, jadi waktu unggahnya ikut menjadi kunci cache.
+export function usePaymentProofUrl(paymentId: string, uploadedAt: string) {
+  return useQuery({
+    queryKey: ['payment-proof', paymentId, uploadedAt],
+    queryFn: async () => URL.createObjectURL(await billingApi.proof(paymentId)),
+    staleTime: Infinity,
+    gcTime: Infinity,
+    retry: 0,
+  })
 }
 
 // Rincian tidak ikut diambil ulang setelah hapus, karena catatannya sudah

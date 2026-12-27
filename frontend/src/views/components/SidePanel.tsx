@@ -57,7 +57,7 @@ export function SidePanel({ label, onClose, children }: { label: string; onClose
             <X aria-hidden="true" className="size-4" strokeWidth={2} />
           </button>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-3 sm:px-4 sm:pb-4">{children}</div>
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-3 sm:px-4 sm:pb-4 [&>section]:h-auto [&>section]:min-h-full">{children}</div>
       </div>
     </div>,
     document.body,

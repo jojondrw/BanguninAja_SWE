@@ -49,6 +49,7 @@ type InvoiceResponse struct {
 	LastPaidAt          *time.Time `json:"lastPaidAt"`
 	CreatedAt           time.Time  `json:"createdAt"`
 	UpdatedAt           time.Time  `json:"updatedAt"`
+	PaymentID           *uuid.UUID `json:"paymentId,omitempty"`
 }
 
 type ReceivableRequest struct {
@@ -90,6 +91,7 @@ type ReceivableResponse struct {
 	LastPaidAt     *time.Time `json:"lastPaidAt"`
 	CreatedAt      time.Time  `json:"createdAt"`
 	UpdatedAt      time.Time  `json:"updatedAt"`
+	PaymentID      *uuid.UUID `json:"paymentId,omitempty"`
 }
 
 type PayableRequest struct {
@@ -128,6 +130,7 @@ type PayableResponse struct {
 	LastPaidAt          *time.Time `json:"lastPaidAt"`
 	CreatedAt           time.Time  `json:"createdAt"`
 	UpdatedAt           time.Time  `json:"updatedAt"`
+	PaymentID           *uuid.UUID `json:"paymentId,omitempty"`
 }
 
 type ReconciliationQuery struct {
@@ -160,20 +163,21 @@ type PaymentQuery struct {
 }
 
 type PaymentResponse struct {
-	ID                  uuid.UUID  `json:"id"`
-	InvoiceID           *uuid.UUID `json:"invoiceId"`
-	InvoiceNumber       *string    `json:"invoiceNumber"`
-	ReceivableID        *uuid.UUID `json:"receivableId"`
-	ReceivableReference *string    `json:"receivableReference"`
-	PayableID           *uuid.UUID `json:"payableId"`
-	Amount              int64      `json:"amount"`
-	PaidAt              time.Time  `json:"paidAt"`
-	Method              string     `json:"method"`
-	Reference           string     `json:"reference"`
-	Note                string     `json:"note"`
-	CreatedBy           *uuid.UUID `json:"createdBy"`
-	CreatedByName       *string    `json:"createdByName"`
-	CreatedAt           time.Time  `json:"createdAt"`
+	ID                  uuid.UUID             `json:"id"`
+	InvoiceID           *uuid.UUID            `json:"invoiceId"`
+	InvoiceNumber       *string               `json:"invoiceNumber"`
+	ReceivableID        *uuid.UUID            `json:"receivableId"`
+	ReceivableReference *string               `json:"receivableReference"`
+	PayableID           *uuid.UUID            `json:"payableId"`
+	Amount              int64                 `json:"amount"`
+	PaidAt              time.Time             `json:"paidAt"`
+	Method              string                `json:"method"`
+	Reference           string                `json:"reference"`
+	Note                string                `json:"note"`
+	CreatedBy           *uuid.UUID            `json:"createdBy"`
+	CreatedByName       *string               `json:"createdByName"`
+	CreatedAt           time.Time             `json:"createdAt"`
+	Proof               *PaymentProofResponse `json:"proof"`
 }
 
 func newPaymentResponse(row PaymentRow) PaymentResponse {
@@ -192,6 +196,7 @@ func newPaymentResponse(row PaymentRow) PaymentResponse {
 		CreatedBy:           row.CreatedBy,
 		CreatedByName:       row.CreatedByName,
 		CreatedAt:           row.CreatedAt,
+		Proof:               newPaymentProofResponse(row),
 	}
 }
 

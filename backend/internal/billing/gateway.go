@@ -408,7 +408,7 @@ func (s *gatewayService) settle(ctx context.Context, id uuid.UUID, status Gatewa
 			Reference: request.ProviderID,
 			Note:      truncateRunes(fmt.Sprintf("Dibayar lewat QRIS (%s), dikonfirmasi otomatis oleh gerbang pembayaran", providerName(request.Provider)), paymentNoteLimit),
 		}
-		if err := settlePayment(ctx, repository, parents, payment, request.CreatedBy, now); err != nil {
+		if _, err := settlePayment(ctx, repository, parents, payment, request.CreatedBy, now); err != nil {
 			return err
 		}
 		request.Status = onchainPaid

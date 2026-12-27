@@ -121,7 +121,7 @@ func (GatewayRequest) TableName() string {
 }
 
 func Entities() []any {
-	return []any{&Invoice{}, &Receivable{}, &Payable{}, &Payment{}, &OnchainRequest{}, &GatewayRequest{}}
+	return []any{&Invoice{}, &Receivable{}, &Payable{}, &Payment{}, &PaymentProof{}, &OnchainRequest{}, &GatewayRequest{}}
 }
 
 func Indexes() []string {
@@ -159,6 +159,8 @@ func Constraints() []string {
 			"(payable_id IS NULL OR (invoice_id IS NULL AND receivable_id IS NULL))"),
 		database.Check("billing_payment", "amount", "amount > 0"),
 		database.Check("billing_payment", "method", "method <> ''"),
+		database.ForeignKey("billing_payment_proof", "payment_id", "billing_payment", database.DeleteCascade),
+		database.ForeignKey("billing_payment_proof", "created_by", "users", database.DeleteSetNull),
 		database.ForeignKey("onchain_payment_request", "created_by", "users", database.DeleteSetNull),
 		database.Check("onchain_payment_request", "target_kind", "target_kind IN ('invoice','receivable')"),
 		database.Check("onchain_payment_request", "status", "status IN ('pending','paid','expired','failed','cancelled')"),
