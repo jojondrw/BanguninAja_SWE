@@ -43,6 +43,12 @@ WHERE payable.paid_amount > 0
   AND NOT EXISTS (SELECT 1 FROM billing_payment WHERE billing_payment.payable_id = payable.id)`
 )
 
+const backfillPayableCategories = `UPDATE payable SET category = CASE
+  WHEN EXISTS (SELECT 1 FROM payment_term WHERE payment_term.payable_id = payable.id) THEN 'subcontract'
+  ELSE 'consumable' END
+WHERE payable.category = ''
+  AND (payable.purchase_order_id IS NOT NULL OR EXISTS (SELECT 1 FROM payment_term WHERE payment_term.payable_id = payable.id))`
+
 var backfillStatements = []string{backfillLinkedPairs, backfillInvoices, backfillReceivables, backfillPayables}
 
 func BackfillPayments(ctx context.Context, repository Repository) (int64, error) {
@@ -56,4 +62,12 @@ func BackfillPayments(ctx context.Context, repository Repository) (int64, error)
 		return 0, fmt.Errorf("backfill billing payments: %w", err)
 	}
 	return inserted, nil
+}
+
+func BackfillPayableCategories(ctx context.Context, repository Repository) (int64, error) {
+	updated, err := repository.BackfillPayableCategories(ctx)
+	if err != nil {
+		return 0, fmt.Errorf("backfill payable categories: %w", err)
+	}
+	return updated, nil
 }

@@ -1,5 +1,6 @@
 import type { PaymentProof } from './paymentProof'
 import { toApiDate } from '../shared/localDate'
+import type { SpendingCategory } from './spending'
 
 // Tiga jenis catatan di backend/internal/billing. Nilainya sekaligus potongan
 // path endpoint, jadi /billing/<kind>.
@@ -64,6 +65,7 @@ export interface Payable extends BillingRecord {
   projectName: string | null
   purchaseOrderId: string | null
   purchaseOrderNumber: string | null
+  category: SpendingCategory
   reference: string
 }
 
@@ -118,6 +120,7 @@ export interface PayableRequest {
   vendorId: string
   projectId?: string
   purchaseOrderId?: string
+  category?: SpendingCategory
   reference: string
   dueDate: string
   amount: number
@@ -376,6 +379,7 @@ export interface PayableFormValues {
   vendorId: string
   projectId: string
   purchaseOrderId: string
+  category: SpendingCategory
   reference: string
   dueDate: string
   amount: string
@@ -385,6 +389,7 @@ export const EMPTY_PAYABLE_FORM: PayableFormValues = {
   vendorId: '',
   projectId: '',
   purchaseOrderId: '',
+  category: '',
   reference: '',
   dueDate: '',
   amount: '',
@@ -395,6 +400,7 @@ export function payableFormOf(payable: Payable): PayableFormValues {
     vendorId: payable.vendorId,
     projectId: payable.projectId ?? '',
     purchaseOrderId: payable.purchaseOrderId ?? '',
+    category: payable.category,
     reference: payable.reference,
     dueDate: toDateInput(payable.dueDate),
     amount: String(payable.amount),
@@ -406,6 +412,7 @@ export function toPayableRequest(values: PayableFormValues): PayableRequest {
     vendorId: values.vendorId,
     projectId: optionalId(values.projectId),
     purchaseOrderId: optionalId(values.purchaseOrderId),
+    category: values.category,
     reference: values.reference.trim(),
     dueDate: toApiDate(values.dueDate),
     amount: toAmount(values.amount),

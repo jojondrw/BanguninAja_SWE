@@ -13,6 +13,7 @@ import (
 	"github.com/nathanaelmosesES/BanguninAjaApp/backend/internal/shared/database"
 	"github.com/nathanaelmosesES/BanguninAjaApp/backend/internal/shared/duedate"
 	"github.com/nathanaelmosesES/BanguninAjaApp/backend/internal/shared/pagination"
+	"github.com/nathanaelmosesES/BanguninAjaApp/backend/internal/shared/spending"
 )
 
 const (
@@ -701,10 +702,18 @@ func applyReceivableRequest(receivable *Receivable, request ReceivableRequest, t
 	receivable.Status = storedStatus(request.DueDate, request.Amount, receivable.PaidAmount, today)
 }
 
+func payableCategory(request PayableRequest) string {
+	if request.Category == spending.Uncategorized && request.PurchaseOrderID != nil {
+		return spending.Consumable
+	}
+	return request.Category
+}
+
 func applyPayableRequest(payable *Payable, request PayableRequest, today time.Time) {
 	payable.VendorID = request.VendorID
 	payable.ProjectID = request.ProjectID
 	payable.PurchaseOrderID = request.PurchaseOrderID
+	payable.Category = payableCategory(request)
 	payable.Reference = strings.TrimSpace(request.Reference)
 	payable.DueDate = request.DueDate
 	payable.Amount = request.Amount

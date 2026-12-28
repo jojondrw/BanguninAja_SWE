@@ -212,6 +212,7 @@ func newCashTransactionRow(transaction CashTransaction, journalEntryID uuid.UUID
 		ProjectID:      transaction.ProjectID,
 		Amount:         transaction.Amount,
 		Note:           transaction.Note,
+		Category:       transaction.Category,
 		JournalEntryID: &journalEntryID,
 		CreatedAt:      transaction.CreatedAt,
 		UpdatedAt:      transaction.UpdatedAt,

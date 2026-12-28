@@ -149,6 +149,7 @@ export function useCreateCashTransaction(projectId: string) {
         queryClient.invalidateQueries({ queryKey: [CASH_TRANSACTIONS_KEY] }),
         queryClient.invalidateQueries({ queryKey: [CASH_FLOW_KEY] }),
         queryClient.invalidateQueries({ queryKey: [BUDGETS_KEY] }),
+        queryClient.invalidateQueries({ queryKey: detailKey(projectId, 'budget-absorption') }),
         queryClient.invalidateQueries({ queryKey: [JOURNAL_KEY] }),
         queryClient.invalidateQueries({ queryKey: [LEDGER_KEY] }),
       ]),
@@ -341,6 +342,14 @@ export function useDeleteDailyReport(projectId: string) {
   return useMutation({
     mutationFn: (reportId: string) => projectWorkspaceApi.deleteDailyReport(projectId, reportId),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: detailKey(projectId, 'daily-reports') }),
+  })
+}
+
+export function useBudgetAbsorption(projectId: string) {
+  return useQuery({
+    queryKey: detailKey(projectId, 'budget-absorption'),
+    queryFn: () => projectWorkspaceApi.budgetAbsorption(projectId),
+    ...DATA_QUERY,
   })
 }
 

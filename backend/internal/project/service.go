@@ -90,6 +90,7 @@ type Service interface {
 	CreateDailyReport(ctx context.Context, projectID, actorID uuid.UUID, request DailyReportRequest) (DailyReportResponse, error)
 	UpdateDailyReport(ctx context.Context, projectID, reportID uuid.UUID, request DailyReportRequest) (DailyReportResponse, error)
 	DeleteDailyReport(ctx context.Context, projectID, reportID uuid.UUID) error
+	BudgetAbsorption(ctx context.Context, projectID uuid.UUID) ([]CategoryAbsorption, error)
 	ListEvaluations(ctx context.Context, projectID uuid.UUID) (EvaluationOverview, error)
 	CreateEvaluation(ctx context.Context, projectID, actorID uuid.UUID, request EvaluationRequest) (EvaluationResponse, error)
 	UpdateEvaluation(ctx context.Context, projectID, evaluationID uuid.UUID, request EvaluationRequest) (EvaluationResponse, error)
@@ -684,6 +685,7 @@ func applyBudgetItemRequest(item *BudgetItem, request BudgetItemRequest) {
 	item.PhaseID = request.PhaseID
 	item.Code = strings.TrimSpace(request.Code)
 	item.Description = strings.TrimSpace(request.Description)
+	item.Category = request.Category
 	item.Volume = roundVolume(request.Volume)
 	item.UnitOfMeasureID = request.UnitOfMeasureID
 	item.UnitPrice = request.UnitPrice

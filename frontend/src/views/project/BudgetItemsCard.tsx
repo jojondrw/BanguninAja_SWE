@@ -25,8 +25,10 @@ import {
   type ProjectPhase,
 } from '../../models/project'
 import { errorMessage } from '../../shared/errorMessage'
+import { SPENDING_CATEGORY_LABEL } from '../../models/spending'
 import { kpiValue, number, rupiah } from '../../shared/format'
 import { Bar, Card, LoadFailed, Table, TableSkeleton, type Column } from '../components/Data'
+import { CategoryOptions } from '../components/CategoryOptions'
 import { Button, ErrorNote, Field, SelectField, SuccessNote } from '../components/Form'
 import { RowAction } from '../components/ListTools'
 import { LookupName } from '../components/LookupName'
@@ -91,6 +93,7 @@ export function BudgetItemsCard({ project }: { project: Project }) {
         </div>
       ),
     },
+    { header: 'Kategori', cell: (row) => SPENDING_CATEGORY_LABEL[row.category] },
     {
       header: 'Volume',
       align: 'right',
@@ -129,7 +132,7 @@ export function BudgetItemsCard({ project }: { project: Project }) {
   return (
     <Card
       title="Rencana anggaran biaya (RAB)"
-      description="Jumlah tiap item dihitung server dari volume kali harga satuan. Realisasi dicatat per proyek lewat transaksi kas, belum per item."
+      description="Serapan per kategori ada di tab Keuangan."
     >
       <BudgetTotals
         project={project}
@@ -325,6 +328,15 @@ function BudgetItemFields({ idPrefix, values, phases, onChange, onUnitChange, au
         />
       </div>
       <SelectField
+        id={`${idPrefix}-category`}
+        label="Kategori"
+        required
+        value={values.category}
+        onChange={onChange('category')}
+      >
+        <CategoryOptions emptyLabel="Pilih kategori" />
+      </SelectField>
+      <SelectField
         id={`${idPrefix}-phase`}
         label="Tahap"
         hint="Nilai item ini menjadi bobot tahapnya di progres proyek"
@@ -403,6 +415,7 @@ function NewBudgetItemForm({ projectId, phases }: { projectId: string; phases: P
           ...EMPTY_BUDGET_ITEM_FORM,
           unitOfMeasureId: current.unitOfMeasureId,
           phaseId: current.phaseId,
+          category: current.category,
         })),
     })
   }

@@ -26,6 +26,7 @@ import type {
   ProjectStatus,
   Region,
 } from './project'
+import type { CategoryAbsorption } from './spending'
 
 const REGION_RESULT_LIMIT = 30
 
@@ -56,6 +57,9 @@ export const projectWorkspaceApi = {
 
   dailyReports: (projectId: string, page: number, pageSize: number) =>
     request<DailyReportPage>(`/projects/${projectId}/daily-reports${toQueryString({ page, pageSize })}`),
+
+  budgetAbsorption: (projectId: string) =>
+    request<CategoryAbsorption[]>(`/projects/${projectId}/budget-absorption`),
 
   evaluations: (projectId: string) => request<EvaluationOverview>(`/projects/${projectId}/evaluations`),
 

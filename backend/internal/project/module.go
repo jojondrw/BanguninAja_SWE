@@ -9,6 +9,7 @@ import (
 
 	"github.com/nathanaelmosesES/BanguninAjaApp/backend/internal/billing"
 	"github.com/nathanaelmosesES/BanguninAjaApp/backend/internal/shared/middleware"
+	"github.com/nathanaelmosesES/BanguninAjaApp/backend/internal/shared/spending"
 	"github.com/nathanaelmosesES/BanguninAjaApp/backend/internal/shared/token"
 )
 
@@ -49,6 +50,7 @@ func (l billingLedger) RecordPayable(ctx context.Context, entry PayableEntry) (u
 		VendorID:  entry.VendorID,
 		ProjectID: entry.ProjectID,
 		Reference: entry.Reference,
+		Category:  spending.Subcontract,
 		DueDate:   entry.DueDate,
 		Amount:    entry.Amount,
 	})
@@ -83,6 +85,7 @@ func (m *Module) RegisterRoutes(router gin.IRouter) {
 	project.PUT("/daily-reports/:childId", m.controller.UpdateDailyReport)
 	project.DELETE("/daily-reports/:childId", m.controller.DeleteDailyReport)
 
+	project.GET("/budget-absorption", m.controller.RequireFinanceRead, m.controller.BudgetAbsorption)
 	project.GET("/evaluations", m.controller.RequireFinanceRead, m.controller.ListEvaluations)
 	project.POST("/evaluations", m.controller.RequireFinanceRead, m.controller.CreateEvaluation)
 	project.PUT("/evaluations/:childId", m.controller.RequireFinanceRead, m.controller.UpdateEvaluation)

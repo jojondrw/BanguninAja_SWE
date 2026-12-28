@@ -19,6 +19,8 @@ const (
 	cashColumns = "cash_transaction.id, cash_transaction.date, cash_transaction.type, cash_transaction.account_id, " +
 		"cash_transaction.project_id, cash_transaction.amount, cash_transaction.note, cash_transaction.created_at, " +
 		"cash_transaction.updated_at, cash_transaction.billing_payment_id, journal_entry.id AS journal_entry_id, " +
+		"COALESCE((SELECT payable.category FROM billing_payment JOIN payable ON payable.id = billing_payment.payable_id " +
+		"WHERE billing_payment.id = cash_transaction.billing_payment_id), cash_transaction.category) AS category, " +
 		"(SELECT account.code FROM account WHERE account.id = cash_transaction.account_id) AS account_code, " +
 		"(SELECT account.name FROM account WHERE account.id = cash_transaction.account_id) AS account_name, " +
 		"(SELECT project.name FROM project WHERE project.id = cash_transaction.project_id) AS project_name"
@@ -99,6 +101,7 @@ type CashTransactionRow struct {
 	ProjectID      *uuid.UUID
 	Amount         int64
 	Note           string
+	Category       string
 	JournalEntryID *uuid.UUID
 	AccountCode    string
 	AccountName    string

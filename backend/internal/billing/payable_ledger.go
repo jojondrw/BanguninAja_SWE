@@ -13,6 +13,7 @@ type PayableEntry struct {
 	VendorID  uuid.UUID
 	ProjectID uuid.UUID
 	Reference string
+	Category  string
 	DueDate   time.Time
 	Amount    int64
 }
@@ -31,6 +32,7 @@ func (l PayableLedger) Record(ctx context.Context, entry PayableEntry) (uuid.UUI
 		VendorID:  entry.VendorID,
 		ProjectID: &entry.ProjectID,
 		Reference: entry.Reference,
+		Category:  entry.Category,
 		DueDate:   entry.DueDate,
 		Amount:    entry.Amount,
 	}

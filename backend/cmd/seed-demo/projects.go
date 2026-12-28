@@ -232,7 +232,7 @@ func (s *seeder) seedBudgetItem(projectID uuid.UUID, seed budgetItemSeed, phases
 		return err
 	}
 	request := project.BudgetItemRequest{
-		PhaseID: &phaseID, Code: seed.code, Description: seed.description, Volume: seed.volume,
+		PhaseID: &phaseID, Code: seed.code, Description: seed.description, Category: workCategory(seed.description), Volume: seed.volume,
 		UnitOfMeasureID: unitID, UnitPrice: seed.unitPrice,
 	}
 	itemID, created, err := s.ensure("budget_item", map[string]any{"project_id": projectID, "code": seed.code}, func() (uuid.UUID, error) {

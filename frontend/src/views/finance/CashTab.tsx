@@ -25,9 +25,11 @@ import {
 } from '../../models/finance'
 import { accountOptions, postableAccountOptions, projectOptions } from '../../models/lookupApi'
 import { errorMessage } from '../../shared/errorMessage'
+import { SPENDING_CATEGORY_LABEL } from '../../models/spending'
 import { rupiah, shortDate } from '../../shared/format'
 import { todayDate } from '../../shared/localDate'
 import { Card, LoadFailed, Table, TableSkeleton } from '../components/Data'
+import { CategoryOptions } from '../components/CategoryOptions'
 import { Button, ErrorNote, Field, SuccessNote } from '../components/Form'
 import { FilterChips, RowAction } from '../components/ListTools'
 import { Chip, FormPanel, FormToggle, Pager, SelectField, Toolbar } from '../components/RecordControls'
@@ -131,6 +133,11 @@ function CashForm({ transaction, onUpdated }: {
             value={values.projectId}
             onChange={(projectId) => setValues((current) => ({ ...current, projectId }))}
           />
+          {values.type === 'out' ? (
+            <SelectField id="cash-category" label="Kategori" value={values.category} onChange={update('category')}>
+              <CategoryOptions emptyLabel="Belum dikategorikan" />
+            </SelectField>
+          ) : null}
           <Field
             id="cash-note"
             label="Keterangan (opsional)"
@@ -314,7 +321,17 @@ export function CashTab() {
             }
             columns={[
               { header: 'Tanggal', cell: (row) => shortDate(row.date) },
-              { header: 'Keterangan', cell: (row) => row.note || '-' },
+              {
+                header: 'Keterangan',
+                cell: (row) => (
+                  <div>
+                    <p>{row.note || '-'}</p>
+                    {row.category ? (
+                      <p className="mt-0.5 text-xs text-slate-500">{SPENDING_CATEGORY_LABEL[row.category]}</p>
+                    ) : null}
+                  </div>
+                ),
+              },
               { header: 'Proyek', cell: (row) => cashProjectName(row) },
               { header: 'Akun lawan', cell: (row) => accountText(row) },
               {

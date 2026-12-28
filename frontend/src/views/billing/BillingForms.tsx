@@ -43,6 +43,7 @@ import {
 } from '../../models/lookupApi'
 import { errorMessage } from '../../shared/errorMessage'
 import { rupiah } from '../../shared/format'
+import { CategoryOptions } from '../components/CategoryOptions'
 import { Button, ErrorNote, Field, SuccessNote } from '../components/Form'
 import { SelectField } from '../components/RecordControls'
 import { SearchSelect } from '../components/SearchSelect'
@@ -479,6 +480,7 @@ export function PayableForm({ record, onSaved, onCancel }: FormProps<Payable>) {
     setValues((current) => ({
       ...current,
       purchaseOrderId,
+      category: current.category || (purchaseOrderId === '' ? '' : 'consumable'),
       projectId: current.projectId || (order?.projectId ?? ''),
       reference: current.reference || (order?.number ?? ''),
     }))
@@ -528,6 +530,9 @@ export function PayableForm({ record, onSaved, onCancel }: FormProps<Payable>) {
           initial={knownOption(record?.projectId, record?.projectName)}
           onChange={(projectId) => setValues((current) => ({ ...current, projectId }))}
         />
+        <SelectField id={`${idPrefix}-category`} label="Kategori" value={values.category} onChange={change('category')}>
+          <CategoryOptions emptyLabel="Belum dikategorikan" />
+        </SelectField>
         <Field
           id={`${idPrefix}-reference`}
           label="Referensi"

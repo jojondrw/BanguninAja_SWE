@@ -12,6 +12,8 @@ import (
 const (
 	cashIn              = "in"
 	cashOut             = "out"
+	constructionAccount = "5100"
+	constructionNote    = "Termin kontraktor"
 	ledgerMonths        = 18
 	resetLookbackMonths = 36
 
@@ -29,6 +31,11 @@ type cashSeed struct {
 	project   string
 	amount    int64
 	note      string
+}
+
+type cashPlan struct {
+	cashSeed
+	category string
 }
 
 type budgetSeed struct {
@@ -52,7 +59,7 @@ func companyCashNotes(today time.Time) []string {
 	return notes
 }
 
-func (s *seeder) cashSchedule() []cashSeed {
+func (s *seeder) cashSchedule() []cashPlan {
 	schedule := []cashSeed{
 		{ledgerMonths, 2, cashIn, "3100", "", 25_000_000_000, openingCapitalNote},
 		{ledgerMonths - 1, 10, cashIn, "2300", projectGriyaAsri, 10_000_000_000, bankLoanNote},
@@ -66,7 +73,7 @@ func (s *seeder) cashSchedule() []cashSeed {
 		schedule = append(schedule, s.monthlyCash(monthsAgo)...)
 		schedule = append(schedule, s.portfolioMonthlyCash(monthsAgo)...)
 	}
-	return schedule
+	return assignSpendingCategories(schedule)
 }
 
 func (s *seeder) monthlyCash(monthsAgo int) []cashSeed {
@@ -112,7 +119,7 @@ func (s *seeder) seedFinance() error {
 	return nil
 }
 
-func (s *seeder) seedCash(seed cashSeed) error {
+func (s *seeder) seedCash(seed cashPlan) error {
 	accountID, err := s.reference("account", seed.account)
 	if err != nil {
 		return err
@@ -124,7 +131,7 @@ func (s *seeder) seedCash(seed cashSeed) error {
 	_, _, err = s.ensure("cash_transaction", map[string]any{"note": seed.note}, func() (uuid.UUID, error) {
 		response, err := s.services.finance.CreateCashTransaction(s.ctx, finance.CashTransactionRequest{
 			Date: s.monthDay(seed.monthsAgo, seed.day), Type: seed.kind, AccountID: accountID,
-			ProjectID: projectID, Amount: seed.amount, Note: seed.note,
+			ProjectID: projectID, Amount: seed.amount, Note: seed.note, Category: seed.category,
 		})
 		return response.ID, err
 	})

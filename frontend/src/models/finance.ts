@@ -1,3 +1,5 @@
+import type { SpendingCategory } from './spending'
+
 export interface Budget {
   id: string
   projectId: string
@@ -26,6 +28,7 @@ export interface CashTransaction {
   projectName?: string
   amount: number
   note: string
+  category: SpendingCategory
   // Jurnal otomatis milik transaksi ini. null hanya untuk transaksi lama yang
   // belum diisi ulang oleh cmd/migrate.
   journalEntryId: string | null
@@ -82,6 +85,7 @@ export interface CashTransactionRequest {
   projectId?: string
   amount: number
   note: string
+  category?: SpendingCategory
 }
 
 export interface CashTransactionFormValues {
@@ -90,6 +94,7 @@ export interface CashTransactionFormValues {
   accountId: string
   amount: string
   note: string
+  category: SpendingCategory
 }
 
 // Batas panjang mengikuti tag binding CashTransactionRequest di backend.
@@ -122,7 +127,7 @@ export function toInputDate(date: Date): string {
 }
 
 export function emptyCashTransactionForm(today: Date): CashTransactionFormValues {
-  return { date: toInputDate(today), type: 'out', accountId: '', amount: '', note: '' }
+  return { date: toInputDate(today), type: 'out', accountId: '', amount: '', note: '', category: '' }
 }
 
 export function toCashTransactionRequest(
@@ -136,6 +141,7 @@ export function toCashTransactionRequest(
     projectId,
     amount: Number(values.amount),
     note: values.note.trim(),
+    category: values.type === 'out' ? values.category : '',
   }
 }
 

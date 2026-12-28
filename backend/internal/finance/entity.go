@@ -7,6 +7,7 @@ import (
 
 	"github.com/nathanaelmosesES/BanguninAjaApp/backend/internal/shared/database"
 	"github.com/nathanaelmosesES/BanguninAjaApp/backend/internal/shared/entity"
+	"github.com/nathanaelmosesES/BanguninAjaApp/backend/internal/shared/spending"
 )
 
 type Budget struct {
@@ -29,6 +30,7 @@ type CashTransaction struct {
 	ProjectID *uuid.UUID `gorm:"type:uuid;index:idx_cash_transaction_project"`
 	Amount    int64      `gorm:"not null;default:0"`
 	Note      string     `gorm:"type:varchar(200)"`
+	Category  string     `gorm:"type:varchar(20);not null;default:''"`
 
 	BillingPaymentID *uuid.UUID `gorm:"type:uuid;uniqueIndex:uq_cash_transaction_billing_payment"`
 }
@@ -87,6 +89,7 @@ func Constraints() []string {
 		database.Check("budget", "year", "year BETWEEN 2000 AND 2100"),
 		database.Check("cash_transaction", "type", "type IN ('in','out')"),
 		database.Check("cash_transaction", "amount", "amount > 0"),
+		database.Check("cash_transaction", "category", spending.CheckExpression+" AND (type = 'out' OR category = '')"),
 		database.Check("journal_entry", "cash_source", "cash_transaction_id IS NULL OR source = 'kas'"),
 		database.Check("journal_line", "value", "debit >= 0 AND kredit >= 0"),
 		database.Check("journal_line", "single_sided", "(debit = 0) <> (kredit = 0)"),

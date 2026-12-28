@@ -1,4 +1,5 @@
 import type { Page } from './common'
+import type { SpendingCategory } from './spending'
 
 export type ProjectStatus = 'planning' | 'ongoing' | 'on_hold' | 'completed' | 'cancelled'
 
@@ -292,6 +293,7 @@ export interface BudgetItem {
   phaseId: string | null
   code: string
   description: string
+  category: SpendingCategory
   volume: number
   unitOfMeasureId: string
   unitPrice: number
@@ -470,6 +472,7 @@ export interface BudgetItemRequest {
   phaseId: string | null
   code: string
   description: string
+  category: SpendingCategory
   volume: number
   unitOfMeasureId: string
   unitPrice: number
@@ -479,6 +482,7 @@ export interface BudgetItemFormValues {
   phaseId: string
   code: string
   description: string
+  category: SpendingCategory
   volume: string
   unitOfMeasureId: string
   unitPrice: string
@@ -488,6 +492,7 @@ export const EMPTY_BUDGET_ITEM_FORM: BudgetItemFormValues = {
   phaseId: '',
   code: '',
   description: '',
+  category: '',
   volume: '',
   unitOfMeasureId: '',
   unitPrice: '',
@@ -504,6 +509,7 @@ export function budgetItemFormValues(item: BudgetItem): BudgetItemFormValues {
     phaseId: item.phaseId ?? '',
     code: item.code,
     description: item.description,
+    category: item.category,
     volume: String(item.volume),
     unitOfMeasureId: item.unitOfMeasureId,
     unitPrice: String(item.unitPrice),
@@ -515,6 +521,7 @@ export function toBudgetItemRequest(values: BudgetItemFormValues): BudgetItemReq
     phaseId: values.phaseId === '' ? null : values.phaseId,
     code: values.code.trim(),
     description: values.description.trim(),
+    category: values.category,
     volume: values.volume === '' ? 0 : Number(values.volume),
     unitOfMeasureId: values.unitOfMeasureId,
     unitPrice: values.unitPrice === '' ? 0 : Number(values.unitPrice),

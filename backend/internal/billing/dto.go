@@ -98,6 +98,7 @@ type PayableRequest struct {
 	VendorID        uuid.UUID  `json:"vendorId" binding:"required"`
 	ProjectID       *uuid.UUID `json:"projectId"`
 	PurchaseOrderID *uuid.UUID `json:"purchaseOrderId"`
+	Category        string     `json:"category" binding:"omitempty,oneof=consumable labor rental subcontract other"`
 	Reference       string     `json:"reference" binding:"required,max=60"`
 	DueDate         time.Time  `json:"dueDate" binding:"required"`
 	Amount          int64      `json:"amount" binding:"required,gt=0"`
@@ -120,6 +121,7 @@ type PayableResponse struct {
 	ProjectName         *string    `json:"projectName"`
 	PurchaseOrderID     *uuid.UUID `json:"purchaseOrderId"`
 	PurchaseOrderNumber *string    `json:"purchaseOrderNumber"`
+	Category            string     `json:"category"`
 	Reference           string     `json:"reference"`
 	DueDate             time.Time  `json:"dueDate"`
 	Amount              int64      `json:"amount"`
@@ -263,6 +265,7 @@ func newPayableResponse(row PayableRow, today time.Time) PayableResponse {
 		ProjectName:         row.ProjectName,
 		PurchaseOrderID:     payable.PurchaseOrderID,
 		PurchaseOrderNumber: row.PurchaseOrderNumber,
+		Category:            payable.Category,
 		Reference:           payable.Reference,
 		DueDate:             payable.DueDate,
 		Amount:              payable.Amount,
