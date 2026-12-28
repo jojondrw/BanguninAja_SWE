@@ -105,6 +105,8 @@ erDiagram
     project ||--o{ project_progress : "riwayat progres"
     project ||--o{ daily_report : "laporan harian"
     users |o--o{ daily_report : "dibuat oleh"
+    project ||--o{ project_evaluation : "monev"
+    users |o--o{ project_evaluation : "dicatat oleh"
     project ||--o| construction_contract : "kontrak kontraktor"
     vendor ||--o{ construction_contract : "kontraktor"
     project ||--o{ payment_term : "termin"
@@ -166,6 +168,18 @@ erDiagram
         varchar equipment
         text work_done
         text issues
+        uuid created_by FK
+    }
+    project_evaluation {
+        uuid id PK
+        uuid project_id FK
+        date evaluated_on "unik per proyek"
+        numeric planned_progress "boleh kosong"
+        int actual_progress
+        bigint budget_value "disalin saat monev dicatat"
+        bigint realized_value "disalin saat monev dicatat"
+        text findings
+        text follow_up
         uuid created_by FK
     }
     construction_contract {

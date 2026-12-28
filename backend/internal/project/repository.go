@@ -120,6 +120,13 @@ type Repository interface {
 	CreateDailyReport(ctx context.Context, report *DailyReport) error
 	SaveDailyReport(ctx context.Context, report *DailyReport) error
 	DeleteDailyReport(ctx context.Context, projectID, id uuid.UUID) error
+	ListEvaluations(ctx context.Context, projectID uuid.UUID) ([]ProjectEvaluation, error)
+	FindEvaluation(ctx context.Context, projectID, id uuid.UUID) (ProjectEvaluation, error)
+	CreateEvaluation(ctx context.Context, evaluation *ProjectEvaluation) error
+	SaveEvaluation(ctx context.Context, evaluation *ProjectEvaluation) error
+	DeleteEvaluation(ctx context.Context, projectID, id uuid.UUID) error
+	ListBudgetYears(ctx context.Context, projectID uuid.UUID, until time.Time) ([]BudgetYear, error)
+	SumUnbudgetedCashOut(ctx context.Context, projectID uuid.UUID, until time.Time) (int64, error)
 	ListPaymentTerms(ctx context.Context, projectID uuid.UUID) ([]PaymentTermRow, error)
 	FindPaymentTerm(ctx context.Context, projectID, id uuid.UUID) (PaymentTerm, error)
 	CreatePaymentTerm(ctx context.Context, term *PaymentTerm) error

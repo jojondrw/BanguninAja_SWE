@@ -83,6 +83,11 @@ func (m *Module) RegisterRoutes(router gin.IRouter) {
 	project.PUT("/daily-reports/:childId", m.controller.UpdateDailyReport)
 	project.DELETE("/daily-reports/:childId", m.controller.DeleteDailyReport)
 
+	project.GET("/evaluations", m.controller.RequireFinanceRead, m.controller.ListEvaluations)
+	project.POST("/evaluations", m.controller.RequireFinanceRead, m.controller.CreateEvaluation)
+	project.PUT("/evaluations/:childId", m.controller.RequireFinanceRead, m.controller.UpdateEvaluation)
+	project.DELETE("/evaluations/:childId", m.controller.RequireFinanceRead, m.controller.DeleteEvaluation)
+	project.GET("/final-report", m.controller.RequireFinanceRead, m.controller.FinalReport)
 	project.GET("/site-photos", m.controller.ListSitePhotos)
 	project.POST("/site-photos", m.controller.CreateSitePhoto)
 	project.GET("/site-photos/:childId/file", m.controller.SitePhotoFile)

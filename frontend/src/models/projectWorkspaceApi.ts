@@ -1,6 +1,8 @@
 import { request } from '../shared/apiClient'
 import { toQueryString, type Page } from './common'
 import type { DailyReport, DailyReportPage, DailyReportRequest } from './dailyReport'
+import type { Evaluation, EvaluationFormValues, EvaluationOverview } from './evaluation'
+import { downloadFile } from './fileApi'
 import type { OwnerContractRequest, OwnerSchedule } from './ownerBilling'
 import type {
   ContractChangeRequest,
@@ -54,6 +56,19 @@ export const projectWorkspaceApi = {
 
   dailyReports: (projectId: string, page: number, pageSize: number) =>
     request<DailyReportPage>(`/projects/${projectId}/daily-reports${toQueryString({ page, pageSize })}`),
+
+  evaluations: (projectId: string) => request<EvaluationOverview>(`/projects/${projectId}/evaluations`),
+
+  createEvaluation: (projectId: string, body: EvaluationFormValues) =>
+    request<Evaluation>(`/projects/${projectId}/evaluations`, { method: 'POST', body }),
+
+  updateEvaluation: (projectId: string, evaluationId: string, body: EvaluationFormValues) =>
+    request<Evaluation>(`/projects/${projectId}/evaluations/${evaluationId}`, { method: 'PUT', body }),
+
+  deleteEvaluation: (projectId: string, evaluationId: string) =>
+    request<void>(`/projects/${projectId}/evaluations/${evaluationId}`, { method: 'DELETE' }),
+
+  finalReport: (projectId: string) => downloadFile(`/projects/${projectId}/final-report`, 'laporan-proyek.pdf'),
 
   paymentSchedule: (projectId: string) => request<PaymentSchedule>(`/projects/${projectId}/payment-schedule`),
 
