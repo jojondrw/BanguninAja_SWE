@@ -95,7 +95,7 @@ func (ProjectMember) TableName() string {
 }
 
 func Entities() []any {
-	return []any{&Project{}, &ProjectPhase{}, &BudgetItem{}, &ProgressSnapshot{}, &DailyReport{}, &ConstructionContract{}, &PaymentTerm{}, &ContractChange{}, &Permit{}, &ProjectMember{}, &OwnerContract{}, &OwnerTerm{}, &SitePhoto{}}
+	return []any{&Project{}, &ProjectPhase{}, &BudgetItem{}, &ProgressSnapshot{}, &DailyReport{}, &ConstructionContract{}, &PaymentTerm{}, &ContractChange{}, &Permit{}, &ProjectMember{}, &OwnerContract{}, &OwnerTerm{}, &SitePhoto{}, &ProjectEvaluation{}}
 }
 
 func Indexes() []string {
@@ -117,6 +117,8 @@ func Constraints() []string {
 		database.ForeignKey("project_progress", "project_id", "project", database.DeleteCascade),
 		database.ForeignKey("daily_report", "project_id", "project", database.DeleteCascade),
 		database.ForeignKey("daily_report", "created_by", "users", database.DeleteSetNull),
+		database.ForeignKey("project_evaluation", "project_id", "project", database.DeleteCascade),
+		database.ForeignKey("project_evaluation", "created_by", "users", database.DeleteSetNull),
 		database.ForeignKey("site_photo", "project_id", "project", database.DeleteCascade),
 		database.ForeignKey("site_photo", "created_by", "users", database.DeleteSetNull),
 		database.ForeignKey("construction_contract", "project_id", "project", database.DeleteCascade),
@@ -146,6 +148,7 @@ func Constraints() []string {
 		database.Check("permit", "status", "status IN ('submitted','issued','expired','rejected')"),
 		database.Check("project_progress", "progress", "progress BETWEEN 0 AND 100"),
 		database.Check("daily_report", "weather", "weather_morning IN ('sunny','cloudy','drizzle','rain','heavy_rain') AND weather_afternoon IN ('sunny','cloudy','drizzle','rain','heavy_rain')"),
+		database.Check("project_evaluation", "progress", "actual_progress BETWEEN 0 AND 100 AND planned_progress BETWEEN 0 AND 100"),
 		database.Check("daily_report", "workers", "workers >= 0"),
 		database.Check("construction_contract", "value", "value > 0"),
 		database.Check("construction_contract", "retention", "retention_percent BETWEEN 0 AND 10"),
@@ -167,6 +170,7 @@ func Constraints() []string {
 		database.Unique("budget_item", "project_code", "project_id, code"),
 		database.Unique("project_progress", "project_day", "project_id, recorded_on"),
 		database.Unique("daily_report", "project_day", "project_id, report_date"),
+		database.Unique("project_evaluation", "project_day", "project_id, evaluated_on"),
 		database.Unique("contract_change", "project_sequence", "project_id, sequence"),
 		database.Unique("project_member", "user_project", "user_id, project_id"),
 	}

@@ -90,6 +90,11 @@ type Service interface {
 	CreateDailyReport(ctx context.Context, projectID, actorID uuid.UUID, request DailyReportRequest) (DailyReportResponse, error)
 	UpdateDailyReport(ctx context.Context, projectID, reportID uuid.UUID, request DailyReportRequest) (DailyReportResponse, error)
 	DeleteDailyReport(ctx context.Context, projectID, reportID uuid.UUID) error
+	ListEvaluations(ctx context.Context, projectID uuid.UUID) (EvaluationOverview, error)
+	CreateEvaluation(ctx context.Context, projectID, actorID uuid.UUID, request EvaluationRequest) (EvaluationResponse, error)
+	UpdateEvaluation(ctx context.Context, projectID, evaluationID uuid.UUID, request EvaluationRequest) (EvaluationResponse, error)
+	DeleteEvaluation(ctx context.Context, projectID, evaluationID uuid.UUID) error
+	FinalReport(ctx context.Context, projectID uuid.UUID) (FinalReportFile, error)
 	ListSitePhotos(ctx context.Context, projectID uuid.UUID) ([]SitePhotoResponse, error)
 	CreateSitePhoto(ctx context.Context, projectID, actorID uuid.UUID, upload SitePhotoUpload) (SitePhotoResponse, error)
 	SitePhotoFile(ctx context.Context, projectID, photoID uuid.UUID) (SitePhotoFile, error)
