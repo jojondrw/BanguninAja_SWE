@@ -72,9 +72,9 @@ func coreProjects() []projectSeed {
 	return []projectSeed{
 		{
 			code: projectGriyaAsri, name: "Perumahan Griya Asri Bandung", region: "3273", kind: "Perumahan",
-			status: "ongoing", startMonth: -11, endMonth: 9, contractValue: 48_500_000_000,
+			status: "ongoing", startMonth: -17, endMonth: 9, contractValue: 48_500_000_000,
 			phases: []phaseSeed{
-				{"Pematangan lahan & cut and fill", -11, -8, 100},
+				{"Pematangan lahan & cut and fill", -17, -8, 100},
 				{"Jalan lingkungan & drainase", -9, -3, 85},
 				{"Pembangunan unit tahap 1 (Blok A)", -7, 1, 70},
 				{"Pembangunan unit tahap 2 (Blok B)", -2, 6, 25},
@@ -89,9 +89,9 @@ func coreProjects() []projectSeed {
 				{"4.1", "Instalasi listrik & air bersih kawasan", 1, "ls", 1_350_000_000, 4},
 			},
 			permits: []permitSeed{
-				{"PKKPR", "PKKPR-3273-0412-2025", -340, 3, "issued"},
-				{"Persetujuan Bangunan Gedung (PBG)", "PBG-327301-0188-2025", -300, 5, "issued"},
-				{"Persetujuan Lingkungan (UKL-UPL)", "UKL-UPL/DLH-BDG/077/2025", -320, 5, "issued"},
+				{"PKKPR", "PKKPR-3273-0412-2025", -600, 3, "issued"},
+				{"Persetujuan Bangunan Gedung (PBG)", "PBG-327301-0188-2025", -560, 5, "issued"},
+				{"Persetujuan Lingkungan (UKL-UPL)", "UKL-UPL/DLH-BDG/077/2025", -580, 5, "issued"},
 				{"Sertifikat Laik Fungsi (SLF) Blok A", "SLF-327301-PENGAJUAN-014", -15, 0, "submitted"},
 			},
 		},
@@ -116,10 +116,10 @@ func coreProjects() []projectSeed {
 		},
 		{
 			code: projectHospital, name: "Rumah Sakit Ibu & Anak Cirebon", region: "3274", kind: "Rumah Sakit",
-			status: "ongoing", startMonth: -9, endMonth: 8, contractValue: 67_000_000_000,
+			status: "ongoing", startMonth: -17, endMonth: 8, contractValue: 67_000_000_000,
 			phases: []phaseSeed{
-				{"Pekerjaan persiapan", -9, -8, 100},
-				{"Pondasi bore pile & basement", -8, -5, 100},
+				{"Pekerjaan persiapan", -17, -12, 100},
+				{"Pondasi bore pile & basement", -12, -5, 100},
 				{"Struktur lantai 1–4", -5, 1, 55},
 				{"MEP & instalasi gas medis", -1, 5, 10},
 				{"Arsitektur & interior", 3, 8, 0},
@@ -132,8 +132,8 @@ func coreProjects() []projectSeed {
 				{"3.2", "Instalasi listrik & genset", 1, "ls", 5_200_000_000, 3},
 			},
 			permits: []permitSeed{
-				{"Persetujuan Bangunan Gedung (PBG)", "PBG-327401-0051-2025", -280, 5, "issued"},
-				{"Persetujuan Lingkungan (AMDAL)", "AMDAL/DLH-CRB/019/2025", -300, 5, "issued"},
+				{"Persetujuan Bangunan Gedung (PBG)", "PBG-327401-0051-2025", -560, 5, "issued"},
+				{"Persetujuan Lingkungan (AMDAL)", "AMDAL/DLH-CRB/019/2025", -580, 5, "issued"},
 				{"Rekomendasi Dinas Kesehatan", "DINKES-CRB/REK/442/2026", -60, 2, "issued"},
 			},
 		},
