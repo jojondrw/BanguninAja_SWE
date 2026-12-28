@@ -37,6 +37,19 @@ export async function sendForm<T>(path: string, method: 'POST' | 'PUT', body: Fo
   return ((await response.json()) as { data: T }).data
 }
 
+export interface DownloadedFile {
+  blob: Blob
+  fileName: string
+}
+
+const FILE_NAME_PATTERN = /filename\*?=(?:UTF-8'')?"?([^";]+)"?/i
+
+export async function downloadFile(path: string, fallbackName: string): Promise<DownloadedFile> {
+  const response = await successful(path)
+  const match = response.headers.get('Content-Disposition')?.match(FILE_NAME_PATTERN)
+  return { blob: await response.blob(), fileName: match ? decodeURIComponent(match[1]) : fallbackName }
+}
+
 export async function readFile(path: string): Promise<Blob> {
   return (await successful(path)).blob()
 }

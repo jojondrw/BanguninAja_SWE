@@ -16,6 +16,7 @@ import { StatusChip } from './project/StatusChip'
 import { PanelToggle, ProgressMeter } from './project/parts'
 import { ProjectDeleteCard } from './project/ProjectDeleteCard'
 import { ProjectEditCard } from './project/ProjectEditCard'
+import { ProjectEvaluationTab } from './project/ProjectEvaluationTab'
 import { ProjectFieldTab } from './project/ProjectFieldTab'
 import { ProjectFinanceTab } from './project/ProjectFinanceTab'
 import { ProjectSiteTab } from './project/ProjectSiteTab'
@@ -24,7 +25,7 @@ import { ProjectSummaryTab } from './project/ProjectSummaryTab'
 import { ProjectTeamTab } from './project/ProjectTeamTab'
 import { Money, MoneyText } from './components/Money'
 
-type WorkspaceTab = 'ringkasan' | 'lapangan' | 'tim' | 'lokasi' | 'keuangan'
+type WorkspaceTab = 'ringkasan' | 'lapangan' | 'tim' | 'lokasi' | 'keuangan' | 'evaluasi'
 
 const TABS: readonly TabItem<WorkspaceTab>[] = [
   { id: 'ringkasan', label: 'Ringkasan' },
@@ -32,6 +33,7 @@ const TABS: readonly TabItem<WorkspaceTab>[] = [
   { id: 'tim', label: 'Tim' },
   { id: 'lokasi', label: 'Analisis Lokasi' },
   { id: 'keuangan', label: 'Keuangan' },
+  { id: 'evaluasi', label: 'Evaluasi' },
 ]
 
 const DEFAULT_TAB: WorkspaceTab = 'ringkasan'
@@ -86,7 +88,7 @@ export function ProjectWorkspacePage() {
   const canReadFinance = useCan('finance', 'read')
   // Tab yang datanya dari modul lain hanya tampil kalau peran boleh membacanya.
   const tabs = TABS.filter(
-    (item) => (item.id !== 'lokasi' || canReadLocations) && (item.id !== 'keuangan' || canReadFinance),
+    (item) => (item.id !== 'lokasi' || canReadLocations) && ((item.id !== 'keuangan' && item.id !== 'evaluasi') || canReadFinance),
   )
   const requestedTab = toTab(searchParams.get(TAB_PARAM))
   const tab = tabs.some((item) => item.id === requestedTab) ? requestedTab : DEFAULT_TAB
@@ -173,6 +175,7 @@ export function ProjectWorkspacePage() {
               <ProjectSiteTab project={data} />
             </AccessScope>
           ) : null}
+          {tab === 'evaluasi' ? <ProjectEvaluationTab project={data} /> : null}
           {tab === 'keuangan' ? (
             <AccessScope module="finance">
               <ProjectFinanceTab project={data} />

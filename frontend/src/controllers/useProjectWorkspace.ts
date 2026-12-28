@@ -1,6 +1,7 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import { toDailyReportRequest, type DailyReportFormValues } from '../models/dailyReport'
+import type { EvaluationFormValues } from '../models/evaluation'
 import {
   toContractChangeRequest,
   toContractRequest,
@@ -39,6 +40,7 @@ import {
   type ProjectStatus,
 } from '../models/project'
 import { projectWorkspaceApi, regionApi } from '../models/projectWorkspaceApi'
+import { saveFile } from '../shared/saveFile'
 import {
   BUDGETS_KEY,
   CASH_FLOW_KEY,
@@ -342,6 +344,39 @@ export function useDeleteDailyReport(projectId: string) {
   })
 }
 
+export function useEvaluations(projectId: string) {
+  return useQuery({
+    queryKey: detailKey(projectId, 'evaluations'),
+    queryFn: () => projectWorkspaceApi.evaluations(projectId),
+    ...DATA_QUERY,
+  })
+}
+
+// Tanpa id berarti catatan baru, dengan id berarti ubah catatan yang ada.
+export function useSaveEvaluation(projectId: string) {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: ({ id, values }: { id: string | null; values: EvaluationFormValues }) =>
+      id === null
+        ? projectWorkspaceApi.createEvaluation(projectId, values)
+        : projectWorkspaceApi.updateEvaluation(projectId, id, values),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: detailKey(projectId, 'evaluations') }),
+  })
+}
+
+export function useDeleteEvaluation(projectId: string) {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: (evaluationId: string) => projectWorkspaceApi.deleteEvaluation(projectId, evaluationId),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: detailKey(projectId, 'evaluations') }),
+  })
+}
+
+export function useDownloadFinalReport(projectId: string) {
+  return useMutation({ mutationFn: async () => saveFile(await projectWorkspaceApi.finalReport(projectId)) })
+}
 
 export function usePaymentSchedule(projectId: string) {
   return useQuery({
