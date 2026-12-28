@@ -147,6 +147,7 @@ erDiagram
         uuid phase_id FK "boleh kosong"
         varchar code
         varchar description
+        varchar category "consumable, labor, rental, subcontract, other, kosong"
         numeric volume
         uuid unit_of_measure_id FK
         bigint unit_price
@@ -284,6 +285,7 @@ erDiagram
         uuid project_id FK
         bigint amount
         text note
+        varchar category "hanya kas keluar; kas dari tagihan ikut payable"
     }
     journal_entry {
         uuid id PK
@@ -328,6 +330,7 @@ erDiagram
         uuid vendor_id FK
         uuid project_id FK
         uuid purchase_order_id FK
+        varchar category "bawaan consumable bila dari pesanan"
         varchar reference
         date due_date
         bigint amount

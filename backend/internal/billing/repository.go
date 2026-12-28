@@ -229,6 +229,7 @@ type Repository interface {
 	FindPaymentProof(ctx context.Context, paymentID uuid.UUID) (PaymentProof, error)
 	LinkPayments(ctx context.Context, invoiceID, receivableID uuid.UUID) error
 	BackfillPayments(ctx context.Context) (int64, error)
+	BackfillPayableCategories(ctx context.Context) (int64, error)
 	ListUnreconciledPairs(ctx context.Context, offset, limit int) ([]ReconciliationRow, int64, error)
 
 	CreateOnchainRequest(ctx context.Context, request *OnchainRequest) error
@@ -441,6 +442,11 @@ func (r *gormRepository) BackfillPayments(ctx context.Context) (int64, error) {
 		inserted += result.RowsAffected
 	}
 	return inserted, nil
+}
+
+func (r *gormRepository) BackfillPayableCategories(ctx context.Context) (int64, error) {
+	result := r.db.WithContext(ctx).Exec(backfillPayableCategories)
+	return result.RowsAffected, database.Translate(result.Error)
 }
 
 func (r *gormRepository) ListUnreconciledPairs(ctx context.Context, offset, limit int) ([]ReconciliationRow, int64, error) {

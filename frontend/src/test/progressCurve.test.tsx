@@ -67,6 +67,7 @@ describe('tahap pada form item RAB', () => {
       phaseId: 'tahap-struktur',
       code: '2.1',
       description: 'Beton struktur',
+      category: 'consumable',
       volume: 10,
       unitOfMeasureId: 'm3',
       unitPrice: 1_000,

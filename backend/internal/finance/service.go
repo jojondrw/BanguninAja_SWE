@@ -11,6 +11,7 @@ import (
 	"github.com/nathanaelmosesES/BanguninAjaApp/backend/internal/shared/apperror"
 	"github.com/nathanaelmosesES/BanguninAjaApp/backend/internal/shared/database"
 	"github.com/nathanaelmosesES/BanguninAjaApp/backend/internal/shared/pagination"
+	"github.com/nathanaelmosesES/BanguninAjaApp/backend/internal/shared/spending"
 )
 
 const (
@@ -450,4 +451,8 @@ func applyCashTransactionRequest(transaction *CashTransaction, request CashTrans
 	transaction.ProjectID = request.ProjectID
 	transaction.Amount = request.Amount
 	transaction.Note = strings.TrimSpace(request.Note)
+	transaction.Category = spending.Uncategorized
+	if request.Type == cashOut {
+		transaction.Category = request.Category
+	}
 }

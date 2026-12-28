@@ -7,6 +7,7 @@ import (
 
 	"github.com/nathanaelmosesES/BanguninAjaApp/backend/internal/shared/database"
 	"github.com/nathanaelmosesES/BanguninAjaApp/backend/internal/shared/entity"
+	"github.com/nathanaelmosesES/BanguninAjaApp/backend/internal/shared/spending"
 )
 
 type Invoice struct {
@@ -48,6 +49,7 @@ type Payable struct {
 	VendorID        uuid.UUID  `gorm:"type:uuid;not null;index:idx_payable_vendor"`
 	ProjectID       *uuid.UUID `gorm:"type:uuid;index:idx_payable_project"`
 	PurchaseOrderID *uuid.UUID `gorm:"type:uuid;index:idx_payable_purchase_order"`
+	Category        string     `gorm:"type:varchar(20);not null;default:''"`
 	Reference       string     `gorm:"type:varchar(60);not null"`
 	DueDate         time.Time  `gorm:"type:date;not null;index:idx_payable_due_date"`
 	Amount          int64      `gorm:"not null;default:0"`
@@ -148,6 +150,7 @@ func Constraints() []string {
 		database.Check("invoice", "status", statuses),
 		database.Check("receivable", "status", statuses),
 		database.Check("payable", "status", statuses),
+		database.Check("payable", "category", spending.CheckExpression),
 		database.Check("invoice", "amount", "amount >= 0 AND paid_amount >= 0 AND paid_amount <= amount"),
 		database.Check("receivable", "amount", "amount >= 0 AND paid_amount >= 0 AND paid_amount <= amount"),
 		database.Check("payable", "amount", "amount >= 0 AND paid_amount >= 0 AND paid_amount <= amount"),

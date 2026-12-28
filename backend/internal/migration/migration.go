@@ -110,6 +110,12 @@ func backfill(db *gorm.DB) error {
 	}
 	slog.Info("billing payment history ready", slog.Int64("backfilled", payments))
 
+	categorized, err := billing.BackfillPayableCategories(context.Background(), billing.NewRepository(db, nil))
+	if err != nil {
+		return err
+	}
+	slog.Info("payable categories ready", slog.Int64("backfilled", categorized))
+
 	projects, err := project.RefreshAllProgress(context.Background(), project.NewRepository(db, nil), duedate.Today(time.Now()))
 	if err != nil {
 		return err

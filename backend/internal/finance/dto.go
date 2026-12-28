@@ -42,6 +42,7 @@ type CashTransactionRequest struct {
 	ProjectID *uuid.UUID `json:"projectId"`
 	Amount    int64      `json:"amount" binding:"required,gt=0"`
 	Note      string     `json:"note" binding:"max=200"`
+	Category  string     `json:"category" binding:"omitempty,oneof=consumable labor rental subcontract other"`
 }
 
 type CashTransactionQuery struct {
@@ -64,6 +65,7 @@ type CashTransactionResponse struct {
 	ProjectName    string     `json:"projectName,omitempty"`
 	Amount         int64      `json:"amount"`
 	Note           string     `json:"note"`
+	Category       string     `json:"category"`
 	JournalEntryID *uuid.UUID `json:"journalEntryId"`
 	CreatedAt      time.Time  `json:"createdAt"`
 	UpdatedAt      time.Time  `json:"updatedAt"`
@@ -202,6 +204,7 @@ func newCashTransactionResponse(row CashTransactionRow) CashTransactionResponse 
 		ProjectName:    row.ProjectName,
 		Amount:         row.Amount,
 		Note:           row.Note,
+		Category:       row.Category,
 		JournalEntryID: row.JournalEntryID,
 		CreatedAt:      row.CreatedAt,
 		UpdatedAt:      row.UpdatedAt,

@@ -27,6 +27,8 @@ import { Bar, Card, Empty, Kpi, KpiRow, LoadFailed, Loading, Table } from '../co
 import { Button, ErrorNote, Field, SelectField, SuccessNote } from '../components/Form'
 import { SearchSelect } from '../components/SearchSelect'
 import { Chip, FormSection } from './parts'
+import { CategoryOptions } from '../components/CategoryOptions'
+import { CategoryAbsorptionCard } from './CategoryAbsorptionCard'
 import { ContractChangesCard } from './ContractChangesCard'
 import { ClaimApprovalCard } from './ClaimApprovalCard'
 import { WageProofCard } from './WageProofCard'
@@ -97,6 +99,8 @@ export function ProjectFinanceTab({ project }: { project: Project }) {
           ) : null}
         </Card>
       </div>
+
+      <CategoryAbsorptionCard project={project} />
 
       <OwnerBillingCard project={project} />
       <ClaimApprovalCard project={project} />
@@ -232,7 +236,12 @@ function CashTransactionForm({ projectId }: { projectId: string }) {
             value={values.amount}
             onChange={update('amount')}
           />
-          <div className="md:col-span-2">
+          {values.type === 'out' ? (
+            <SelectField id="cash-category" label="Kategori" value={values.category} onChange={update('category')}>
+              <CategoryOptions emptyLabel="Belum dikategorikan" />
+            </SelectField>
+          ) : null}
+          <div className={values.type === 'out' ? undefined : 'md:col-span-2'}>
             <Field
               id="cash-note"
               label="Keterangan (opsional)"

@@ -86,6 +86,7 @@ type BudgetItemRequest struct {
 	PhaseID         *uuid.UUID `json:"phaseId"`
 	Code            string     `json:"code" binding:"required,max=20"`
 	Description     string     `json:"description" binding:"required,max=200"`
+	Category        string     `json:"category" binding:"omitempty,oneof=consumable labor rental subcontract other"`
 	Volume          float64    `json:"volume" binding:"min=0"`
 	UnitOfMeasureID uuid.UUID  `json:"unitOfMeasureId" binding:"required"`
 	UnitPrice       int64      `json:"unitPrice" binding:"min=0"`
@@ -102,6 +103,7 @@ type BudgetItemResponse struct {
 	PhaseID         *uuid.UUID `json:"phaseId"`
 	Code            string     `json:"code"`
 	Description     string     `json:"description"`
+	Category        string     `json:"category"`
 	Volume          float64    `json:"volume"`
 	UnitOfMeasureID uuid.UUID  `json:"unitOfMeasureId"`
 	UnitPrice       int64      `json:"unitPrice"`
@@ -259,6 +261,7 @@ func newBudgetItemResponse(item BudgetItem) BudgetItemResponse {
 		PhaseID:         item.PhaseID,
 		Code:            item.Code,
 		Description:     item.Description,
+		Category:        item.Category,
 		Volume:          item.Volume,
 		UnitOfMeasureID: item.UnitOfMeasureID,
 		UnitPrice:       item.UnitPrice,

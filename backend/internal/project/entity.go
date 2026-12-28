@@ -7,6 +7,7 @@ import (
 
 	"github.com/nathanaelmosesES/BanguninAjaApp/backend/internal/shared/database"
 	"github.com/nathanaelmosesES/BanguninAjaApp/backend/internal/shared/entity"
+	"github.com/nathanaelmosesES/BanguninAjaApp/backend/internal/shared/spending"
 )
 
 type Project struct {
@@ -47,6 +48,7 @@ type BudgetItem struct {
 	PhaseID         *uuid.UUID `gorm:"type:uuid;index:idx_budget_item_phase"`
 	Code            string     `gorm:"type:varchar(20);not null"`
 	Description     string     `gorm:"type:varchar(200);not null"`
+	Category        string     `gorm:"type:varchar(20);not null;default:''"`
 	Volume          float64    `gorm:"type:numeric(14,2);not null;default:0"`
 	UnitOfMeasureID uuid.UUID  `gorm:"type:uuid;not null;index:idx_budget_item_unit_of_measure"`
 	UnitPrice       int64      `gorm:"not null;default:0"`
@@ -144,6 +146,7 @@ func Constraints() []string {
 		database.Check("project", "date", "target_end_date IS NULL OR start_date IS NULL OR target_end_date >= start_date"),
 		database.Check("project_phase", "progress", "progress BETWEEN 0 AND 100"),
 		database.Check("budget_item", "volume", "volume >= 0"),
+		database.Check("budget_item", "category", spending.CheckExpression),
 		database.Check("budget_item", "unit_price", "unit_price >= 0"),
 		database.Check("permit", "status", "status IN ('submitted','issued','expired','rejected')"),
 		database.Check("project_progress", "progress", "progress BETWEEN 0 AND 100"),

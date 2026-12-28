@@ -2,6 +2,7 @@ import { toApiDate } from '../shared/localDate'
 import type { Page } from './common'
 import type { Budget, CashTransaction, CashTransactionRequest, CashType } from './finance'
 import type { AccountType } from './master'
+import type { SpendingCategory } from './spending'
 
 // Batas di bawah mengikuti tag binding di backend/internal/finance/dto.go.
 export const BUDGET_YEAR_MIN = 2000
@@ -77,10 +78,11 @@ export interface CashFormValues {
   projectId: string
   amount: string
   note: string
+  category: SpendingCategory
 }
 
 export function emptyCashForm(today: string): CashFormValues {
-  return { date: today, type: 'out', accountId: '', projectId: '', amount: '', note: '' }
+  return { date: today, type: 'out', accountId: '', projectId: '', amount: '', note: '', category: '' }
 }
 
 export function cashFormFrom(transaction: CashTransaction): CashFormValues {
@@ -91,6 +93,7 @@ export function cashFormFrom(transaction: CashTransaction): CashFormValues {
     projectId: transaction.projectId ?? '',
     amount: String(transaction.amount),
     note: transaction.note,
+    category: transaction.category,
   }
 }
 
@@ -104,6 +107,7 @@ export function toCashRequest(values: CashFormValues): CashTransactionRequest {
     projectId: values.projectId === '' ? undefined : values.projectId,
     amount: Number(values.amount),
     note: values.note.trim(),
+    category: values.type === 'out' ? values.category : '',
   }
 }
 
