@@ -48,8 +48,13 @@ func (s *service) FinalReport(ctx context.Context, projectID uuid.UUID) (FinalRe
 		return FinalReportFile{}, apperror.Internal(err)
 	}
 
+	quarters, err := s.quarterlyRealization(ctx, position.project, position.budgets)
+	if err != nil {
+		return FinalReportFile{}, err
+	}
+
 	var content bytes.Buffer
-	if err := export.WritePDF(&content, newFinalReport(position, unbudgeted, categoryAbsorptions(totals), evaluations, s.now())); err != nil {
+	if err := export.WritePDF(&content, newFinalReport(position, unbudgeted, quarters, categoryAbsorptions(totals), evaluations, s.now())); err != nil {
 		return FinalReportFile{}, apperror.Internal(err)
 	}
 	return FinalReportFile{Name: finalReportName(position), Content: content.Bytes()}, nil
@@ -63,7 +68,7 @@ func finalReportName(position projectPosition) string {
 	return fmt.Sprintf("laporan-%s-%s-%s.pdf", kind, strings.ToLower(position.project.Code), position.evaluation.Date.Format(time.DateOnly))
 }
 
-func newFinalReport(position projectPosition, unbudgeted int64, categories []CategoryAbsorption, evaluations []ProjectEvaluation, generatedAt time.Time) export.Document {
+func newFinalReport(position projectPosition, unbudgeted int64, quarters []QuarterRealization, categories []CategoryAbsorption, evaluations []ProjectEvaluation, generatedAt time.Time) export.Document {
 	title := interimReportTitle
 	if position.project.Status == statusCompleted {
 		title = finalReportTitle
@@ -75,6 +80,7 @@ func newFinalReport(position projectPosition, unbudgeted int64, categories []Cat
 		Sections: []export.Section{
 			finalSummarySection(position),
 			finalBudgetSection(position, unbudgeted),
+			finalQuarterSection(quarters),
 			finalCategorySection(categories),
 			finalPhaseSection(position),
 			finalEvaluationSection(evaluations),

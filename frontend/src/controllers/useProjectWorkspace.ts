@@ -150,6 +150,7 @@ export function useCreateCashTransaction(projectId: string) {
         queryClient.invalidateQueries({ queryKey: [CASH_FLOW_KEY] }),
         queryClient.invalidateQueries({ queryKey: [BUDGETS_KEY] }),
         queryClient.invalidateQueries({ queryKey: detailKey(projectId, 'budget-absorption') }),
+        queryClient.invalidateQueries({ queryKey: detailKey(projectId, 'quarterly-realization') }),
         queryClient.invalidateQueries({ queryKey: [JOURNAL_KEY] }),
         queryClient.invalidateQueries({ queryKey: [LEDGER_KEY] }),
       ]),
@@ -349,6 +350,14 @@ export function useBudgetAbsorption(projectId: string) {
   return useQuery({
     queryKey: detailKey(projectId, 'budget-absorption'),
     queryFn: () => projectWorkspaceApi.budgetAbsorption(projectId),
+    ...DATA_QUERY,
+  })
+}
+
+export function useQuarterlyRealization(projectId: string) {
+  return useQuery({
+    queryKey: detailKey(projectId, 'quarterly-realization'),
+    queryFn: () => projectWorkspaceApi.quarterlyRealization(projectId),
     ...DATA_QUERY,
   })
 }

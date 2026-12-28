@@ -3,6 +3,7 @@ import { toQueryString, type Page } from './common'
 import type { DailyReport, DailyReportPage, DailyReportRequest } from './dailyReport'
 import type { Evaluation, EvaluationFormValues, EvaluationOverview } from './evaluation'
 import { downloadFile } from './fileApi'
+import type { QuarterRealization } from './finance'
 import type { OwnerContractRequest, OwnerSchedule } from './ownerBilling'
 import type {
   ContractChangeRequest,
@@ -60,6 +61,9 @@ export const projectWorkspaceApi = {
 
   budgetAbsorption: (projectId: string) =>
     request<CategoryAbsorption[]>(`/projects/${projectId}/budget-absorption`),
+
+  quarterlyRealization: (projectId: string) =>
+    request<QuarterRealization[]>(`/projects/${projectId}/quarterly-realization`),
 
   evaluations: (projectId: string) => request<EvaluationOverview>(`/projects/${projectId}/evaluations`),
 

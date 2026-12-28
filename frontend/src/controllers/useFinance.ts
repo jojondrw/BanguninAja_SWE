@@ -13,7 +13,7 @@ import {
   type LedgerFilter,
 } from '../models/accounting'
 import { accountingApi } from '../models/accountingApi'
-import { BUDGETS_KEY, CASH_FLOW_KEY, CASH_TRANSACTIONS_KEY, DATA_QUERY } from './useErp'
+import { BUDGETS_KEY, CASH_FLOW_KEY, CASH_TRANSACTIONS_KEY, DATA_QUERY, PROJECTS_KEY } from './useErp'
 
 export const JOURNAL_KEY = 'journal-entries'
 export const LEDGER_KEY = 'ledger'
@@ -40,7 +40,11 @@ export function useCreateBudget() {
 
   return useMutation({
     mutationFn: (values: BudgetFormValues) => accountingApi.createBudget(toBudgetRequest(values)),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: [BUDGETS_KEY] }),
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: [BUDGETS_KEY] }),
+        queryClient.invalidateQueries({ queryKey: [PROJECTS_KEY] }),
+      ]),
   })
 }
 
@@ -50,7 +54,11 @@ export function useUpdateBudget() {
   return useMutation({
     mutationFn: ({ id, values }: { id: string; values: BudgetFormValues }) =>
       accountingApi.updateBudget(id, toBudgetRequest(values)),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: [BUDGETS_KEY] }),
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: [BUDGETS_KEY] }),
+        queryClient.invalidateQueries({ queryKey: [PROJECTS_KEY] }),
+      ]),
   })
 }
 
@@ -59,7 +67,11 @@ export function useDeleteBudget() {
 
   return useMutation({
     mutationFn: (id: string) => accountingApi.deleteBudget(id),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: [BUDGETS_KEY] }),
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: [BUDGETS_KEY] }),
+        queryClient.invalidateQueries({ queryKey: [PROJECTS_KEY] }),
+      ]),
   })
 }
 
@@ -93,6 +105,7 @@ function useRefreshCash() {
       queryClient.invalidateQueries({ queryKey: [CASH_TRANSACTIONS_KEY] }),
       queryClient.invalidateQueries({ queryKey: [CASH_FLOW_KEY] }),
       queryClient.invalidateQueries({ queryKey: [BUDGETS_KEY] }),
+      queryClient.invalidateQueries({ queryKey: [PROJECTS_KEY] }),
       queryClient.invalidateQueries({ queryKey: [JOURNAL_KEY] }),
       queryClient.invalidateQueries({ queryKey: [LEDGER_KEY] }),
     ])
