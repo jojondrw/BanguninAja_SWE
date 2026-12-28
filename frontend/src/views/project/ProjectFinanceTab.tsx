@@ -34,6 +34,7 @@ import { ClaimApprovalCard } from './ClaimApprovalCard'
 import { WageProofCard } from './WageProofCard'
 import { OwnerBillingCard } from './OwnerBillingCard'
 import { PaymentTermsCard } from './PaymentTermsCard'
+import { QuarterlyRealizationCard } from './QuarterlyRealizationCard'
 import { MonthlyLineChart } from '../components/MonthlyLineChart'
 
 const NO_BUDGETS: Budget[] = []
@@ -100,6 +101,7 @@ export function ProjectFinanceTab({ project }: { project: Project }) {
         </Card>
       </div>
 
+      <QuarterlyRealizationCard project={project} />
       <CategoryAbsorptionCard project={project} />
 
       <OwnerBillingCard project={project} />

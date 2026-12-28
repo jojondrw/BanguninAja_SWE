@@ -91,6 +91,7 @@ type Service interface {
 	UpdateDailyReport(ctx context.Context, projectID, reportID uuid.UUID, request DailyReportRequest) (DailyReportResponse, error)
 	DeleteDailyReport(ctx context.Context, projectID, reportID uuid.UUID) error
 	BudgetAbsorption(ctx context.Context, projectID uuid.UUID) ([]CategoryAbsorption, error)
+	QuarterlyRealization(ctx context.Context, projectID uuid.UUID) ([]QuarterRealization, error)
 	ListEvaluations(ctx context.Context, projectID uuid.UUID) (EvaluationOverview, error)
 	CreateEvaluation(ctx context.Context, projectID, actorID uuid.UUID, request EvaluationRequest) (EvaluationResponse, error)
 	UpdateEvaluation(ctx context.Context, projectID, evaluationID uuid.UUID, request EvaluationRequest) (EvaluationResponse, error)

@@ -19,6 +19,7 @@ type evaluationRepository struct {
 	budgets    []BudgetYear
 	unbudgeted int64
 	categories []CategoryTotal
+	quarters   []QuarterTotal
 	stored     []ProjectEvaluation
 	createErr  error
 	saved      *ProjectEvaluation
@@ -44,6 +45,10 @@ func (f *evaluationRepository) SumUnbudgetedCashOut(context.Context, uuid.UUID, 
 
 func (f *evaluationRepository) SumByCategory(context.Context, uuid.UUID, time.Time) ([]CategoryTotal, error) {
 	return f.categories, nil
+}
+
+func (f *evaluationRepository) SumByQuarter(context.Context, uuid.UUID, time.Time) ([]QuarterTotal, error) {
+	return f.quarters, nil
 }
 
 func (f *evaluationRepository) ListEvaluations(context.Context, uuid.UUID) ([]ProjectEvaluation, error) {
@@ -169,7 +174,7 @@ func TestFinalReportComparesPlanWithRealization(t *testing.T) {
 	if err != nil {
 		t.Fatalf("position: %v", err)
 	}
-	report := newFinalReport(position, 75, nil, repository.stored, evaluator.now())
+	report := newFinalReport(position, 75, nil, nil, repository.stored, evaluator.now())
 
 	if report.Title != "Laporan Akhir Proyek" || report.Filters != "PRJ-UJI Proyek Uji" {
 		t.Fatalf("got %q %q", report.Title, report.Filters)
@@ -187,7 +192,7 @@ func TestFinalReportComparesPlanWithRealization(t *testing.T) {
 	if len(budget.Rows) != 2 || budget.Total[1] != int64(1_000) || len(budget.Paragraphs) != 1 {
 		t.Fatalf("got budget section %+v", budget)
 	}
-	monev := report.Sections[4].Rows
+	monev := report.Sections[5].Rows
 	if monev[0][4] != "Pertama" || monev[0][1] != "40,5%" || monev[0][5] != "-" || monev[1][3] != "40%" {
 		t.Fatalf("evaluations must run from the oldest: %+v", monev)
 	}

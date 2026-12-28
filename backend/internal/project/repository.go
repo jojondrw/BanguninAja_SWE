@@ -121,6 +121,7 @@ type Repository interface {
 	SaveDailyReport(ctx context.Context, report *DailyReport) error
 	DeleteDailyReport(ctx context.Context, projectID, id uuid.UUID) error
 	SumByCategory(ctx context.Context, projectID uuid.UUID, until time.Time) ([]CategoryTotal, error)
+	SumByQuarter(ctx context.Context, projectID uuid.UUID, until time.Time) ([]QuarterTotal, error)
 	ListEvaluations(ctx context.Context, projectID uuid.UUID) ([]ProjectEvaluation, error)
 	FindEvaluation(ctx context.Context, projectID, id uuid.UUID) (ProjectEvaluation, error)
 	CreateEvaluation(ctx context.Context, evaluation *ProjectEvaluation) error

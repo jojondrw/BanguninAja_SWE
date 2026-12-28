@@ -151,6 +151,16 @@ export function lastMonthsRange(today: Date, months: number): { dateFrom: string
   return { dateFrom: toInputDate(start), dateTo: toInputDate(today) }
 }
 
+export interface QuarterRealization {
+  year: number
+  quarter: number
+  received: number
+  realized: number
+  balance: number
+  budgetShare: number | null
+  current: boolean
+}
+
 export interface BudgetSummary {
   years: number
   value: number

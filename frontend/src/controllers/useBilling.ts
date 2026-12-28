@@ -14,6 +14,7 @@ import {
   type ReceivableFormValues,
 } from '../models/billing'
 import { billingApi } from '../models/billingApi'
+import { PROJECTS_KEY } from './useErp'
 
 const ONE_MINUTE = 60_000
 const MAX_PAGE_SIZE = 100
@@ -94,7 +95,11 @@ function useBillingMutation<TVariables, TData>(mutationFn: (variables: TVariable
 
   return useMutation({
     mutationFn,
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: [BILLING_KEY] }),
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: [BILLING_KEY] }),
+        queryClient.invalidateQueries({ queryKey: [PROJECTS_KEY] }),
+      ]),
   })
 }
 

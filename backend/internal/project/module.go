@@ -86,6 +86,7 @@ func (m *Module) RegisterRoutes(router gin.IRouter) {
 	project.DELETE("/daily-reports/:childId", m.controller.DeleteDailyReport)
 
 	project.GET("/budget-absorption", m.controller.RequireFinanceRead, m.controller.BudgetAbsorption)
+	project.GET("/quarterly-realization", m.controller.RequireFinanceRead, m.controller.QuarterlyRealization)
 	project.GET("/evaluations", m.controller.RequireFinanceRead, m.controller.ListEvaluations)
 	project.POST("/evaluations", m.controller.RequireFinanceRead, m.controller.CreateEvaluation)
 	project.PUT("/evaluations/:childId", m.controller.RequireFinanceRead, m.controller.UpdateEvaluation)
